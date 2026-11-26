@@ -1,26 +1,230 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ---- Design tokens (match reference site) ----
+   Use as Tailwind colours: bg-charcoal, text-orange, border-line, etc. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-charcoal: #241f21;      /* hero + footer background */
+  --color-navy: #192b33;          /* primary dark text / active states */
+  --color-deep-blue: #0d355a;     /* icon tiles */
+  --color-orange: #f15a26;        /* brand accent */
+  --color-orange-strong: #ee4423; /* phone / CTA pill */
+  --color-mist: #edf3fa;          /* light panels */
+  --color-line: #e6ebef;          /* light dividers */
+  --color-slate: #536773;         /* secondary text on light */
+  --color-silver: #d7dee5;        /* secondary text on dark */
+  --color-fog: #c6d0d8;           /* muted text on dark */
+  --font-sans: var(--font-manrope), Arial, Helvetica, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-navy);
+}
+
+/* ---- Layout ---- */
+
+/* Page-width container: 1360px max, 16px side gutters on mobile, 40px from md */
+@utility shell {
+  width: min(1360px, calc(100% - 32px));
+  margin-inline: auto;
+  @media (width >= 48rem) {
+    width: min(1360px, calc(100% - 80px));
+  }
+}
+
+/* Vertical section spacing */
+@utility section {
+  padding-block: 68px;
+  @media (width >= 40rem) { padding-block: 82px; }
+  @media (width >= 64rem) { padding-block: 110px; }
+}
+
+/* ---- Typography ---- */
+
+/* Small orange uppercase label above headings */
+@utility eyebrow {
+  display: block;
+  margin-bottom: 16px;
+  color: var(--color-orange);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+}
+
+/* Large section heading */
+@utility heading-xl {
+  font-size: 45px;
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -2.4px;
+  @media (width >= 48rem) { font-size: 56px; letter-spacing: -3px; }
+  @media (width >= 64rem) { font-size: 76px; letter-spacing: -4px; }
+}
+
+/* Medium heading */
+@utility heading-lg {
+  font-size: 40px;
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -2px;
+  @media (width >= 64rem) { font-size: 58px; letter-spacing: -3.5px; }
+}
+
+/* Small uppercase column title (footer, lists) */
+@utility heading-label {
+  margin-bottom: 20px;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: 1.12px;
+  text-transform: uppercase;
+}
+
+/* Nav link text */
+@utility nav-link {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.14px;
+  transition: color .2s;
+  &:hover { color: var(--color-orange); }
+}
+
+/* Text link on dark backgrounds (footer) */
+@utility link-dark {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--color-silver);
+  font-size: 14px;
+  line-height: 1.65;
+  transition: color .22s ease, transform .22s ease;
+  &:hover { color: var(--color-orange); transform: translateX(3px); }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+/* ---- Buttons ---- */
+
+/* Base pill button */
+@utility btn {
+  display: inline-grid;
+  place-items: center;
+  height: 54px;
+  padding-inline: 28px;
+  border-radius: 9999px;
+  font-weight: 800;
+  transition: background-color .2s, color .2s, border-color .2s;
+  @media (width >= 48rem) { height: 64px; padding-inline: 36px; }
+}
+
+/* Outline button for dark backgrounds (hero buttons) */
+@utility btn-ghost {
+  color: #fff;
+  border: 1px solid rgb(255 255 255 / .48);
+  background: rgb(36 31 33 / .16);
+  backdrop-filter: blur(4px);
+  &:hover { background: #fff; color: var(--color-navy); }
+}
+
+/* Solid orange button */
+@utility btn-primary {
+  color: #fff;
+  background: var(--color-orange-strong);
+  &:hover { background: var(--color-orange); }
+}
+
+/* Compact orange pill (header phone) */
+@utility btn-pill {
+  display: inline-block;
+  padding: 11px 14px;
+  border-radius: 99px;
+  background: var(--color-orange-strong);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.14px;
+  transition: background-color .2s;
+  &:hover { background: var(--color-orange); }
+  @media (width >= 48rem) { padding: 14px 22px; font-size: 14px; }
+}
+
+/* ---- Surfaces ---- */
+
+/* White floating panel (dropdowns, popovers) */
+@utility panel {
+  border: 1px solid rgb(25 43 51 / .09);
+  border-radius: 24px;
+  background: #fff;
+  color: var(--color-navy);
+  box-shadow: 0 28px 75px rgb(10 26 37 / .2);
+}
+
+/* Square icon tile with orange glyph */
+@utility icon-tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--color-deep-blue);
+  color: var(--color-orange);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Footer background texture (orange glow + contour rings) */
+@utility contour-bg {
+  position: relative;
+  overflow: hidden;
+  &::before {
+    content: "";
+    position: absolute;
+    left: 4%;
+    right: 34%;
+    bottom: -28%;
+    height: 108%;
+    opacity: .14;
+    background:
+      radial-gradient(ellipse at 55% 55%, rgb(241 90 38 / .2), transparent 58%),
+      repeating-radial-gradient(ellipse at 55% 55%, rgb(255 255 255 / .16) 0 1px, transparent 1px 18px);
+    transform: rotate(-9deg);
+    pointer-events: none;
+  }
+}
+
+/* ---- Page heroes & cards ---- */
+
+/* Big hero title (e.g. "Let's Talk") */
+@utility heading-display {
+  font-size: 58px;
+  line-height: 0.92;
+  font-weight: 500;
+  letter-spacing: -3.7px;
+  @media (width >= 48rem) { font-size: 96px; letter-spacing: -5px; }
+  @media (width >= 64rem) { font-size: 128px; letter-spacing: -7px; }
+}
+
+/* Card / item title */
+@utility heading-card {
+  font-size: 30px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  @media (width >= 48rem) { font-size: 38px; letter-spacing: -1.9px; }
+}
+
+/* ---- Forms ---- */
+
+/* Text input / select / textarea */
+@utility field-input {
+  width: 100%;
+  padding: 15px 16px;
+  border: 1px solid #cfd7dc;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-navy);
+  font-size: 17px;
+  transition: border-color .2s, box-shadow .2s;
+  &:focus { outline: none; border-color: var(--color-orange); box-shadow: 0 0 0 3px rgb(241 90 38 / .15); }
+  &[aria-invalid="true"] { border-color: var(--color-orange-strong); }
 }
