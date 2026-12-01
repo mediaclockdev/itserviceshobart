@@ -1,4 +1,4 @@
-// Portfolio projects. Home shows them all; a service page shows the ones for its service.
+// Portfolio projects. Home shows the first four; a service page shows the ones for its service.
 
 import type { ServiceId } from "./services";
 import type { ContentImage } from "./types";
@@ -9,6 +9,8 @@ export type Project = {
   title: string;
   description: string;
   image: ContentImage;
+  /** Silent clip that plays on hover. */
+  video: string;
 };
 
 export const projects: Project[] = [
@@ -22,6 +24,7 @@ export const projects: Project[] = [
       src: "/assets/images/shared/projects/neuworld.png",
       alt: "Neuworld fashion shopping mobile application displayed on a smartphone",
     },
+    video: "/assets/videos/neuworld-preview.mp4",
   },
   {
     service: "web-development",
@@ -33,6 +36,7 @@ export const projects: Project[] = [
       src: "/assets/images/shared/projects/holistic-wellbeing.png",
       alt: "Holistic wellbeing website displayed on a tablet",
     },
+    video: "/assets/videos/holistic-wellbeing-preview.mp4",
   },
   {
     service: "mobile-app-development",
@@ -44,6 +48,7 @@ export const projects: Project[] = [
       src: "/assets/images/shared/projects/ksi-karkab.png",
       alt: "Karaoke singing mobile application displayed on a smartphone",
     },
+    video: "/assets/videos/ksi-karkab-preview.mp4",
   },
   {
     service: "web-development",
@@ -54,5 +59,18 @@ export const projects: Project[] = [
       src: "/assets/images/shared/projects/nail-nook.png",
       alt: "Nail Nook luxury nail artistry website displayed on a desktop monitor",
     },
+    video: "/assets/videos/nail-nook-preview.mp4",
+  },
+  {
+    service: "mobile-app-development",
+    category: "Mobile App",
+    title: "CityKey · Business Chat & QR Code Generator",
+    description:
+      "A platform for managing teams, communicating privately with clients, and creating QR codes for customer engagement.",
+    image: {
+      src: "/assets/images/shared/projects/citykey.png",
+      alt: "CityKey mobile application showing an advertising analytics dashboard on a smartphone",
+    },
+    video: "/assets/videos/citykey-preview.mp4",
   },
 ];

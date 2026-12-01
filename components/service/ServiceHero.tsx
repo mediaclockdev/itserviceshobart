@@ -10,7 +10,7 @@ const crumbLink = "tap-link underline underline-offset-4 hover:text-orange";
 
 type ServiceHeroProps = ServicePageContent["hero"] & { service: Service; offeringsId: string };
 
-/** Starts behind the header. The enquiry form sits beside the intro, or below it on smaller screens. */
+/** Starts behind the header and runs under the next section's curved corners. The enquiry form sits beside the intro, or below it on smaller screens. */
 export default function ServiceHero({
   service,
   offeringsId,
@@ -23,7 +23,7 @@ export default function ServiceHero({
   const quoteId = `${service.id}-quote`;
 
   return (
-    <section className="relative -mt-header overflow-hidden bg-charcoal pt-header text-white">
+    <section className="relative -mt-header overflow-hidden bg-charcoal pt-header pb-(--section-radius) text-white">
       <Image
         src={service.image.src}
         alt=""

@@ -6,7 +6,8 @@ import type { ServicePageContent } from "@/content/service-pages/types";
 
 export default function ServiceOverview({ image, reasons, ...intro }: ServicePageContent["overview"]) {
   return (
-    <Section curveFrom="dark">
+    // Overlaps the hero so its photo, not a flat colour, shows behind the corners.
+    <Section className="section-curve relative -mt-(--section-radius)">
       <div className="shell-content">
         <SectionHeading layout="split" {...intro} />
 
