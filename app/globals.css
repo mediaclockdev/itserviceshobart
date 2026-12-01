@@ -39,11 +39,13 @@
 
 /* Responsive layout values. Change spacing here, not in individual sections. */
 :root {
-  --header-height: 76px;
+  --header-height: 84px;
   --section-space: clamp(3.5rem, 6vw, 5.5rem);  /* top and bottom of every section */
   --heading-space: clamp(2rem, 4vw, 3.5rem);    /* section heading to its content */
   --section-radius: clamp(2.5rem, 5.5vw, 5rem); /* curved section tops */
-  @media (width >= 48rem) { --header-height: 88px; }
+  @media (width >= 40rem) { --header-height: 90px; }
+  @media (width >= 64rem) { --header-height: 96px; }
+  @media (width >= 69rem) { --header-height: 104px; }
 }
 
 body {
@@ -187,9 +189,11 @@ body {
 
 /* Nav link text */
 @utility nav-link {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: -0.14px;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 7px rgb(0 0 0 / .6);
+  @media (width >= 69rem) { font-size: 17px; }
   transition: color .2s;
   @media (hover: hover) { &:hover { color: var(--color-orange); } }
 }
@@ -247,16 +251,17 @@ body {
 /* Compact orange pill (header phone) */
 @utility btn-pill {
   display: inline-block;
-  padding: 11px 14px;
+  padding: 14px 22px;
   border-radius: 99px;
   background: var(--color-orange-strong);
   color: #fff;
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: -0.14px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   transition: background-color .2s;
   @media (hover: hover) { &:hover { background: var(--color-orange); } }
-  @media (width >= 48rem) { padding: 14px 22px; font-size: 14px; }
+  @media (width >= 69rem) { font-size: 17px; }
 }
 
 /* ---- Surfaces ---- */

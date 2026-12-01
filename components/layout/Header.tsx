@@ -7,6 +7,7 @@ import { ChevronIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/ico
 import { navLinks, serviceCategories } from "@/content/navigation";
 import { serviceHref } from "@/content/services";
 import { site } from "@/content/site";
+import { cn } from "@/lib/cn";
 import MobileMenu from "./MobileMenu";
 
 export default function Header() {
@@ -45,19 +46,23 @@ export default function Header() {
     // Only the nav is positioned: a hero using `relative -mt-header` covers the
     // header background while the nav stays on top.
     <header className="bg-charcoal text-white">
-      <nav ref={navRef} className="shell relative z-50 flex h-header items-center justify-between">
+      {/* Dims the page behind the open mega menu. */}
+      {megaOpen && (
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 hidden bg-[rgb(5_10_14/.76)] lg:block" />
+      )}
+      <nav ref={navRef} className="shell lg:w-[min(1320px,calc(100%-72px))] relative z-50 flex h-header items-center justify-between">
         <Link href="/" aria-label="IT Services Hobart home" className="flex items-center">
           <Image
             src="/assets/images/shared/brand/logo-it-services-hobart.webp"
             alt="IT Services Hobart"
-            width={147}
-            height={70}
+            width={185}
+            height={88}
             loading="eager"
-            className="h-[54px] w-auto md:h-[70px]"
+            className="h-16 w-[182px] object-contain sm:h-[76px] sm:w-[220px] lg:h-[78px] lg:w-[226px] min-[69rem]:h-[88px] min-[69rem]:w-[260px]"
           />
         </Link>
 
-        <div className="hidden items-center gap-8 lg:flex">
+        <div className="hidden items-center gap-[clamp(16px,2.2vw,26px)] lg:flex min-[69rem]:gap-8">
           <Link href="/" className="nav-link">Home</Link>
           <button
             type="button"
@@ -67,10 +72,11 @@ export default function Header() {
             onMouseLeave={closeSoon}
             onFocus={open}
             onClick={open}
-            className="nav-link flex items-center gap-1.5"
+            // Full height, so the pointer stays on it all the way down to the menu.
+            className="nav-link flex h-header items-center gap-1.5"
           >
             Services
-            <ChevronIcon className={`w-[11px] transition ${megaOpen ? "rotate-180" : ""}`} />
+            <ChevronIcon className={`w-[11px] transition duration-250 ${megaOpen ? "rotate-180" : ""}`} />
           </button>
           {navLinks.slice(1).map((l) => (
             <Link key={l.href} href={l.href} className="nav-link">{l.label}</Link>
@@ -98,13 +104,19 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Services mega menu (desktop) */}
+        {/* Services mega menu (desktop). The image needs the extra width from xl. */}
         <div
           id="services-mega-menu"
           aria-hidden={!megaOpen}
           onMouseEnter={open}
           onMouseLeave={closeSoon}
-          className={`panel absolute top-full left-1/2 hidden w-[min(1240px,100%)] -translate-x-1/2 grid-cols-[300px_1fr_270px] gap-5 p-3.5 ${megaOpen ? "lg:grid" : ""}`}
+          // The invisible strip above bridges the 10px gap below the header.
+          className={cn(
+            "panel absolute top-[calc(100%+10px)] left-1/2 hidden w-[min(1240px,100%)] -translate-x-1/2 grid-cols-[260px_1fr] gap-5 xl:grid-cols-[300px_1fr_270px] p-3.5 transition-all transition-discrete duration-280 before:absolute before:inset-x-0 before:bottom-full before:h-2.5 motion-reduce:transition-none",
+            megaOpen
+              ? "translate-y-0 lg:grid starting:-translate-y-2.5 starting:opacity-0"
+              : "pointer-events-none -translate-y-2.5 opacity-0",
+          )}
         >
           <div role="tablist" aria-label="Service categories" className="flex flex-col gap-2.5 rounded-[20px] bg-mist p-3">
             {serviceCategories.map((c) => (
@@ -120,12 +132,17 @@ export default function Header() {
               >
                 <span className="icon-tile">{c.icon}</span>
                 <span className="flex-1">{c.label}</span>
-                <b className="text-[22px] font-black">→</b>
+                <b className={cn("text-[22px] font-black", active.key !== c.key && "opacity-0")}>→</b>
               </button>
             ))}
           </div>
 
-          <div role="tabpanel" className="grid grid-cols-2 content-start py-[7px]">
+          {/* The key restarts the slide-in when the category changes. */}
+          <div
+            key={active.key}
+            role="tabpanel"
+            className="grid grid-cols-2 content-start py-[7px] transition duration-320 motion-reduce:transition-none starting:translate-x-[18px] starting:opacity-0"
+          >
             {active.services.map(([icon, title, desc]) => (
               <Link
                 key={title}
@@ -146,10 +163,11 @@ export default function Header() {
           <Link
             href="/#featured-projects"
             onClick={() => setMegaOpen(false)}
-            className="relative min-h-[374px] overflow-hidden rounded-[20px] bg-navy text-white"
+            className="relative hidden min-h-[374px] overflow-hidden xl:block rounded-[20px] bg-navy text-white"
           >
-            <Image src={active.visual.src} alt="" aria-hidden="true" fill sizes="270px" className="object-cover" />
-            <span className="absolute inset-x-[25px] bottom-[25px] text-[26px] leading-[1.02] font-extrabold">{active.visual.label}</span>
+            <Image src={active.visual.src} alt="" aria-hidden="true" fill sizes="270px" key={active.key} className="object-cover transition duration-500 motion-reduce:transition-none starting:translate-x-[42px] starting:opacity-0" />
+            <span aria-hidden="true" className="absolute inset-x-0 top-[35%] bottom-0 bg-linear-to-b from-transparent via-[rgb(7_17_22/.56)] via-38% to-[rgb(7_17_22/.94)]" />
+            <span className="absolute inset-x-5 bottom-5 text-[26px] leading-[1.02] font-extrabold">{active.visual.label}</span>
             <span className="absolute top-[17px] right-[17px] grid size-[50px] place-items-center rounded-full bg-orange text-2xl">↗</span>
           </Link>
         </div>
