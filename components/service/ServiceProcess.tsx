@@ -15,23 +15,23 @@ export default function ServiceProcess({ steps, ...intro }: ServicePageContent["
           {steps.map((step, i) => (
             <li
               key={step.title}
-              // Each card stops 12px lower, so the edges of the earlier ones stay visible.
-              style={{ top: 32 + i * 12 }}
-              className="grid overflow-hidden rounded-card border border-line bg-white md:grid-cols-[3fr_2fr] md:tall:sticky"
+              // Each card stops 24px lower, so the edges of the earlier ones stay visible.
+              style={{ top: 32 + i * 24 }}
+              className="grid overflow-hidden rounded-card border border-line bg-white shadow-[0_2px_24px_rgb(10_26_37/.14)] md:grid-cols-[3fr_2fr] md:tall:sticky"
             >
-              <Reveal className="p-5 sm:p-8 md:py-12 lg:p-14">
+              <Reveal className="p-5 sm:p-8 lg:px-12">
                 <div className="flex items-center gap-4 md:block">
                   <span
                     aria-hidden="true"
-                    className="grid size-12 shrink-0 place-items-center rounded-full border border-line font-bold text-orange-strong md:size-16 md:text-xl"
+                    className="grid size-12 shrink-0 place-items-center rounded-full border-2 border-field text-xl font-bold text-orange-strong md:size-20 md:text-3xl"
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="heading-item md:mt-6">{step.title}</h3>
+                  <h3 className="heading-item text-2xl/tight md:mt-4 md:text-[32px] lg:text-4xl/tight">{step.title}</h3>
                 </div>
-                <p className="body-text mt-3 max-w-lg text-slate md:mt-4">{step.description}</p>
+                <p className="body-text mt-3 max-w-xl text-xl/relaxed text-slate md:text-[22px]/relaxed lg:text-[26px]/normal">{step.description}</p>
               </Reveal>
-              <Reveal className="relative max-md:order-first max-md:aspect-2/1">
+              <Reveal className="relative max-md:order-first max-md:aspect-5/2">
                 <Image
                   src={step.image.src}
                   alt={step.image.alt}

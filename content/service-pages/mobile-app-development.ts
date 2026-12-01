@@ -15,7 +15,7 @@ export const mobileAppDevelopment: ServicePageContent = {
     eyebrow: "Most Trusted Mobile App Development Service in Hobart",
     tagline: "Innovative & Affordable Mobile App Solutions",
     description:
-      "At IT Services Hobart, we are privileged as the most trusted mobile app development service in Hobart, delivering innovative and affordable digital solutions to businesses across Tasmania. We specialise in building high-performing Android, iOS, and IoT applications.",
+      "We are privileged as the most trusted mobile app development service in Hobart, delivering innovative and affordable digital solutions to businesses across Tasmania.",
     trustNote: "Trusted by 100+ Businesses in Tasmania",
     form: {
       title: "Get A Free Quote",

@@ -33,24 +33,24 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
   }, []);
 
   return (
-    <div className="pinned:grid pinned:grid-cols-[1fr_2fr] pinned:gap-10">
+    <div className="pinned:grid pinned:grid-cols-[2fr_3fr] pinned:gap-16">
       <div className="hidden pinned:block">
         <div className="sticky top-16">
-          <p aria-hidden="true" className="text-8xl leading-none text-silver">
+          <p aria-hidden="true" className="text-9xl leading-none text-silver">
             {String(active + 1).padStart(2, "0")}
           </p>
 
-          <nav aria-label={label} className="mt-6 flex flex-col">
+          <nav aria-label={label} className="mt-8 flex flex-col">
             {items.map((item, i) => (
               <a
                 key={item.title}
                 href={`#${id}-${i}`}
                 aria-current={i === active ? "true" : undefined}
                 className={cn(
-                  "flex min-h-9 items-center gap-4 tracking-tight before:shrink-0 before:bg-current",
+                  "flex items-center gap-4 py-1.5 tracking-tight before:h-0.5 before:shrink-0 before:bg-current",
                   i === active
-                    ? "text-xl font-bold before:h-1 before:w-9"
-                    : "text-lg text-slate before:mr-3 before:h-0.5 before:w-6 hover:text-orange-strong",
+                    ? "text-2xl font-bold before:w-9"
+                    : "text-lg text-slate before:mr-3 before:w-6 hover:text-orange-strong",
                 )}
               >
                 {item.title}
@@ -60,7 +60,7 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
 
           {/* Repeats the active card's text, which screen readers get from the card itself. */}
           <div aria-hidden="true" className="mt-8">
-            <p className="heading-item">{items[active].title}</p>
+            <p className="heading-card">{items[active].title}</p>
             <p className="mt-3 body-text text-slate">{items[active].paragraphs[0]}</p>
           </div>
         </div>
@@ -74,13 +74,13 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
                 src={image.src}
                 alt={image.alt}
                 fill
-                sizes="(min-width: 80rem) 760px, (min-width: 48rem) 65vw, 100vw"
+                sizes="(min-width: 80rem) 670px, (min-width: 48rem) 55vw, 100vw"
                 className="object-cover"
               />
             </Reveal>
             <Reveal>
               <div className="mt-6 md:mt-0 pinned:sr-only">
-                <h3 className="heading-item">{title}</h3>
+                <h3 className="heading-card">{title}</h3>
                 <p className="mt-3 body-text text-slate">{summary}</p>
               </div>
               {details.map((paragraph) => (

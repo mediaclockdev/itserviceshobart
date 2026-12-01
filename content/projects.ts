@@ -41,7 +41,7 @@ export const projects: Project[] = [
   {
     service: "mobile-app-development",
     category: "Mobile App",
-    title: "KSI Karkab · Karaoke Singing App",
+    title: "Karkab · Karaoke Singing App",
     description:
       "A karaoke singing experience for discovering songs, recording performances and enjoying music through a mobile-first interface.",
     image: {
@@ -54,7 +54,8 @@ export const projects: Project[] = [
     service: "web-development",
     category: "Website",
     title: "Nail Nook · Website",
-    description: "A polished, responsive website showcasing luxury nail artistry, services and bookings.",
+    description:
+      "A polished, responsive website showcasing luxury nail artistry, services and bookings.",
     image: {
       src: "/assets/images/shared/projects/nail-nook.png",
       alt: "Nail Nook luxury nail artistry website displayed on a desktop monitor",
