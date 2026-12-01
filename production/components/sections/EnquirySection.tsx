@@ -1,5 +1,6 @@
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { PhoneIcon } from "@/components/ui/icons";
+import { RevealWords, ScrollWords } from "@/components/ui/Reveal";
 import Section from "@/components/ui/Section";
 import { site } from "@/content/site";
 
@@ -26,8 +27,8 @@ export default function EnquirySection({
     <Section id={id} curveFrom="dark">
       <div className="shell-content grid items-center gap-10 lg:grid-cols-[5fr_6fr] lg:gap-20">
         <div>
-          <h2 className="heading-xl text-balance">{title}</h2>
-          <p className="mt-4 max-w-lg text-lg leading-snug text-slate md:text-2xl">{description}</p>
+          <h2 className="heading-xl text-balance"><RevealWords text={title} /></h2>
+          <p className="lead mt-5 max-w-lg text-pretty"><ScrollWords text={description} /></p>
           <a href={site.phone.href} className="tap-link mt-4 gap-2.5 font-extrabold hover:text-orange-strong">
             <PhoneIcon className="size-5 text-orange" />
             {site.phone.label}

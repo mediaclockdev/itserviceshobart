@@ -1,3 +1,4 @@
+import type { StackIconName } from "@/components/service/StackIcon";
 import type { ServiceId } from "../services";
 import type { ContentImage, Faq } from "../types";
 
@@ -24,13 +25,13 @@ export type ServicePageContent = {
   /** Heading for this service's projects. The section is hidden if there are none. */
   projects: SectionIntro;
   offerings: SectionIntro & {
-    items: { title: string; paragraphs: string[]; points: string[] }[];
+    items: { title: string; image: ContentImage; paragraphs: string[]; points: string[] }[];
   };
   process: SectionIntro & {
     steps: { title: string; description: string; image: ContentImage }[];
   };
   stack: SectionIntro & {
-    groups: { title: string; tools: string[] }[];
+    groups: { title: string; icon: StackIconName; tools: string[] }[];
   };
   faqs: Faq[];
   enquiry: FormCopy & { formTitle: string };

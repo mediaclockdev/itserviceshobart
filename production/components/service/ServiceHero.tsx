@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import EnquiryForm from "@/components/forms/EnquiryForm";
 import { ButtonLink } from "@/components/ui/Button";
+import { RevealWords } from "@/components/ui/Reveal";
 import type { ServicePageContent } from "@/content/service-pages/types";
 import type { Service } from "@/content/services";
 
@@ -38,7 +39,7 @@ export default function ServiceHero({
         <div>
           <nav aria-label="Breadcrumb">
             {/* Each dot belongs to the item after it, so a line never ends with one. */}
-            <ol className="flex flex-wrap items-center gap-x-2 text-sm text-fog *:not-first:before:mr-2 *:not-first:before:content-['•'/'']">
+            <ol className="flex flex-wrap items-center gap-x-2 text-base text-fog md:text-lg *:not-first:before:mr-2 *:not-first:before:content-['•'/'']">
               <li><Link href="/" className={crumbLink}>Home</Link></li>
               <li><Link href="/#services" className={crumbLink}>Services</Link></li>
               <li aria-current="page" className="text-white">{service.title}</li>
@@ -46,9 +47,9 @@ export default function ServiceHero({
           </nav>
 
           <p className="eyebrow mt-4 lg:mt-7">{eyebrow}</p>
-          <h1 className="heading-hero text-balance">{service.title}</h1>
-          <p className="mt-5 text-xl font-semibold tracking-tight md:text-2xl">{tagline}</p>
-          <p className="mt-4 max-w-xl leading-relaxed text-fog md:text-lg">{description}</p>
+          <h1 className="heading-hero text-balance"><RevealWords text={service.title} /></h1>
+          <p className="lead mt-5"><RevealWords text={tagline} /></p>
+          <p className="body-text mt-4 max-w-xl text-fog">{description}</p>
 
           <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-8">
             {/* From lg, the form is already beside the intro. */}
@@ -60,7 +61,7 @@ export default function ServiceHero({
 
         <div id={quoteId} className="scroll-mt-4 rounded-feature bg-white p-5 text-ink shadow-feature sm:p-8">
           <h2 className="heading-card">{form.title}</h2>
-          <p className="mt-2 mb-5 text-slate md:mb-6 md:text-lg">{form.description}</p>
+          <p className="body-text mt-2 mb-5 text-slate md:mb-6">{form.description}</p>
           <EnquiryForm compact submitLabel={form.submitLabel} defaultPurpose={service.title} />
         </div>
       </div>

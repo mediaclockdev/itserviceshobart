@@ -10,7 +10,7 @@ export default function ServiceProjects({ projects, ...intro }: ServiceProjectsP
   return (
     <Section tone="dark" curveFrom="light">
       <div className="shell-content">
-        <SectionHeading eyebrowStyle="line" {...intro} />
+        <SectionHeading {...intro} />
         <ProjectGrid projects={projects} />
       </div>
     </Section>

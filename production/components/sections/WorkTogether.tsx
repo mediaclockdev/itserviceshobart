@@ -1,4 +1,5 @@
 import { ButtonLink } from "@/components/ui/Button";
+import { RevealWords, ScrollWords } from "@/components/ui/Reveal";
 import Section from "@/components/ui/Section";
 import { site } from "@/content/site";
 import ClientLogos from "./ClientLogos";
@@ -9,11 +10,11 @@ export default function WorkTogether({ id }: { id: string }) {
     <Section id={id} tone="dark">
       <div className="shell-content grid gap-8 md:grid-cols-2 md:gap-16">
         <h2 className="heading-xl">
-          Let’s work <span className="block font-normal">together</span>
+          <RevealWords text="Let’s work" /> <span className="block"><RevealWords text="together" /></span>
         </h2>
         <div>
-          <p className="lead text-fog">
-            Your idea. Our expertise. Built for Hobart. Have an idea in mind? Talk to our Hobart team today.
+          <p className="lead">
+            <ScrollWords text="Your idea. Our expertise. Built for Hobart. Have an idea in mind? Talk to our Hobart team today." />
           </p>
           <ButtonLink href={`${site.email.href}?subject=Project%20Enquiry`} variant="ghost" className="mt-8">
             TALK TO OUR HOBART TEAM

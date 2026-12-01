@@ -109,7 +109,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
         </Field>
 
         <Field {...phone.wrapper}>
-          <div className="grid grid-cols-[7.5rem_1fr] gap-3">
+          <div className="grid gap-3 min-[375px]:grid-cols-[7.5rem_1fr]">
             <Select
               name="countryCode"
               aria-label="Country code"

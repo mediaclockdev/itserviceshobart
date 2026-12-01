@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/ui/Reveal";
 import type { Project } from "@/content/projects";
 
 /** Staggered two-column project cards, for dark sections. */
@@ -15,7 +16,7 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
 
 function ProjectCard({ number, category, title, description, image }: Project & { number: number }) {
   return (
-    <article className="relative md:even:top-40">
+    <Reveal as="article" className="relative md:even:top-40">
       <div className="relative aspect-5/6 overflow-hidden rounded-card bg-navy">
         <Image
           src={image.src}
@@ -28,8 +29,8 @@ function ProjectCard({ number, category, title, description, image }: Project & 
       <p className="mt-5 mb-3 text-sm font-extrabold tracking-[.14em] text-orange uppercase">
         {String(number).padStart(2, "0")} · {category}
       </p>
-      <h3 className="text-2xl font-semibold tracking-tight">{title}</h3>
-      <p className="mt-2 text-lg text-fog">{description}</p>
-    </article>
+      <h3 className="heading-item">{title}</h3>
+      <p className="body-text mt-2 text-fog">{description}</p>
+    </Reveal>
   );
 }

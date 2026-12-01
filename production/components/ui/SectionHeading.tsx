@@ -1,3 +1,4 @@
+import { RevealWords, ScrollWords } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 
 const eyebrowStyles = {
@@ -31,7 +32,7 @@ export default function SectionHeading({
   const heading = (
     <>
       {eyebrow && <p className={cn("eyebrow", eyebrowStyles[eyebrowStyle])}>{eyebrow}</p>}
-      <h2 className="heading-xl text-balance">{title}</h2>
+      <h2 className="heading-xl text-balance"><RevealWords text={title} /></h2>
     </>
   );
 
@@ -39,7 +40,7 @@ export default function SectionHeading({
     <div className={cn("mb-heading", layouts[layout])}>
       {/* In the split layout, the eyebrow and title share the first column. */}
       {layout === "split" ? <div>{heading}</div> : heading}
-      {description && <p className={cn("lead text-pretty", layout !== "split" && "mt-5")}>{description}</p>}
+      {description && <p className={cn("lead text-pretty", layout !== "split" && "mt-5")}><ScrollWords text={description} /></p>}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import type { Faq } from "@/content/types";
 
 export default function ServiceFaq({ faqs }: { faqs: Faq[] }) {
   return (
-    <Section tone="muted" curveFrom="light">
+    <Section tone="muted" curveFrom="dark">
       <div className="shell-content">
         <SectionHeading layout="center" title="Frequently Asked Questions" />
         <div className="mx-auto max-w-4xl">

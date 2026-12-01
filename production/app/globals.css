@@ -3,6 +3,9 @@
 /* Screens tall enough for sticky layouts, so not phones in landscape. */
 @custom-variant tall (@media (height >= 40rem));
 
+/* Screens with room for a pinned column beside scrolling cards. Can’t be negated with Tailwind’s “not” variant. */
+@custom-variant pinned (@media (width >= 64rem) and (height >= 44rem));
+
 /* ---- Design tokens (match reference site) ----
    Use as Tailwind colours: bg-charcoal, text-orange, border-line, etc. */
 @theme inline {
@@ -144,6 +147,23 @@ body {
     line-height: 1.22;
     letter-spacing: -0.035em;
   }
+}
+
+/* Title of a card, step or question inside a section */
+@utility heading-item {
+  font-size: 18px;
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  @media (width >= 48rem) { font-size: 24px; }
+}
+
+/* Section body copy. Add text-slate on light backgrounds or text-fog on dark ones. */
+@utility body-text {
+  font-size: 16px;
+  line-height: 1.625;
+  font-weight: 400;
+  @media (width >= 48rem) { font-size: 18px; }
 }
 
 /* Medium heading */
@@ -326,8 +346,67 @@ body {
 @utility field-select {
   appearance: none;
   padding-right: 40px;
+  text-overflow: ellipsis;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23192b33' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E");
   background-position: right 16px center;
   background-size: 12px;
   background-repeat: no-repeat;
+}
+
+/* ---- Scroll animations (see components/ui/Reveal.tsx) ----
+   Timings match softwareco.com. Without JavaScript, or with reduced motion, everything is simply visible. */
+
+/* Hides each word until it slides up. The padding stops letters like g and y being cut off. */
+.reveal-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  margin: -0.2em -0.08em;
+  padding: 0.2em 0.08em;
+}
+.reveal-word { display: inline-block; }
+
+/* A block, so it can define the scroll timeline for its words */
+.scroll-words { display: block; }
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .reveal-words:not([data-shown]) .reveal-word { transform: translateY(140%); }
+  .reveal-words[data-shown] .reveal-word {
+    animation: reveal-word 1.1s cubic-bezier(.23, 1, .32, 1) calc(var(--i) * .08s) backwards;
+  }
+
+  .reveal-block:not([data-shown]) { opacity: 0; transform: translateY(40px); }
+  .reveal-block[data-shown] { animation: reveal-block 1.2s cubic-bezier(.165, .84, .44, 1) backwards; }
+
+  /* Browsers without scroll timelines show the text in full colour. */
+  @supports (animation-timeline: view()) and (animation-range: cover) {
+    .scroll-words { view-timeline: --scroll-words block; }
+    .scroll-words > span {
+      animation: scroll-word linear both;
+      animation-timeline: --scroll-words;
+      /* Starts with the text's top edge 80% down the screen and ends at 20%. */
+      animation-range:
+        cover calc(20vh + 60vh * var(--i) / var(--n))
+        cover calc(20vh + 60vh * (var(--i) + 1) / var(--n));
+    }
+  }
+}
+
+@keyframes reveal-word { from { transform: translateY(140%); } }
+@keyframes reveal-block { from { opacity: 0; transform: translateY(40px); } }
+@keyframes scroll-word { from { color: color-mix(in srgb, currentColor 50%, transparent); } }
+
+/* ---- FAQ answers ----
+   Slides answers open and closed. Browsers without support open them instantly. */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+    &::details-content {
+      block-size: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: block-size .4s ease, opacity .4s ease, content-visibility .4s allow-discrete;
+    }
+    &[open]::details-content { block-size: auto; opacity: 1; }
+  }
 }

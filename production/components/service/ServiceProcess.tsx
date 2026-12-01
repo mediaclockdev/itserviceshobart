@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Reveal from "@/components/ui/Reveal";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import type { ServicePageContent } from "@/content/service-pages/types";
@@ -18,7 +19,7 @@ export default function ServiceProcess({ steps, ...intro }: ServicePageContent["
               style={{ top: 32 + i * 12 }}
               className="grid overflow-hidden rounded-card border border-line bg-white md:grid-cols-[3fr_2fr] md:tall:sticky"
             >
-              <div className="p-5 sm:p-8 md:py-12 lg:p-14">
+              <Reveal className="p-5 sm:p-8 md:py-12 lg:p-14">
                 <div className="flex items-center gap-4 md:block">
                   <span
                     aria-hidden="true"
@@ -26,11 +27,11 @@ export default function ServiceProcess({ steps, ...intro }: ServicePageContent["
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 className="heading-card max-md:text-xl max-md:tracking-tight md:mt-6">{step.title}</h3>
+                  <h3 className="heading-item md:mt-6">{step.title}</h3>
                 </div>
-                <p className="mt-3 max-w-lg leading-relaxed text-slate md:mt-4 md:text-lg">{step.description}</p>
-              </div>
-              <div className="relative max-md:order-first max-md:aspect-2/1">
+                <p className="body-text mt-3 max-w-lg text-slate md:mt-4">{step.description}</p>
+              </Reveal>
+              <Reveal className="relative max-md:order-first max-md:aspect-2/1">
                 <Image
                   src={step.image.src}
                   alt={step.image.alt}
@@ -38,7 +39,7 @@ export default function ServiceProcess({ steps, ...intro }: ServicePageContent["
                   sizes="(min-width: 80rem) 472px, (min-width: 48rem) 40vw, 100vw"
                   className="object-cover"
                 />
-              </div>
+              </Reveal>
             </li>
           ))}
         </ol>

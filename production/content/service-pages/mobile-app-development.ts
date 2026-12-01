@@ -64,6 +64,10 @@ export const mobileAppDevelopment: ServicePageContent = {
     items: [
       {
         title: "Android App Development",
+        image: {
+          src: "/assets/images/shared/blog/web-application-development-hobart.png",
+          alt: "Two people testing an app on a phone beside a desktop monitor",
+        },
         paragraphs: [
           // TODO: check with the client. This says Android dominates with 44%, but the iOS copy says iOS has over 54%.
           "Android continues to dominate the mobile market, with around 44% of Australian users choosing Android devices. Our Android app development team in Hobart designs and builds apps that perform efficiently across all devices and OS versions.",
@@ -73,6 +77,10 @@ export const mobileAppDevelopment: ServicePageContent = {
       },
       {
         title: "iOS App Development",
+        image: {
+          src: "/assets/images/services/mobile-app-development/cover.jpg",
+          alt: "iPhone showing an app dashboard with performance charts",
+        },
         paragraphs: [
           "With over 54% market share in Australia, iOS remains the preferred choice for premium app users. Our iOS app development service in Hobart focuses on creating elegant, reliable, and intuitive applications that meet Apple’s strict design and performance standards.",
           "Using Swift and Objective-C, we build native iPhone and iPad apps that offer lightning-fast performance, clean design, and advanced security. From concept to App Store deployment, we ensure every iOS app we deliver is optimised for user engagement.",
@@ -81,6 +89,10 @@ export const mobileAppDevelopment: ServicePageContent = {
       },
       {
         title: "IoT App Development",
+        image: {
+          src: "/assets/images/shared/menu/support-maintenance.png",
+          alt: "Phone connecting to a contactless payment terminal",
+        },
         paragraphs: [
           "The Internet of Things (IoT) is revolutionising how businesses and consumers interact with devices. Our IoT app development services help you connect smartphones with sensors, wearables, smart home systems, and industrial machinery, delivering data-driven control and automation.",
           "By integrating technologies like AWS IoT, Google Cloud IoT, and Raspberry Pi SDKs, we enable real-time monitoring, device management, and seamless connectivity, ideal for industries such as healthcare, logistics, manufacturing, and smart home solutions.",
@@ -139,14 +151,14 @@ export const mobileAppDevelopment: ServicePageContent = {
     description:
       "We use proven and affordable technologies to ensure cost-effective development without compromising performance, making us the most affordable app developers in Hobart.",
     groups: [
-      { title: "Android", tools: ["Kotlin", "Java", "Android Studio", "Firebase"] },
-      { title: "iOS", tools: ["Swift", "Objective-C", "Xcode", "Core Data"] },
-      { title: "IoT", tools: ["AWS IoT", "Google Cloud IoT", "Arduino SDKs"] },
-      { title: "Cross-Platform", tools: ["Flutter", "React Native"] },
-      { title: "Back-End", tools: ["Node.js", "Laravel", "Django", "Firebase"] },
-      { title: "Databases", tools: ["MySQL", "PostgreSQL", "MongoDB"] },
-      { title: "Deployment", tools: ["AWS", "Azure", "Docker"] },
-      { title: "Integration", tools: ["REST APIs", "GraphQL", "Third-party SDKs"] },
+      { title: "Android", icon: "android", tools: ["Kotlin", "Java", "Android Studio", "Firebase"] },
+      { title: "iOS", icon: "apple", tools: ["Swift", "Objective-C", "Xcode", "Core Data"] },
+      { title: "IoT", icon: "microchip", tools: ["AWS IoT", "Google Cloud IoT", "Arduino SDKs"] },
+      { title: "Cross-Platform", icon: "layers", tools: ["Flutter", "React Native"] },
+      { title: "Back-End", icon: "server", tools: ["Node.js", "Laravel", "Django", "Firebase"] },
+      { title: "Databases", icon: "database", tools: ["MySQL", "PostgreSQL", "MongoDB"] },
+      { title: "Deployment", icon: "aws", tools: ["AWS", "Azure", "Docker"] },
+      { title: "Integration", icon: "plug", tools: ["REST APIs", "GraphQL", "Third-party SDKs"] },
     ],
   },
 
