@@ -1,0 +1,182 @@
+// Copy from the current live page: itserviceshobart.com.au/mobile-app-development-hobart/
+
+import type { ServicePageContent } from "./types";
+
+export const mobileAppDevelopment: ServicePageContent = {
+  id: "mobile-app-development",
+
+  meta: {
+    title: "Mobile App Development Hobart | IT Services Hobart",
+    description:
+      "Looking for mobile app development in Hobart? We create custom iOS and Android apps that drive engagement, performance and business growth.",
+  },
+
+  hero: {
+    eyebrow: "Most Trusted Mobile App Development Service in Hobart",
+    tagline: "Innovative & Affordable Mobile App Solutions",
+    description:
+      "At IT Services Hobart, we are privileged as the most trusted mobile app development service in Hobart, delivering innovative and affordable digital solutions to businesses across Tasmania. We specialise in building high-performing Android, iOS, and IoT applications.",
+    trustNote: "Trusted by 100+ Businesses in Tasmania",
+    form: {
+      title: "Get A Free Quote",
+      description: "How can we help your business today?",
+      submitLabel: "Book my free slot",
+    },
+  },
+
+  overview: {
+    eyebrow: "Why Choose IT Services Hobart",
+    title: "Top Mobile App Development Service in Hobart",
+    description:
+      "With over 21 million smartphone users in Australia, the demand for mobile applications continues to surge. We believe in building apps that not only look great but also deliver measurable results.",
+    image: {
+      src: "/assets/images/shared/blog/mobile-app-benefits-hobart.png",
+      alt: "Customer using a cafe’s mobile app beside the Hobart waterfront",
+    },
+    reasons: [
+      {
+        title: "Custom Mobile Solutions",
+        description:
+          "Whether you’re a startup looking to launch your first app or an enterprise seeking to modernise, we ensure you get a powerful, feature-rich mobile solution tailored to your goals.",
+      },
+      {
+        title: "Local Insight, Global Tech",
+        description:
+          "We combine local insight with global technology standards to deliver Android, iOS, IoT, and Cross-Platform Development solutions that fit your budget.",
+      },
+      {
+        title: "Measurable Results",
+        description:
+          "Our team of experienced developers, designers, and strategists works closely with you to turn your ideas into dynamic, functional, and future-ready mobile applications.",
+      },
+    ],
+  },
+
+  projects: {
+    eyebrow: "Our Recent Work",
+    title: "Featured Mobile Apps",
+  },
+
+  offerings: {
+    title: "Our Core Development Services",
+    description:
+      "Businesses in Tasmania increasingly rely on local developers who understand the market and offer cost-effective yet high-quality mobile app solutions.",
+    items: [
+      {
+        title: "Android App Development",
+        paragraphs: [
+          // TODO: check with the client. This says Android dominates with 44%, but the iOS copy says iOS has over 54%.
+          "Android continues to dominate the mobile market, with around 44% of Australian users choosing Android devices. Our Android app development team in Hobart designs and builds apps that perform efficiently across all devices and OS versions.",
+          "We develop Android apps using Kotlin and Java, ensuring high performance, smooth navigation, and robust security. Whether it’s an eCommerce platform, educational tool, or logistics tracking system, we optimise your app for speed, usability, and long-term stability.",
+        ],
+        points: ["High Performance & Speed", "Smooth Navigation", "Robust Security"],
+      },
+      {
+        title: "iOS App Development",
+        paragraphs: [
+          "With over 54% market share in Australia, iOS remains the preferred choice for premium app users. Our iOS app development service in Hobart focuses on creating elegant, reliable, and intuitive applications that meet Apple’s strict design and performance standards.",
+          "Using Swift and Objective-C, we build native iPhone and iPad apps that offer lightning-fast performance, clean design, and advanced security. From concept to App Store deployment, we ensure every iOS app we deliver is optimised for user engagement.",
+        ],
+        points: ["Elegant & Intuitive UI", "Lightning-fast Performance", "App Store Optimization"],
+      },
+      {
+        title: "IoT App Development",
+        paragraphs: [
+          "The Internet of Things (IoT) is revolutionising how businesses and consumers interact with devices. Our IoT app development services help you connect smartphones with sensors, wearables, smart home systems, and industrial machinery, delivering data-driven control and automation.",
+          "By integrating technologies like AWS IoT, Google Cloud IoT, and Raspberry Pi SDKs, we enable real-time monitoring, device management, and seamless connectivity, ideal for industries such as healthcare, logistics, manufacturing, and smart home solutions.",
+        ],
+        points: ["Real-time Monitoring", "Device Management", "Seamless Connectivity"],
+      },
+    ],
+  },
+
+  process: {
+    eyebrow: "How We Work",
+    title: "Our Development Process & Strategy",
+    steps: [
+      {
+        title: "Research & Discovery",
+        description:
+          "We start by analysing your business needs, audience, and competitors to define the right mobile strategy.",
+        image: {
+          src: "/assets/images/shared/process/discovery-planning.jpg",
+          alt: "Team planning a project around a whiteboard",
+        },
+      },
+      {
+        title: "Design & Prototyping",
+        description:
+          "Our designers create wireframes and UI mockups for Android and iOS, ensuring the app experience is engaging.",
+        image: {
+          src: "/assets/images/shared/blog/app-development-customer-engagement.png",
+          alt: "Designer arranging mobile app wireframes on a glass wall",
+        },
+      },
+      {
+        title: "Development & Integration",
+        description:
+          "We code using the latest frameworks, integrate APIs and back-end systems, and ensure flawless performance.",
+        image: {
+          src: "/assets/images/shared/process/design-development.jpg",
+          alt: "Two people working on app designs and code across several monitors",
+        },
+      },
+      {
+        title: "Testing, Deployment & Support",
+        description:
+          "Each app undergoes multiple rounds of testing before launch. We publish and provide continuous support post-launch.",
+        image: {
+          src: "/assets/images/shared/process/testing-quality-assurance.jpg",
+          alt: "Developer reviewing test results across several monitors",
+        },
+      },
+    ],
+  },
+
+  stack: {
+    eyebrow: "Technologies We Use",
+    title: "Our Technology Stack",
+    description:
+      "We use proven and affordable technologies to ensure cost-effective development without compromising performance, making us the most affordable app developers in Hobart.",
+    groups: [
+      { title: "Android", tools: ["Kotlin", "Java", "Android Studio", "Firebase"] },
+      { title: "iOS", tools: ["Swift", "Objective-C", "Xcode", "Core Data"] },
+      { title: "IoT", tools: ["AWS IoT", "Google Cloud IoT", "Arduino SDKs"] },
+      { title: "Cross-Platform", tools: ["Flutter", "React Native"] },
+      { title: "Back-End", tools: ["Node.js", "Laravel", "Django", "Firebase"] },
+      { title: "Databases", tools: ["MySQL", "PostgreSQL", "MongoDB"] },
+      { title: "Deployment", tools: ["AWS", "Azure", "Docker"] },
+      { title: "Integration", tools: ["REST APIs", "GraphQL", "Third-party SDKs"] },
+    ],
+  },
+
+  faqs: [
+    {
+      q: "What types of mobile apps do you build?",
+      a: "We build Android, iOS, and IoT mobile apps for industries such as retail, healthcare, logistics, education, and real estate.",
+    },
+    {
+      q: "What makes your services affordable?",
+      a: "We offer flexible packages tailored to your goals and budget, ensuring quality app development without unnecessary costs.",
+    },
+    {
+      q: "How long does app development take?",
+      a: "A basic app typically takes 3–4 months, while complex or IoT-integrated projects can take 6–12 months.",
+    },
+    {
+      q: "Do you provide maintenance and updates?",
+      a: "Yes, we provide continuous support, updates, and version enhancements after deployment.",
+    },
+    {
+      q: "Why choose IT Services Hobart?",
+      a: "Because we’re both the most trusted and most affordable app developers in Hobart, combining local expertise, modern technology, and transparent pricing to deliver mobile apps that truly perform.",
+    },
+  ],
+
+  enquiry: {
+    title: "Let’s Build Something Amazing Together",
+    description: "Share your details below and our team will get back to you shortly.",
+    formTitle: "Drop Your Message",
+    submitLabel: "Book my free slot",
+  },
+};

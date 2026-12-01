@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import ContactForm from "./ContactForm";
+import EnquiryForm from "@/components/forms/EnquiryForm";
+import { ButtonLink } from "@/components/ui/Button";
+import FaqList from "@/components/ui/FaqList";
+import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Contact Us | IT Services Hobart",
@@ -8,8 +11,8 @@ export const metadata: Metadata = {
 
 const cards = [
   { title: "Hobart", lines: ["Tasmania, Australia", "Local service and onsite support"] },
-  { title: "Email", href: "mailto:info@itserviceshobart.com.au", lines: ["info@itserviceshobart.com.au"] },
-  { title: "Phone", href: "tel:+61410576590", lines: ["0410 576 590"] },
+  { title: "Email", href: site.email.href, lines: [site.email.label] },
+  { title: "Phone", href: site.phone.href, lines: [site.phone.label] },
   { title: "Services", lines: ["Web, apps, software, hosting, marketing and IT support"] },
 ];
 
@@ -38,7 +41,7 @@ export default function ContactPage() {
             <h1 className="heading-display">Let’s Talk</h1>
             <a href="#contact-form" aria-label="Jump to contact form" className="mt-7 block text-5xl leading-none">↓</a>
           </div>
-          <a href="#contact-form" className="btn btn-ghost hidden md:inline-grid">LET’S TALK</a>
+          <ButtonLink href="#contact-form" variant="ghost" className="max-md:hidden">LET’S TALK</ButtonLink>
         </div>
       </section>
 
@@ -57,7 +60,7 @@ export default function ContactPage() {
                 <h3 className="heading-card mb-5">{c.title}</h3>
                 {c.lines.map((l) =>
                   c.href ? (
-                    <a key={l} href={c.href} className="block text-lg text-slate break-words hover:text-orange md:text-xl">{l}</a>
+                    <a key={l} href={c.href} className="block py-2 text-lg wrap-anywhere text-slate hover:text-orange md:text-xl lg:py-0">{l}</a>
                   ) : (
                     <p key={l} className="text-lg text-slate md:text-xl">{l}</p>
                   ),
@@ -74,24 +77,14 @@ export default function ContactPage() {
           <div>
             <h2 className="heading-lg">FAQ</h2>
             <p className="mt-6 mb-11 text-[17px] text-fog">Got a specific question? Contact us.</p>
-            <div className="flex flex-col gap-4">
-              {faqs.map((f, i) => (
-                <details key={f.q} open={i === 0} className="group rounded-[22px] border border-white/15 bg-white/[.035]">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-6 text-lg font-semibold [&::-webkit-details-marker]:hidden">
-                    {f.q}
-                    <span aria-hidden="true" className="text-2xl transition-transform group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="px-5 pb-6 text-[15px] leading-6 text-fog">{f.a}</p>
-                </details>
-              ))}
-            </div>
+            <FaqList items={faqs} tone="dark" />
           </div>
           <div className="flex flex-col justify-center">
             <h2 className="heading-lg">Let’s Work Together</h2>
             <p className="mt-6 mb-10 max-w-md text-lg text-fog">
               Have a project in mind? We’d love to hear about it. Let’s create something useful together.
             </p>
-            <a href="#contact-form" className="btn btn-ghost self-start">TELL US ABOUT YOUR PROJECT</a>
+            <ButtonLink href="#contact-form" variant="ghost" className="self-start">TELL US ABOUT YOUR PROJECT</ButtonLink>
           </div>
         </div>
       </section>
@@ -103,17 +96,12 @@ export default function ContactPage() {
             <h2 className="heading-lg">Let’s Connect!</h2>
             <p className="mt-8 text-2xl leading-snug text-slate md:text-[28px]">
               Use the form below, or send us an email at{" "}
-              <a href="mailto:info@itserviceshobart.com.au" className="text-navy underline decoration-orange underline-offset-4">
-                info@itserviceshobart.com.au
+              <a href={site.email.href} className="inline-block py-1.5 wrap-anywhere text-navy underline decoration-orange underline-offset-4 lg:py-0">
+                {site.email.label}
               </a>
             </p>
           </div>
-          <div>
-            <ContactForm />
-            <p className="mt-6 text-sm text-slate">
-              By submitting this form, you agree that IT Services Hobart may contact you about this enquiry.
-            </p>
-          </div>
+          <EnquiryForm submitLabel="SEND REQUEST" />
         </div>
       </section>
     </>

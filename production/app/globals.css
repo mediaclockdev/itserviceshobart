@@ -1,19 +1,46 @@
 @import "tailwindcss";
 
+/* Screens tall enough for sticky layouts, so not phones in landscape. */
+@custom-variant tall (@media (height >= 40rem));
+
 /* ---- Design tokens (match reference site) ----
    Use as Tailwind colours: bg-charcoal, text-orange, border-line, etc. */
 @theme inline {
   --color-charcoal: #241f21;      /* hero + footer background */
+  --color-ink: #071725;           /* headings on light */
   --color-navy: #192b33;          /* primary dark text / active states */
   --color-deep-blue: #0d355a;     /* icon tiles */
   --color-orange: #f15a26;        /* brand accent */
   --color-orange-strong: #ee4423; /* phone / CTA pill */
   --color-mist: #edf3fa;          /* light panels */
+  --color-cloud: #f5f5f7;         /* light grey section background */
   --color-line: #e6ebef;          /* light dividers */
+  --color-field: #cfd7dc;         /* form control borders */
+  --color-star: #fbbc05;          /* review stars */
   --color-slate: #536773;         /* secondary text on light */
   --color-silver: #d7dee5;        /* secondary text on dark */
   --color-fog: #c6d0d8;           /* muted text on dark */
   --font-sans: var(--font-manrope), Arial, Helvetica, sans-serif;
+
+  --radius-card: 20px;            /* cards, thumbnails */
+  --radius-feature: 28px;         /* large media, form card */
+  --shadow-card: 0 16px 28px rgb(75 42 22 / .1);
+  --shadow-feature: 0 28px 75px rgb(10 26 37 / .12);
+
+  /* Layout rhythm: pt-header, mb-heading, -mt-overlap, etc. */
+  --spacing-header: var(--header-height);
+  --spacing-section: var(--section-space);
+  --spacing-heading: var(--heading-space);
+  --spacing-overlap: 92px;        /* how far the trust banner sits over the hero */
+}
+
+/* Responsive layout values. Change spacing here, not in individual sections. */
+:root {
+  --header-height: 76px;
+  --section-space: clamp(3.5rem, 6vw, 5.5rem);  /* top and bottom of every section */
+  --heading-space: clamp(2rem, 4vw, 3.5rem);    /* section heading to its content */
+  --section-radius: clamp(2.5rem, 5.5vw, 5rem); /* curved section tops */
+  @media (width >= 48rem) { --header-height: 88px; }
 }
 
 body {
@@ -32,11 +59,49 @@ body {
   }
 }
 
+/* Content container: same gutters as shell, 1180px max. Use inside page sections. */
+@utility shell-content {
+  width: min(1180px, calc(100% - 32px));
+  margin-inline: auto;
+  @media (width >= 48rem) {
+    width: min(1180px, calc(100% - 80px));
+  }
+}
+
+/* Swipeable card row on phones. Above that, use normal grid classes.
+   The 16px matches the shell's side gutters, so cards scroll to the screen edge. */
+@utility swipe-row {
+  @media (width < 48rem) {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    & > * { scroll-snap-align: start; }
+  }
+}
+
+/* Text link with a 44px tap area */
+@utility tap-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 /* Vertical section spacing */
 @utility section {
-  padding-block: 68px;
-  @media (width >= 40rem) { padding-block: 82px; }
-  @media (width >= 64rem) { padding-block: 110px; }
+  padding-block: var(--section-space);
+}
+
+/* Curved top edge */
+@utility section-curve {
+  border-top-left-radius: var(--section-radius);
+  border-top-right-radius: var(--section-radius);
 }
 
 /* ---- Typography ---- */
@@ -52,14 +117,33 @@ body {
   text-transform: uppercase;
 }
 
+/* Home hero title */
+@utility heading-hero {
+  font-size: clamp(2.8rem, 4.8vw, 5.25rem);
+  line-height: 0.97;
+  font-weight: 700;
+  letter-spacing: -0.06em;
+}
+
 /* Large section heading */
 @utility heading-xl {
-  font-size: 45px;
-  line-height: 0.98;
-  font-weight: 800;
-  letter-spacing: -2.4px;
-  @media (width >= 48rem) { font-size: 56px; letter-spacing: -3px; }
-  @media (width >= 64rem) { font-size: 76px; letter-spacing: -4px; }
+  font-size: clamp(2.25rem, 9.6vw, 2.875rem);
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  @media (width >= 48rem) { font-size: clamp(2.875rem, 5.7vw, 5.125rem); }
+}
+
+/* Intro copy beside or below a section heading */
+@utility lead {
+  font-size: clamp(1.1875rem, 5.2vw, 1.375rem);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  @media (width >= 48rem) {
+    font-size: clamp(1.375rem, 2.6vw, 2.375rem);
+    line-height: 1.22;
+    letter-spacing: -0.035em;
+  }
 }
 
 /* Medium heading */
@@ -87,18 +171,19 @@ body {
   font-weight: 600;
   letter-spacing: -0.14px;
   transition: color .2s;
-  &:hover { color: var(--color-orange); }
+  @media (hover: hover) { &:hover { color: var(--color-orange); } }
 }
 
-/* Text link on dark backgrounds (footer) */
+/* Text link on dark backgrounds (footer). Below lg, padding gives it a 45px tap area. */
 @utility link-dark {
   display: block;
-  margin-bottom: 10px;
+  padding-block: 11px;
   color: var(--color-silver);
   font-size: 14px;
   line-height: 1.65;
+  @media (width >= 64rem) { margin-bottom: 10px; padding-block: 0; }
   transition: color .22s ease, transform .22s ease;
-  &:hover { color: var(--color-orange); transform: translateX(3px); }
+  @media (hover: hover) { &:hover { color: var(--color-orange); transform: translateX(3px); } }
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 
@@ -122,14 +207,21 @@ body {
   border: 1px solid rgb(255 255 255 / .48);
   background: rgb(36 31 33 / .16);
   backdrop-filter: blur(4px);
-  &:hover { background: #fff; color: var(--color-navy); }
+  @media (hover: hover) { &:hover { background: #fff; color: var(--color-navy); } }
+}
+
+/* Outline button for light backgrounds */
+@utility btn-outline {
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink);
+  @media (hover: hover) { &:hover { background: var(--color-ink); color: #fff; } }
 }
 
 /* Solid orange button */
 @utility btn-primary {
   color: #fff;
   background: var(--color-orange-strong);
-  &:hover { background: var(--color-orange); }
+  @media (hover: hover) { &:hover { background: var(--color-orange); } }
 }
 
 /* Compact orange pill (header phone) */
@@ -143,7 +235,7 @@ body {
   font-weight: 800;
   letter-spacing: -0.14px;
   transition: background-color .2s;
-  &:hover { background: var(--color-orange); }
+  @media (hover: hover) { &:hover { background: var(--color-orange); } }
   @media (width >= 48rem) { padding: 14px 22px; font-size: 14px; }
 }
 
@@ -206,11 +298,11 @@ body {
 
 /* Card / item title */
 @utility heading-card {
-  font-size: 30px;
-  line-height: 1.05;
+  font-size: 26px;
+  line-height: 1.1;
   font-weight: 700;
-  letter-spacing: -1.5px;
-  @media (width >= 48rem) { font-size: 38px; letter-spacing: -1.9px; }
+  letter-spacing: -1.1px;
+  @media (width >= 48rem) { font-size: 38px; line-height: 1.05; letter-spacing: -1.9px; }
 }
 
 /* ---- Forms ---- */
@@ -219,12 +311,23 @@ body {
 @utility field-input {
   width: 100%;
   padding: 15px 16px;
-  border: 1px solid #cfd7dc;
+  border: 1px solid var(--color-field);
   border-radius: 10px;
   background: #fff;
   color: var(--color-navy);
-  font-size: 17px;
+  font-size: 17px; /* keep at 16px or more, or iPhones zoom in on focus */
   transition: border-color .2s, box-shadow .2s;
+  &::placeholder { color: var(--color-slate); opacity: 1; }
   &:focus { outline: none; border-color: var(--color-orange); box-shadow: 0 0 0 3px rgb(241 90 38 / .15); }
   &[aria-invalid="true"] { border-color: var(--color-orange-strong); }
+}
+
+/* Custom arrow for selects. Use with field-input. */
+@utility field-select {
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23192b33' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5'/%3E%3C/svg%3E");
+  background-position: right 16px center;
+  background-size: 12px;
+  background-repeat: no-repeat;
 }

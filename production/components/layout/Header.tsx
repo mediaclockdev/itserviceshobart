@@ -3,81 +3,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-
-const categories = [
-  {
-    key: "plan",
-    icon: "P",
-    label: "Plan & Strategy",
-    visual: { src: "/assets/images/mega-strategy-planning.png", label: "Strategy & Planning" },
-    services: [
-      ["◌", "Technology Consulting", "Practical advice for Hobart businesses"],
-      ["◇", "Product Planning", "Scope, roadmap and delivery priorities"],
-      ["▦", "UX & UI Design", "Clear experiences for websites and apps"],
-      ["◎", "Digital Strategy", "A focused plan for sustainable growth"],
-    ],
-  },
-  {
-    key: "build",
-    icon: "B",
-    label: "Build & Develop",
-    visual: { src: "/assets/images/mega-web-app-development.png", label: "Web & App Development" },
-    services: [
-      ["⌘", "Web Development", "Fast, scalable business websites"],
-      ["▣", "Web Applications", "Purpose-built browser-based systems"],
-      ["◫", "Mobile App Development", "iOS and Android app experiences"],
-      ["⚙", "Software Development", "Reliable tools shaped around operations"],
-    ],
-  },
-  {
-    key: "growth",
-    icon: "G",
-    label: "Digital Growth",
-    visual: { src: "/assets/images/mega-digital-growth.png", label: "Digital Growth" },
-    services: [
-      ["↗", "Search Engine Optimisation", "Improve visibility in local search"],
-      ["✦", "Branding & Creative", "Consistent identity across every channel"],
-      ["◉", "Digital Marketing", "Campaigns built to attract real enquiries"],
-      ["▥", "Content & Social", "Useful content that supports conversion"],
-    ],
-  },
-  {
-    key: "integrate",
-    icon: "I",
-    label: "Integrate & Modernise",
-    visual: { src: "/assets/images/mega-connected-business-systems.png", label: "Connected Business Systems" },
-    services: [
-      ["⇄", "System Integration", "Connect the tools your team relies on"],
-      ["⌁", "CRM & POS Solutions", "Unify customer and sales workflows"],
-      ["☁", "Cloud Migration", "Move systems securely with less disruption"],
-      ["✉", "Business Email & Hosting", "Managed, secure and dependable setup"],
-    ],
-  },
-  {
-    key: "support",
-    icon: "S",
-    label: "Support & Scale",
-    visual: { src: "/assets/images/mega-support-maintenance.png", label: "Support & Maintenance" },
-    services: [
-      ["✓", "Ongoing Support", "Responsive help whenever it is needed"],
-      ["⌁", "Website Maintenance", "Updates, monitoring and improvements"],
-      ["◆", "Security & Backups", "Protect essential systems and information"],
-      ["⚡", "Onsite Technical Support", "Local assistance across Hobart"],
-    ],
-  },
-];
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/about-us", label: "About Us" },
-  { href: "/#blog-insights", label: "Blogs" },
-  { href: "/contact-us", label: "Contact" },
-];
+import { ChevronIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/icons";
+import { navLinks, serviceCategories } from "@/content/navigation";
+import { serviceHref } from "@/content/services";
+import { site } from "@/content/site";
+import MobileMenu from "./MobileMenu";
 
 export default function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [active, setActive] = useState(categories[0]);
+  const [active, setActive] = useState(serviceCategories[0]);
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -90,10 +25,14 @@ export default function Header() {
   };
 
   useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (!navRef.current?.contains(e.target as Node)) setMegaOpen(false);
+    const closeMenus = () => {
+      setMegaOpen(false);
+      setMobileOpen(false);
     };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMegaOpen(false);
+    const onClick = (e: MouseEvent) => {
+      if (!navRef.current?.contains(e.target as Node)) closeMenus();
+    };
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenus();
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
     return () => {
@@ -103,20 +42,22 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="relative z-50 bg-charcoal text-white">
-      <nav ref={navRef} className="shell relative flex h-[76px] items-center justify-between md:h-[88px]">
+    // Only the nav is positioned: a hero using `relative -mt-header` covers the
+    // header background while the nav stays on top.
+    <header className="bg-charcoal text-white">
+      <nav ref={navRef} className="shell relative z-50 flex h-header items-center justify-between">
         <Link href="/" aria-label="IT Services Hobart home" className="flex items-center">
           <Image
-            src="/assets/images/logo-it-services-hobart.webp"
+            src="/assets/images/shared/brand/logo-it-services-hobart.webp"
             alt="IT Services Hobart"
-            width={218}
+            width={147}
             height={70}
-            priority
+            loading="eager"
             className="h-[54px] w-auto md:h-[70px]"
           />
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-8 lg:flex">
           <Link href="/" className="nav-link">Home</Link>
           <button
             type="button"
@@ -129,25 +70,33 @@ export default function Header() {
             className="nav-link flex items-center gap-1.5"
           >
             Services
-            <svg aria-hidden="true" viewBox="0 0 12 8" width="11" height="7" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className={`transition ${megaOpen ? "rotate-180" : ""}`}>
-              <polyline points="1.5 1.75 6 6.25 10.5 1.75" />
-            </svg>
+            <ChevronIcon className={`w-[11px] transition ${megaOpen ? "rotate-180" : ""}`} />
           </button>
-          {links.slice(1).map((l) => (
+          {navLinks.slice(1).map((l) => (
             <Link key={l.href} href={l.href} className="nav-link">{l.label}</Link>
           ))}
-          <a href="tel:0410576590" className="btn-pill">☎&nbsp; 0410 576 590</a>
+          <a href={site.phone.href} className="btn-pill"><PhoneIcon className="mr-1.5 inline size-4" />{site.phone.label}</a>
         </div>
 
-        <button
-          type="button"
-          aria-label="Toggle navigation"
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen((v) => !v)}
-          className="grid size-[42px] place-items-center rounded-[10px] bg-white text-navy md:hidden"
-        >
-          {mobileOpen ? "×" : "☰"}
-        </button>
+        <div className="flex gap-2 lg:hidden">
+          <a
+            href={site.phone.href}
+            aria-label={`Call ${site.phone.label}`}
+            className="grid size-11 place-items-center rounded-[10px] bg-orange-strong text-white"
+          >
+            <PhoneIcon className="size-5" />
+          </a>
+          <button
+            type="button"
+            aria-label="Menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
+            onClick={() => setMobileOpen((v) => !v)}
+            className="grid size-11 place-items-center rounded-[10px] bg-white text-navy"
+          >
+            {mobileOpen ? <CloseIcon className="size-6" /> : <MenuIcon className="size-6" />}
+          </button>
+        </div>
 
         {/* Services mega menu (desktop) */}
         <div
@@ -155,10 +104,10 @@ export default function Header() {
           aria-hidden={!megaOpen}
           onMouseEnter={open}
           onMouseLeave={closeSoon}
-          className={`panel absolute top-full left-1/2 hidden w-[min(1240px,100%)] -translate-x-1/2 grid-cols-[300px_1fr_270px] gap-5 p-3.5 ${megaOpen ? "md:grid" : ""}`}
+          className={`panel absolute top-full left-1/2 hidden w-[min(1240px,100%)] -translate-x-1/2 grid-cols-[300px_1fr_270px] gap-5 p-3.5 ${megaOpen ? "lg:grid" : ""}`}
         >
           <div role="tablist" aria-label="Service categories" className="flex flex-col gap-2.5 rounded-[20px] bg-mist p-3">
-            {categories.map((c) => (
+            {serviceCategories.map((c) => (
               <button
                 key={c.key}
                 type="button"
@@ -180,7 +129,7 @@ export default function Header() {
             {active.services.map(([icon, title, desc]) => (
               <Link
                 key={title}
-                href="/#services"
+                href={serviceHref(title)}
                 onClick={() => setMegaOpen(false)}
                 className="group grid grid-cols-[44px_1fr_24px] items-center gap-3.5 border-r border-b border-line px-[18px] py-[22px] transition-colors hover:bg-mist [&:nth-child(2n)]:border-r-0"
               >
@@ -205,17 +154,7 @@ export default function Header() {
           </Link>
         </div>
 
-        {/* Mobile menu */}
-        {mobileOpen && (
-          <div className="panel absolute inset-x-0 top-full flex flex-col gap-1 p-4 md:hidden">
-            {[links[0], { href: "/#services", label: "Services" }, ...links.slice(1)].map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setMobileOpen(false)} className="rounded-[14px] px-3 py-3 font-semibold hover:bg-mist">
-                {l.label}
-              </Link>
-            ))}
-            <a href="tel:0410576590" className="btn-pill mt-2 text-center">☎&nbsp; 0410 576 590</a>
-          </div>
-        )}
+        {mobileOpen && <MobileMenu id="mobile-menu" onNavigate={() => setMobileOpen(false)} />}
       </nav>
     </header>
   );

@@ -1,0 +1,37 @@
+import type { ServiceId } from "../services";
+import type { ContentImage, Faq } from "../types";
+
+type SectionIntro = { eyebrow?: string; title: string; description?: string };
+
+type FormCopy = { title: string; description: string; submitLabel: string };
+
+/** Everything a service page shows. `components/service/ServicePage` renders it. */
+export type ServicePageContent = {
+  /** Sets the page heading, the service picked in the forms, the projects shown and the section ids. */
+  id: ServiceId;
+  meta: { title: string; description: string };
+  hero: {
+    eyebrow: string;
+    tagline: string;
+    description: string;
+    trustNote?: string;
+    form: FormCopy;
+  };
+  overview: SectionIntro & {
+    image: ContentImage;
+    reasons: { title: string; description: string }[];
+  };
+  /** Heading for this service's projects. The section is hidden if there are none. */
+  projects: SectionIntro;
+  offerings: SectionIntro & {
+    items: { title: string; paragraphs: string[]; points: string[] }[];
+  };
+  process: SectionIntro & {
+    steps: { title: string; description: string; image: ContentImage }[];
+  };
+  stack: SectionIntro & {
+    groups: { title: string; tools: string[] }[];
+  };
+  faqs: Faq[];
+  enquiry: FormCopy & { formTitle: string };
+};

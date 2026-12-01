@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -10,6 +11,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url), // makes canonical and social URLs absolute
   title: "IT Services Hobart | Websites, Software & Mobile Apps",
   description:
     "Websites, software and mobile apps that help businesses grow. Built by local experts with 8+ years of experience.",
