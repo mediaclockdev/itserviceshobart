@@ -41,7 +41,12 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
       const box = list.getBoundingClientRect();
       const line = innerHeight * 0.4;
       bar.style.setProperty("--progress", String(Math.min(Math.max((line - box.top) / box.height, 0), 1)));
-      bar.style.opacity = box.top < innerHeight && box.bottom > 0 ? "1" : "0";
+      // Clip the bar to its section, so it never runs over the next one.
+      const section = list.closest("section")?.getBoundingClientRect() ?? box;
+      const top = Math.max(section.top, 0);
+      const bottom = Math.max(innerHeight - section.bottom, 0);
+      bar.style.clipPath = `inset(${top}px 0 ${bottom}px 0)`;
+      bar.style.opacity = section.top < innerHeight && section.bottom > 0 ? "1" : "0";
     };
     const requestUpdate = () => {
       frame ||= requestAnimationFrame(update);
@@ -62,8 +67,10 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
       <div
         ref={barRef}
         aria-hidden="true"
-        className="fixed inset-y-0 left-0 z-10 hidden w-1 origin-top scale-y-(--progress) bg-orange opacity-0 transition-opacity pinned:block"
-      />
+        className="fixed inset-y-0 left-0 z-10 hidden w-1 opacity-0 transition-opacity pinned:block"
+      >
+        <div className="h-full origin-top scale-y-(--progress) bg-orange" />
+      </div>
       <div className="hidden pinned:block">
         <div className="sticky top-16">
           <p aria-hidden="true" className="text-9xl leading-none text-silver">
