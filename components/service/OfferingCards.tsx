@@ -16,6 +16,7 @@ type OfferingCardsProps = {
 /** Image cards that scroll past a pinned summary of the current one. Small screens show a plain list. */
 export default function OfferingCards({ id, label, items }: OfferingCardsProps) {
   const cardsRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -29,11 +30,40 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
       { rootMargin: "-40% 0px -60% 0px" },
     );
     cards.forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
+
+    // Orange bar on the screen's left edge, like the About page's Capabilities. It fills while the cards scroll past.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const list = cardsRef.current;
+      const bar = barRef.current;
+      if (!list || !bar) return;
+      const box = list.getBoundingClientRect();
+      const line = innerHeight * 0.4;
+      bar.style.setProperty("--progress", String(Math.min(Math.max((line - box.top) / box.height, 0), 1)));
+      bar.style.opacity = box.top < innerHeight && box.bottom > 0 ? "1" : "0";
+    };
+    const requestUpdate = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+    };
   }, []);
 
   return (
     <div className="pinned:grid pinned:grid-cols-[2fr_3fr] pinned:gap-16">
+      <div
+        ref={barRef}
+        aria-hidden="true"
+        className="fixed inset-y-0 left-0 z-10 hidden w-1 origin-top scale-y-(--progress) bg-orange opacity-0 transition-opacity pinned:block"
+      />
       <div className="hidden pinned:block">
         <div className="sticky top-16">
           <p aria-hidden="true" className="text-9xl leading-none text-silver">

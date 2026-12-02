@@ -105,13 +105,16 @@ body {
 
 /* Vertical section spacing */
 @utility section {
-  padding-block: var(--section-space);
+  padding-block: var(--section-top, var(--section-space)) var(--section-space);
 }
 
-/* Curved top edge */
+/* Curved top edge. On desktop the curve already reads as space, so the top padding is smaller. */
 @utility section-curve {
   border-top-left-radius: var(--section-radius);
   border-top-right-radius: var(--section-radius);
+  @media (width >= 64rem) {
+    --section-top: calc(var(--section-space) * 0.7);
+  }
 }
 
 /* ---- Typography ---- */
