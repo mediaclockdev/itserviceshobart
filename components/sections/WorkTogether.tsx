@@ -19,7 +19,7 @@ export default function WorkTogether({ id }: { id: string }) {
           <ButtonLink href={`${site.email.href}?subject=Project%20Enquiry`} variant="ghost" className="mt-8">
             TALK TO OUR HOBART TEAM
           </ButtonLink>
-          <div className="mt-3 flex flex-wrap gap-x-7 text-sm text-fog">
+          <div className="mt-4 flex flex-wrap gap-x-8 text-lg font-semibold text-fog md:text-xl">
             <a href={site.phone.href} className="tap-link hover:text-orange">{site.phone.label}</a>
             <a href={site.email.href} className="tap-link hover:text-orange">{site.email.label}</a>
           </div>

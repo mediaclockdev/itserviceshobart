@@ -7,18 +7,15 @@ export const purposeOptions = [...services.map((s) => s.title), "General Enquiry
   label: title,
 }));
 
-export const countryCodeOptions = [
-  { value: "+61", label: "AU +61" },
-  { value: "+91", label: "IN +91" },
-  { value: "+64", label: "NZ +64" },
-];
+/** Phone numbers are Australian. */
+export const COUNTRY_CODE = "+61";
 
 /** Hidden spam-trap field. The name is deliberately one browsers won't autofill. */
 export const HONEYPOT_FIELD = "hp_check";
 
 export const limits = { name: 100, email: 200, project: 5000 };
 
-export type EnquiryField = "purpose" | "name" | "email" | "countryCode" | "phone" | "project";
+export type EnquiryField = "purpose" | "name" | "email" | "phone" | "project";
 
 export type EnquiryState = {
   ok: boolean;

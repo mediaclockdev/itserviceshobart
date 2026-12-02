@@ -49,7 +49,6 @@ export default function Footer() {
         <div className="col-span-full md:col-span-1 md:row-span-2 lg:row-span-1">
           <h3 className="heading-label">Office</h3>
           <p>111 Macquarie St, Hobart TAS 7000, Australia</p>
-
           <Image
             src="/assets/images/shared/brand/logo-it-services-hobart.webp"
             alt="IT Services Hobart"

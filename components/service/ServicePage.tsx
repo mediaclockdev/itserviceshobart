@@ -3,6 +3,7 @@ import WorkTogether from "@/components/sections/WorkTogether";
 import { projects } from "@/content/projects";
 import type { ServicePageContent } from "@/content/service-pages/types";
 import { getService } from "@/content/services";
+import ServiceCapabilities from "./ServiceCapabilities";
 import ServiceFaq from "./ServiceFaq";
 import ServiceHero from "./ServiceHero";
 import ServiceOfferings from "./ServiceOfferings";
@@ -22,9 +23,10 @@ export default function ServicePage({ content }: { content: ServicePageContent }
   return (
     <>
       <ServiceHero service={service} offeringsId={offeringsId} {...content.hero} />
-      <ServiceOverview {...content.overview} />
+      <ServiceOfferings id={offeringsId} {...content.offerings} />
       {hasProjects && <ServiceProjects projects={serviceProjects} {...content.projects} />}
-      <ServiceOfferings id={offeringsId} curveFrom={hasProjects ? "dark" : undefined} {...content.offerings} />
+      <ServiceOverview curveFrom={hasProjects ? "dark" : "light"} {...content.overview} />
+      <ServiceCapabilities {...content.capabilities} />
       <ServiceProcess {...content.process} />
       <ServiceStack {...content.stack} />
       <ServiceFaq faqs={content.faqs} />

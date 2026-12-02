@@ -7,7 +7,6 @@ import Field, { fieldProps } from "@/components/ui/form/Field";
 import { cn } from "@/lib/cn";
 import { sendEnquiry } from "@/lib/enquiry/actions";
 import {
-  countryCodeOptions,
   HONEYPOT_FIELD,
   limits,
   purposeOptions,
@@ -63,7 +62,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
   const purpose = field("purpose", "Purpose of Contact");
   const name = field("name", "Your Name");
   const email = field("email", "Your Email");
-  const phone = field("phone", "Phone (optional)");
+  const phone = field("phone", "Phone");
   const project = field("project", "Tell us about your project");
 
   return (
@@ -109,20 +108,13 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
         </Field>
 
         <Field {...phone.wrapper}>
-          <div className="grid gap-3 min-[375px]:grid-cols-[7.5rem_1fr]">
-            <Select
-              name="countryCode"
-              aria-label="Country code"
-              defaultValue={values.countryCode ?? countryCodeOptions[0].value}
-              options={countryCodeOptions}
-            />
-            <Input
-              {...phone.control}
-              type="tel"
-              autoComplete="tel-national"
-              placeholder={compact ? "Phone (optional)" : "0410 576 590"}
-            />
-          </div>
+          <Input
+            {...phone.control}
+            type="tel"
+            required
+            autoComplete="tel-national"
+            placeholder={compact ? "Phone number" : "0410 576 590"}
+          />
         </Field>
 
         <Field {...project.wrapper}>

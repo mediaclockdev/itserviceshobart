@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import EnquiryPopup from "@/components/forms/EnquiryPopup";
 import JsonLd from "@/components/ui/JsonLd";
 import { site } from "@/content/site";
 import { businessJsonLd } from "@/lib/seo";
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <EnquiryPopup />
       </body>
     </html>
   );

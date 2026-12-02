@@ -27,6 +27,9 @@ export type ServicePageContent = {
   offerings: SectionIntro & {
     items: { title: string; image: ContentImage; paragraphs: string[]; points: string[] }[];
   };
+  capabilities: SectionIntro & {
+    items: { title: string; description: string }[];
+  };
   process: SectionIntro & {
     steps: { title: string; description: string; image: ContentImage }[];
   };

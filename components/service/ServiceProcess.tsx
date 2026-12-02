@@ -5,7 +5,7 @@ import type { ServicePageContent } from "@/content/service-pages/types";
 
 export default function ServiceProcess({ steps, ...intro }: ServicePageContent["process"]) {
   return (
-    <Section tone="muted" curveFrom="light">
+    <Section tone="muted" curveFrom="dark">
       <div className="shell-content">
         <SectionHeading {...intro} />
 

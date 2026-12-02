@@ -102,6 +102,37 @@ export const mobileAppDevelopment: ServicePageContent = {
     ],
   },
 
+  capabilities: {
+    eyebrow: "What We Build",
+    title: "Mobile App Development Capabilities",
+    items: [
+      {
+        title: "Native iOS & Android",
+        description: "Swift and Kotlin apps built for each platform's speed, look and feel.",
+      },
+      {
+        title: "Cross-Platform Apps",
+        description: "One Flutter or React Native codebase that runs on both iPhone and Android.",
+      },
+      {
+        title: "UI/UX Design",
+        description: "Clear, easy-to-use screens designed and tested with real users before we build.",
+      },
+      {
+        title: "Backend & API Integration",
+        description: "Secure servers, databases and connections to the systems your business already uses.",
+      },
+      {
+        title: "IoT & Wearables",
+        description: "Apps that talk to sensors, smart devices and wearables in real time.",
+      },
+      {
+        title: "Launch & Support",
+        description: "App Store and Google Play release, then updates, monitoring and fixes.",
+      },
+    ],
+  },
+
   process: {
     eyebrow: "How We Work",
     title: "Our Development Process & Strategy",
