@@ -1,13 +1,18 @@
 import type { Metadata } from "next";
 import ServicePage from "@/components/service/ServicePage";
+import JsonLd from "@/components/ui/JsonLd";
 import { mobileAppDevelopment } from "@/content/service-pages/mobile-app-development";
-import { getService } from "@/content/services";
+import { pageMetadata, serviceJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  ...mobileAppDevelopment.meta,
-  alternates: { canonical: getService(mobileAppDevelopment.id).href },
-};
+const path = "/mobile-app-development-hobart";
+
+export const metadata: Metadata = pageMetadata({ ...mobileAppDevelopment.meta, path });
 
 export default function MobileAppDevelopmentPage() {
-  return <ServicePage content={mobileAppDevelopment} />;
+  return (
+    <>
+      <JsonLd data={serviceJsonLd(mobileAppDevelopment, path)} />
+      <ServicePage content={mobileAppDevelopment} />
+    </>
+  );
 }

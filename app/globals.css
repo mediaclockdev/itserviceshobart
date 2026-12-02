@@ -6,6 +6,11 @@
 /* Screens with room for a pinned column beside scrolling cards. Can’t be negated with Tailwind’s “not” variant. */
 @custom-variant pinned (@media (width >= 64rem) and (height >= 44rem));
 
+/* Screens that can run the scroll-driven stage: all but very short ones, such as phones in landscape,
+   and short screens under 22rem wide, where the text leaves no room for the image.
+   Must match STAGE in components/about/CapabilityStage.tsx. */
+@custom-variant stage (@media (height >= 26rem) and ((width >= 22rem) or (height >= 32rem)) and (scripting: enabled) and (prefers-reduced-motion: no-preference));
+
 /* ---- Design tokens (match reference site) ----
    Use as Tailwind colours: bg-charcoal, text-orange, border-line, etc. */
 @theme inline {

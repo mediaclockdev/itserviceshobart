@@ -55,7 +55,8 @@ export default function Header() {
           <Image
             src="/assets/images/shared/brand/logo-it-services-hobart.webp"
             alt="IT Services Hobart"
-            width={185}
+            // The largest size below. If only one of these matches the size on screen, Next.js shows a warning.
+            width={260}
             height={88}
             loading="eager"
             className="h-16 w-[182px] object-contain sm:h-[76px] sm:w-[220px] lg:h-[78px] lg:w-[226px] min-[69rem]:h-[88px] min-[69rem]:w-[260px]"

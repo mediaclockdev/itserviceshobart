@@ -3,29 +3,6 @@
 
 import type { ContentImage } from "./types";
 
-export const stats: { label: string; value: string; image: ContentImage }[] = [
-  {
-    label: "Years of Industry Experience",
-    value: "8+",
-    image: { src: "/assets/images/home/stats/industry-experience.webp", alt: "IT professional working at computer monitors" },
-  },
-  {
-    label: "Core Technology Services",
-    value: "6",
-    image: { src: "/assets/images/home/stats/technology-services.webp", alt: "Business technology devices on an office desk" },
-  },
-  {
-    label: "Founded in Hobart",
-    value: "2018",
-    image: { src: "/assets/images/home/stats/founded-2018.webp", alt: "Glass plaque displaying 2018" },
-  },
-  {
-    label: "Local Focus",
-    value: "Hobart",
-    image: { src: "/assets/images/home/stats/hobart-waterfront.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
-  },
-];
-
 export type RoadmapStep = { title: string; description: string; image: ContentImage };
 
 export const roadmap: RoadmapStep[] = [

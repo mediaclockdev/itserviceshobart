@@ -81,7 +81,7 @@ export default function Footer() {
 
       <div className="relative z-10 mx-auto flex max-w-[1260px] items-center justify-center border-t border-white/30 py-[22px] text-center text-[13px] text-fog md:min-h-[76px] md:py-0 md:text-sm">
         <p>
-          © Copyright 2026 <strong className="font-bold text-white">IT Service Hobart.</strong> All Rights Reserved.
+          © Copyright 2026 <strong className="font-bold text-white">{site.name}.</strong> All Rights Reserved.
         </p>
       </div>
     </footer>
