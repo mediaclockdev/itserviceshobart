@@ -13,7 +13,7 @@ export const mobileAppDevelopment: ServicePageContent = {
 
   hero: {
     eyebrow: "Most Trusted Mobile App Development Service in Hobart",
-    tagline: "Innovative & Affordable Mobile App Solutions",
+    tagline: "Local & Affordable Mobile App Solutions",
     description:
       "We are privileged as the most trusted mobile app development service in Hobart, delivering innovative and affordable digital solutions to businesses across Tasmania.",
     trustNote: "Trusted by 100+ Businesses in Tasmania",

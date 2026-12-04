@@ -1,5 +1,6 @@
 import Reveal from "@/components/ui/Reveal";
 import type { Project } from "@/content/projects";
+import { cn } from "@/lib/cn";
 import ProjectMedia from "./ProjectMedia";
 
 type ProjectGridProps = {
@@ -11,8 +12,8 @@ type ProjectGridProps = {
 /** Staggered two-column project cards, for dark sections. */
 export default function ProjectGrid({ projects, showCategory = true }: ProjectGridProps) {
   return (
-    // Even cards sit 160px lower. The bottom padding makes room for them.
-    <div className="grid gap-10 md:grid-cols-2 md:gap-x-16 md:gap-y-14 md:pb-40 lg:gap-x-24">
+    // Even cards sit 160px lower. When the last card is one of them, the bottom padding makes room for it.
+    <div className={cn("grid gap-10 md:grid-cols-2 md:gap-x-16 md:gap-y-14 lg:gap-x-24", projects.length % 2 === 0 && "md:pb-40")}>
       {projects.map((project, i) => (
         <ProjectCard key={project.title} number={String(i + 1).padStart(2, "0")} showCategory={showCategory} {...project} />
       ))}

@@ -7,6 +7,7 @@ import Field, { fieldProps } from "@/components/ui/form/Field";
 import { cn } from "@/lib/cn";
 import { sendEnquiry } from "@/lib/enquiry/actions";
 import {
+  COUNTRY_CODE,
   HONEYPOT_FIELD,
   limits,
   purposeOptions,
@@ -108,13 +109,17 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
         </Field>
 
         <Field {...phone.wrapper}>
-          <Input
-            {...phone.control}
-            type="tel"
-            required
-            autoComplete="tel-national"
-            placeholder={compact ? "Phone number" : "0410 576 590"}
-          />
+          {/* Australian numbers only. The server adds +61 and drops a leading 0, so "0410…" works too. */}
+          <div className="field-prefixed">
+            <span aria-hidden="true">{COUNTRY_CODE}</span>
+            <input
+              {...phone.control}
+              type="tel"
+              required
+              autoComplete="tel-national"
+              placeholder={compact ? "Phone number" : "410 576 590"}
+            />
+          </div>
         </Field>
 
         <Field {...project.wrapper}>

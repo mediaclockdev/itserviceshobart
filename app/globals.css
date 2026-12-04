@@ -3,8 +3,12 @@
 /* Screens tall enough for sticky layouts, so not phones in landscape. */
 @custom-variant tall (@media (height >= 40rem));
 
-/* Screens with room for a pinned column beside scrolling cards. Can’t be negated with Tailwind’s “not” variant. */
-@custom-variant pinned (@media (width >= 64rem) and (height >= 44rem));
+/* Screens with room for a pinned column beside scrolling cards. Can’t be negated with Tailwind’s “not” variant.
+   Down to 600px tall, so short laptop windows (or ones with DevTools open) still get it. */
+@custom-variant pinned (@media (width >= 64rem) and (height >= 37.5rem));
+
+/* Screens tall enough for the full-size pinned column. Below this it is more compact, so it still fits. */
+@custom-variant roomy (@media (height >= 44rem));
 
 /* Screens that can run the scroll-driven stage: all but very short ones, such as phones in landscape,
    and short screens under 22rem wide, where the text leaves no room for the image.
@@ -45,7 +49,7 @@
 /* Responsive layout values. Change spacing here, not in individual sections. */
 :root {
   --header-height: 84px;
-  --section-space: clamp(3.5rem, 6vw, 5.5rem);  /* top and bottom of every section */
+  --section-space: clamp(1.5rem, 2.5vw, 2rem);  /* top and bottom of every section: 24px on phones, 32px on desktop */
   --heading-space: clamp(2rem, 4vw, 3.5rem);    /* section heading to its content */
   --section-radius: clamp(2.5rem, 5.5vw, 5rem); /* curved section tops */
   @media (width >= 40rem) { --header-height: 90px; }
@@ -103,18 +107,15 @@ body {
   min-height: 44px;
 }
 
-/* Vertical section spacing */
+/* Vertical section spacing, the same at the top and bottom */
 @utility section {
-  padding-block: var(--section-top, var(--section-space)) var(--section-space);
+  padding-block: var(--section-space);
 }
 
-/* Curved top edge. On desktop the curve already reads as space, so the top padding is smaller. */
+/* Curved top edge */
 @utility section-curve {
   border-top-left-radius: var(--section-radius);
   border-top-right-radius: var(--section-radius);
-  @media (width >= 64rem) {
-    --section-top: calc(var(--section-space) * 0.7);
-  }
 }
 
 /* ---- Typography ---- */
@@ -124,10 +125,12 @@ body {
   display: block;
   margin-bottom: 16px;
   color: var(--color-orange);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: 2.2px;
+  letter-spacing: 0.15em;
+  line-height: 1.3;
   text-transform: uppercase;
+  @media (width >= 48rem) { font-size: 20px; }
 }
 
 /* Home hero title */
@@ -353,6 +356,25 @@ body {
   &::placeholder { color: var(--color-slate); opacity: 1; }
   &:focus { outline: none; border-color: var(--color-orange); box-shadow: 0 0 0 3px rgb(241 90 38 / .15); }
   &[aria-invalid="true"] { border-color: var(--color-orange-strong); }
+}
+
+/* Looks like field-input, with a fixed prefix (such as the +61 country code) in front of the input.
+   Put a <span> for the prefix and a plain <input> inside. */
+@utility field-prefixed {
+  display: flex;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-field);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-navy);
+  font-size: 17px; /* keep at 16px or more, or iPhones zoom in on focus */
+  transition: border-color .2s, box-shadow .2s;
+  &:focus-within { border-color: var(--color-orange); box-shadow: 0 0 0 3px rgb(241 90 38 / .15); }
+  &:has([aria-invalid="true"]) { border-color: var(--color-orange-strong); }
+  & > span { display: grid; place-items: center; padding-inline: 16px; border-right: 1px solid var(--color-field); color: var(--color-slate); }
+  & > input { flex: 1; min-width: 0; padding: 15px 16px; background: transparent; outline: none; }
+  & > input::placeholder { color: var(--color-slate); opacity: 1; }
 }
 
 /* Custom arrow for selects. Use with field-input. */

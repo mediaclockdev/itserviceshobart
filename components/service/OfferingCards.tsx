@@ -20,26 +20,24 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const cards = Array.from(cardsRef.current?.children ?? []);
-    // A card becomes active when it crosses a line 40% down the screen. Between cards, the last one stays active.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries.find((item) => item.isIntersecting);
-        if (entry) setActive(cards.indexOf(entry.target));
-      },
-      { rootMargin: "-40% 0px -60% 0px" },
-    );
-    cards.forEach((card) => observer.observe(card));
-
-    // Orange bar on the screen's left edge, like the About page's Capabilities. It fills while the cards scroll past.
     let frame = 0;
     const update = () => {
       frame = 0;
       const list = cardsRef.current;
       const bar = barRef.current;
       if (!list || !bar) return;
-      const box = list.getBoundingClientRect();
       const line = innerHeight * 0.4;
+
+      // The active card is the last one whose top has passed a line 40% down the screen, or the first card before any has.
+      // Worked out from positions on every scroll, as an IntersectionObserver on a thin line misses fast scrolls.
+      let next = 0;
+      Array.from(list.children).forEach((card, i) => {
+        if (card.getBoundingClientRect().top <= line) next = i;
+      });
+      setActive(next);
+
+      // Orange bar on the screen's left edge, like the About page's Capabilities. It fills while the cards scroll past.
+      const box = list.getBoundingClientRect();
       bar.style.setProperty("--progress", String(Math.min(Math.max((line - box.top) / box.height, 0), 1)));
       // Clip the bar to its section, so it never runs over the next one.
       const section = list.closest("section")?.getBoundingClientRect() ?? box;
@@ -55,7 +53,6 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
     window.addEventListener("scroll", requestUpdate, { passive: true });
     window.addEventListener("resize", requestUpdate);
     return () => {
-      observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", requestUpdate);
       window.removeEventListener("resize", requestUpdate);
@@ -72,12 +69,12 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
         <div className="h-full origin-top scale-y-(--progress) bg-orange" />
       </div>
       <div className="hidden pinned:block">
-        <div className="sticky top-16">
-          <p aria-hidden="true" className="text-9xl leading-none text-silver">
+        <div className="sticky top-8 roomy:top-16">
+          <p aria-hidden="true" className="text-7xl leading-none text-silver roomy:text-9xl">
             {String(active + 1).padStart(2, "0")}
           </p>
 
-          <nav aria-label={label} className="mt-8 flex flex-col">
+          <nav aria-label={label} className="mt-4 flex flex-col roomy:mt-8">
             {items.map((item, i) => (
               <a
                 key={item.title}
@@ -96,7 +93,7 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
           </nav>
 
           {/* Repeats the active card's text, which screen readers get from the card itself. */}
-          <div aria-hidden="true" className="mt-8">
+          <div aria-hidden="true" className="mt-4 roomy:mt-8">
             <p className="heading-card">{items[active].title}</p>
             <p className="mt-3 body-text text-slate">{items[active].paragraphs[0]}</p>
           </div>

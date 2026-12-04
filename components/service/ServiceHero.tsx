@@ -32,9 +32,10 @@ export default function ServiceHero({
       />
       <div aria-hidden="true" className="absolute inset-0 bg-linear-to-r from-charcoal via-charcoal/85 to-charcoal/75 lg:to-charcoal/40" />
 
-      <div className="shell-content section relative grid items-center gap-10 max-md:pt-4 lg:grid-cols-[6fr_5fr] lg:gap-16">
+      {/* Little top padding, as the header already sits above. The bottom matches every other section's,
+          measured to where the next section's curve starts (it overlaps the section's own bottom padding). */}
+      <div className="shell-content relative grid items-center gap-10 pt-4 pb-section md:pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-6">
         <div>
-
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="heading-hero text-balance"><RevealWords text={service.title} /></h1>
           <p className="lead mt-5"><RevealWords text={tagline} /></p>
