@@ -237,7 +237,7 @@ export const mobileAppDevelopment: ServicePageContent = {
         description:
           "We start by analysing your business needs, audience, and competitors to define the right mobile strategy.",
         image: {
-          src: "/assets/images/shared/process/discovery-planning.jpg",
+          src: "/assets/images/shared/process/discovery-planning.webp",
           alt: "Team planning a project around a whiteboard",
         },
       },
@@ -255,7 +255,7 @@ export const mobileAppDevelopment: ServicePageContent = {
         description:
           "We code using the latest frameworks, integrate APIs and back-end systems, and ensure flawless performance.",
         image: {
-          src: "/assets/images/shared/process/design-development.jpg",
+          src: "/assets/images/shared/process/design-development.webp",
           alt: "Two people working on app designs and code across several monitors",
         },
       },

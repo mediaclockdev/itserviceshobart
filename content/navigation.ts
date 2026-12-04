@@ -31,7 +31,7 @@ export const serviceCategories = [
     key: "marketing",
     icon: "D",
     label: "Digital Marketing",
-    visual: { src: "/assets/images/shared/projects/ksi-karkab.png", label: "Digital Marketing" },
+    visual: { src: "/assets/images/shared/projects/karkab.webp", label: "Digital Marketing" },
     services: [
       ["◉", "Digital Marketing", "Campaigns built to attract real enquiries"],
       ["↗", "SEO Services", "Improve visibility in local search"],

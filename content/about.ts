@@ -12,7 +12,7 @@ export const whyUs: { title: string; description: string; image: ContentImage }[
     description:
       "IT Services Hobart brings more than eight years of industry experience across website design, mobile app development, custom software and digital marketing.",
     image: {
-      src: "/assets/images/shared/process/discovery-planning.jpg",
+      src: "/assets/images/shared/process/discovery-planning.webp",
       alt: "Team planning a project around a whiteboard",
     },
   },
@@ -30,7 +30,7 @@ export const whyUs: { title: string; description: string; image: ContentImage }[
     description:
       "Useful technology needs more than development alone. Design, user experience, reliability, hosting, support and long-term maintenance must work together.",
     image: {
-      src: "/assets/images/shared/process/design-development.jpg",
+      src: "/assets/images/shared/process/design-development.webp",
       alt: "Two people working on app designs and code across several monitors",
     },
   },

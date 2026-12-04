@@ -11,7 +11,7 @@ export const roadmap: RoadmapStep[] = [
     description:
       "We define your goals, users, requirements, priorities, scope and success measures before the project begins.",
     image: {
-      src: "/assets/images/shared/process/discovery-planning.jpg",
+      src: "/assets/images/shared/process/discovery-planning.webp",
       alt: "Discovery and Planning workshop defining users, requirements, priorities, scope and success measures",
     },
   },
@@ -29,7 +29,7 @@ export const roadmap: RoadmapStep[] = [
     description:
       "We create the user experience and interface, then build the approved solution through staged, responsive development.",
     image: {
-      src: "/assets/images/shared/process/design-development.jpg",
+      src: "/assets/images/shared/process/design-development.webp",
       alt: "Design and Development workspace showing responsive interface flows, wireframes and implementation code",
     },
   },

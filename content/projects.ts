@@ -45,7 +45,7 @@ export const projects: Project[] = [
     description:
       "A karaoke singing experience for discovering songs, recording performances and enjoying music through a mobile-first interface.",
     image: {
-      src: "/assets/images/shared/projects/ksi-karkab.png",
+      src: "/assets/images/shared/projects/karkab.webp",
       alt: "Karaoke singing mobile application displayed on a smartphone",
     },
     video: "/assets/videos/ksi-karkab-preview.mp4",

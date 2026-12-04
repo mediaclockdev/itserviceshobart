@@ -97,10 +97,10 @@ export const crossPlatformAppDevelopment = {
     eyebrow: "Lorem Ipsum",
     title: "Our 6-Step Process",
     steps: [
-      { title: "Lorem Ipsum", description: lorem, image: { src: "/assets/images/shared/process/discovery-planning.jpg", alt: "Team planning a project around a whiteboard" } },
+      { title: "Lorem Ipsum", description: lorem, image: { src: "/assets/images/shared/process/discovery-planning.webp", alt: "Team planning a project around a whiteboard" } },
       { title: "Dolor Sit Amet", description: lorem, image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out an app's structure" } },
       { title: "Consectetur Adipiscing", description: lorem, image: { src: "/assets/images/shared/blog/app-development-customer-engagement.png", alt: "Designer arranging mobile app wireframes on a glass wall" } },
-      { title: "Sed Do Eiusmod", description: lorem, image: { src: "/assets/images/shared/process/design-development.jpg", alt: "Two people working on app designs and code across several monitors" } },
+      { title: "Sed Do Eiusmod", description: lorem, image: { src: "/assets/images/shared/process/design-development.webp", alt: "Two people working on app designs and code across several monitors" } },
       { title: "Tempor Incididunt", description: lorem, image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Developer reviewing test results across several monitors" } },
       { title: "Ut Labore Et Dolore", description: lorem, image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team supporting an app after launch" } },
     ],

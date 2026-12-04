@@ -31,7 +31,9 @@ export default function Header() {
       setMobileOpen(false);
     };
     const onClick = (e: MouseEvent) => {
-      if (!navRef.current?.contains(e.target as Node)) closeMenus();
+      // The path is fixed when the click starts. Checking e.target instead fails when the click swaps the clicked
+      // element out, as tapping the menu icon does: it's no longer in the nav, so the menu closed as soon as it opened.
+      if (navRef.current && !e.composedPath().includes(navRef.current)) closeMenus();
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenus();
     document.addEventListener("click", onClick);
