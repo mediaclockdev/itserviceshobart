@@ -290,24 +290,48 @@ export const mobileAppDevelopment: ServicePageContent = {
 
   faqs: [
     {
-      q: "What types of mobile apps do you build?",
-      a: "We build Android, iOS, and IoT mobile apps for industries such as retail, healthcare, logistics, education, and real estate.",
+      q: "How much does it cost to build an app in Hobart?",
+      a: "It depends on scope, platforms, features, and integrations, which is why we scope each project after a discovery phase instead of quoting from a fixed list. You’ll get a written estimate tied to a clear feature list, so you know exactly what you’re paying for.",
     },
     {
-      q: "What makes your services affordable?",
-      a: "We offer flexible packages tailored to your goals and budget, ensuring quality app development without unnecessary costs.",
+      q: "Should I build a native app or a cross-platform app?",
+      a: "Native apps, built specifically for iOS or Android, tend to perform better and access device features more directly. Cross-platform frameworks like Flutter or React Native let you build once for both platforms at a lower cost. We recommend whichever fits your budget and what the app needs to do.",
     },
     {
       q: "How long does app development take?",
-      a: "A basic app typically takes 3–4 months, while complex or IoT-integrated projects can take 6–12 months.",
+      a: "A simple app typically takes 3–4 months. A more complex custom app can take 6–9 months, and IoT-integrated projects can run 6–12 months. We confirm a realistic timeline while scoping.",
     },
     {
-      q: "Do you provide maintenance and updates?",
-      a: "Yes, we provide continuous support, updates, and version enhancements after deployment.",
+      q: "Do you build for both iOS and Android?",
+      a: "Yes. We build both, either as separate native apps or through a cross-platform framework, depending on the project.",
     },
     {
-      q: "Why choose IT Services Hobart?",
-      a: "Because we’re both the most trusted and most affordable app developers in Hobart, combining local expertise, modern technology, and transparent pricing to deliver mobile apps that truly perform.",
+      q: "Do I need designs ready before I come to you?",
+      a: "No, though it helps. If you haven’t done UX/UI design yet, we can start there or begin with scoping if the idea still needs shaping.",
+    },
+    {
+      q: "Do you handle App Store and Google Play submission?",
+      a: "Yes. Submission and approval are part of our process, along with support afterwards if anything needs fixing or updating.",
+    },
+    {
+      q: "What happens after the app launches?",
+      a: "We stay involved with fixes, updates, OS compatibility changes and scaling as your user base grows, instead of handing over the finished app and stepping away.",
+    },
+    {
+      q: "Can you connect the app to my existing website or software?",
+      a: "Yes. We integrate with websites, databases, CRMs, payment systems, and third-party tools through APIs.",
+    },
+    {
+      q: "Where is IT Services Hobart based?",
+      a: "We’re based in Hobart, Tasmania, and work with clients across Tasmania and the rest of Australia, in person or remotely.",
+    },
+    {
+      q: "Do you work with businesses outside Hobart?",
+      a: "Yes. Most of our development work can happen remotely, so being in Launceston, Devonport or interstate doesn’t change the process.",
+    },
+    {
+      q: "Is the first consultation free?",
+      a: "Yes. The initial conversation is free, with no obligation to continue.",
     },
   ],
 
