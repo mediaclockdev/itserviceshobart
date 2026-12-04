@@ -102,6 +102,101 @@ export const mobileAppDevelopment: ServicePageContent = {
     ],
   },
 
+  services: {
+    title: "What We Can Do for Your Mobile App",
+    description:
+      "Whatever stage your app is at, there’s a service for it. Pick the one that matches where you are today.",
+    items: [
+      {
+        title: "New App Builds",
+        icon: "rocket",
+        tags: ["iOS", "Android", "MVP"],
+        description:
+          "A first release focused on the user journeys that prove your product, with room to grow after launch.",
+      },
+      {
+        title: "App Rebuilds and Replatforming",
+        icon: "refresh",
+        tags: ["Native", "Cross-platform"],
+        description:
+          "Move an ageing or struggling app onto a modern, maintainable codebase, keeping your existing users and data intact.",
+      },
+      {
+        title: "Backend and Device Integration",
+        icon: "plug",
+        tags: ["APIs", "Push", "Payments"],
+        description:
+          "Connect your app to your existing systems, payments, notifications, location, camera and device sensors.",
+      },
+      {
+        title: "Offline Functionality and Performance Optimisation",
+        icon: "bolt",
+        tags: ["Offline Mode", "Sync", "Speed"],
+        description:
+          "Apps that keep working on poor networks, load quickly and handle data sync sensibly, which matters across regional Tasmania.",
+      },
+      {
+        title: "App Release and Store Management",
+        icon: "upload",
+        tags: ["App Store", "Google Play", "CI/CD"],
+        description:
+          "We take care of signing, build pipelines, testing tracks and store review preparation, so every release is smooth and repeatable.",
+      },
+      {
+        title: "Mobile App Review and Assessment",
+        icon: "search",
+        tags: ["Audit", "Risk Report", "Roadmap"],
+        description:
+          "We review your app and release process, then give you a clear list of risks and a practical plan to fix them.",
+      },
+    ],
+  },
+
+  expectations: {
+    title: "What You Can Expect from Us",
+    description:
+      "Every project is different. Here’s what working with us looks like, depending on where you’re starting from.",
+    scenarios: [
+      {
+        title: "If you have an idea but no plan",
+        description:
+          "We start with discovery. We shape the idea, define your users, and set a realistic first release. You’ll receive a written scope and a clear estimate before committing to a build.",
+      },
+      {
+        title: "If you’re a business replacing spreadsheets, paper or manual processes",
+        description:
+          "We map how your team works today and design an app that fits, then connect it to the tools you already use, so you don’t have to start over.",
+      },
+      {
+        title: "If you already have an app that isn’t working",
+        description:
+          "We review it first. You get an honest assessment of what’s wrong and whether to fix, rebuild, or replatform, with costs and priorities laid out.",
+      },
+      {
+        title: "If you have designs or a developer’s code already",
+        description:
+          "We build from what you have. We’ll review it, flag risks early and carry on from where you are without reinventing the work.",
+      },
+      {
+        title: "If you’re building something personal or passion-driven",
+        description:
+          "We’ll keep the scope lean, focus on the features that matter most and help you launch something you can grow at your own pace.",
+      },
+    ],
+    included: {
+      title: "What every client gets",
+      items: [
+        "A named point of contact, in Hobart, who answers your calls",
+        "Plain-English updates, with no jargon and no surprises",
+        "Working demos at the end of every sprint",
+        "A written scope and estimate before development starts",
+        // TODO: check with the client. The brief marked this one "[confirm this]".
+        "Full ownership of your code and designs",
+        "Support and updates after launch",
+      ],
+    },
+  },
+
   capabilities: {
     eyebrow: "What We Build",
     title: "Mobile App Development Capabilities",

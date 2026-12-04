@@ -429,6 +429,7 @@ body {
 
 @keyframes reveal-word { from { transform: translateY(140%); } }
 @keyframes reveal-block { from { opacity: 0; transform: translateY(40px); } }
+@keyframes expectations-timer { from { transform: scaleX(0); } }
 @keyframes scroll-word { from { color: color-mix(in srgb, currentColor 50%, transparent); } }
 
 /* ---- FAQ answers ----

@@ -144,10 +144,10 @@ export default function Header() {
             role="tabpanel"
             className="grid grid-cols-2 content-start py-[7px] transition duration-320 motion-reduce:transition-none starting:translate-x-[18px] starting:opacity-0"
           >
-            {active.services.map(([icon, title, desc]) => (
+            {active.services.map(([icon, title, desc, href]) => (
               <Link
                 key={title}
-                href={serviceHref(title)}
+                href={href ?? serviceHref(title)}
                 onClick={() => setMegaOpen(false)}
                 className="group grid grid-cols-[44px_1fr_24px] items-center gap-3.5 border-r border-b border-line px-[18px] py-[22px] transition-colors hover:bg-mist [&:nth-child(2n)]:border-r-0"
               >

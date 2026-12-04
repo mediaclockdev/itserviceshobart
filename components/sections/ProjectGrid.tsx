@@ -9,23 +9,38 @@ type ProjectGridProps = {
   showCategory?: boolean;
 };
 
-/** Staggered two-column project cards, for dark sections. */
+/** Staggered project cards, for dark sections. Two columns, or one row of three when there are exactly three. */
 export default function ProjectGrid({ projects, showCategory = true }: ProjectGridProps) {
+  const three = projects.length === 3;
   return (
-    // Even cards sit 160px lower. When the last card is one of them, the bottom padding makes room for it.
-    <div className={cn("grid gap-10 md:grid-cols-2 md:gap-x-16 md:gap-y-14 lg:gap-x-24", projects.length % 2 === 0 && "md:pb-40")}>
+    <div
+      className={cn(
+        "grid gap-10",
+        three
+          ? // The middle card sits 96px lower from lg, and the bottom padding makes room for it.
+            "md:grid-cols-2 md:gap-x-10 md:gap-y-14 lg:grid-cols-3 lg:pb-24"
+          : // Even cards sit 160px lower. When the last card is one of them, the bottom padding makes room for it.
+            cn("md:grid-cols-2 md:gap-x-16 md:gap-y-14 lg:gap-x-24", projects.length % 2 === 0 && "md:pb-40"),
+      )}
+    >
       {projects.map((project, i) => (
-        <ProjectCard key={project.title} number={String(i + 1).padStart(2, "0")} showCategory={showCategory} {...project} />
+        <ProjectCard
+          key={project.title}
+          number={String(i + 1).padStart(2, "0")}
+          showCategory={showCategory}
+          className={three ? "lg:nth-2:top-24" : "md:even:top-40"}
+          {...project}
+        />
       ))}
     </div>
   );
 }
 
-type ProjectCardProps = Project & { number: string; showCategory: boolean };
+type ProjectCardProps = Project & { number: string; showCategory: boolean; className: string };
 
-function ProjectCard({ number, showCategory, category, title, description, image, video }: ProjectCardProps) {
+function ProjectCard({ number, showCategory, className, category, title, description, image, video }: ProjectCardProps) {
   return (
-    <Reveal as="article" className="relative md:even:top-40">
+    <Reveal as="article" className={cn("relative", className)}>
       <ProjectMedia image={image} video={video} />
       {showCategory && (
         <p className="mt-5 -mb-2 text-sm font-extrabold tracking-[.14em] text-orange uppercase">

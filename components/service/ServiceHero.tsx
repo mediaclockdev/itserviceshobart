@@ -4,23 +4,36 @@ import { ButtonLink } from "@/components/ui/Button";
 import { RevealWords } from "@/components/ui/Reveal";
 import type { ServicePageContent } from "@/content/service-pages/types";
 import type { Service } from "@/content/services";
+import { cn } from "@/lib/cn";
 
-type ServiceHeroProps = ServicePageContent["hero"] & { service: Service; offeringsId: string };
+type ServiceHeroProps = ServicePageContent["hero"] & {
+  service: Service;
+  offeringsId: string;
+  /** Heading, if not the service's title. */
+  title?: string;
+  /** Starts the form's id. Must differ between pages, as Next.js can keep several in the DOM. */
+  idPrefix?: string;
+  /** False when the next section doesn't curve up over the hero, so the hero needs no room for it. */
+  overlapped?: boolean;
+};
 
 /** Starts behind the header and runs under the next section's curved corners. The enquiry form sits beside the intro, or below it on smaller screens. */
 export default function ServiceHero({
   service,
   offeringsId,
+  title = service.title,
+  idPrefix = service.id,
+  overlapped = true,
   eyebrow,
   tagline,
   description,
   trustNote,
   form,
 }: ServiceHeroProps) {
-  const quoteId = `${service.id}-quote`;
+  const quoteId = `${idPrefix}-quote`;
 
   return (
-    <section className="relative -mt-header overflow-hidden bg-charcoal pt-header pb-(--section-radius) text-white">
+    <section className={cn("relative -mt-header overflow-hidden bg-charcoal pt-header text-white", overlapped && "pb-(--section-radius)")}>
       <Image
         src={service.image.src}
         alt=""
@@ -37,7 +50,7 @@ export default function ServiceHero({
       <div className="shell-content relative grid items-center gap-10 pt-4 pb-section md:pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-6">
         <div>
           <p className="eyebrow">{eyebrow}</p>
-          <h1 className="heading-hero text-balance"><RevealWords text={service.title} /></h1>
+          <h1 className="heading-hero text-balance"><RevealWords text={title} /></h1>
           <p className="lead mt-5"><RevealWords text={tagline} /></p>
           <p className="body-text mt-4 max-w-xl text-fog">{description}</p>
 

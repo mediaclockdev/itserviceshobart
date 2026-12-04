@@ -5,9 +5,9 @@ import type { ServicePageContent } from "@/content/service-pages/types";
 import StackIcon from "./StackIcon";
 
 /** The live site's technology cards, with this site's text styles and colours. */
-export default function ServiceStack({ groups, ...intro }: ServicePageContent["stack"]) {
+export default function ServiceStack({ groups, curveFrom = "light", ...intro }: ServicePageContent["stack"] & { curveFrom?: "light" | "muted" | "dark" }) {
   return (
-    <Section tone="dark" curveFrom="muted">
+    <Section tone="dark" curveFrom={curveFrom}>
       <div className="shell-content">
         <SectionHeading layout="center" {...intro} />
 

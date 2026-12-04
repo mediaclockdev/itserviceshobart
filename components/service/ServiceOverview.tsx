@@ -5,7 +5,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import type { ServicePageContent } from "@/content/service-pages/types";
 
 type ServiceOverviewProps = ServicePageContent["overview"] & {
-  curveFrom: "light" | "dark";
+  curveFrom: "muted" | "dark";
 };
 
 /** Why choose us: a narrow image on the left, the reasons on the right. */

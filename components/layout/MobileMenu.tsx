@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useId, useState } from "react";
 import Collapse from "@/components/ui/Collapse";
 import { ChevronIcon, PhoneIcon } from "@/components/ui/icons";
-import { navLinks } from "@/content/navigation";
-import { serviceHref, services } from "@/content/services";
+import { navLinks, serviceCategories } from "@/content/navigation";
+import { serviceHref } from "@/content/services";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
 
@@ -39,19 +39,27 @@ export default function MobileMenu({ id, onNavigate }: MobileMenuProps) {
           <ChevronIcon className={cn("w-3 transition-transform", servicesOpen && "rotate-180")} />
         </button>
         <Collapse open={servicesOpen} id={servicesId}>
-          <ul className="mb-2 ml-3 border-l-2 border-line pl-2">
-            {services.map(({ id: serviceId, title }) => (
-              <li key={serviceId}>
-                <Link
-                  href={serviceHref(title)}
-                  onClick={onNavigate}
-                  className="block rounded-[14px] px-3 py-2.5 text-slate hover:bg-mist"
-                >
-                  {title}
-                </Link>
-              </li>
+          {/* Same groups as the desktop dropdown, each under a small label. */}
+          <div className="mb-2 ml-3 flex flex-col gap-3 border-l-2 border-line pt-1 pl-2">
+            {serviceCategories.map((category) => (
+              <div key={category.key}>
+                <p className="px-3 pb-1 text-xs font-extrabold tracking-wider text-orange-strong uppercase">{category.label}</p>
+                <ul>
+                  {category.services.map(([, title, , href]) => (
+                    <li key={title}>
+                      <Link
+                        href={href ?? serviceHref(title)}
+                        onClick={onNavigate}
+                        className="block rounded-[14px] px-3 py-2.5 text-slate hover:bg-mist"
+                      >
+                        {title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </Collapse>
       </div>
 

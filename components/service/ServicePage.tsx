@@ -4,12 +4,14 @@ import { projects } from "@/content/projects";
 import type { ServicePageContent } from "@/content/service-pages/types";
 import { getService } from "@/content/services";
 import ServiceCapabilities from "./ServiceCapabilities";
+import ServiceExpectations from "./ServiceExpectations";
 import ServiceFaq from "./ServiceFaq";
 import ServiceHero from "./ServiceHero";
 import ServiceOfferings from "./ServiceOfferings";
 import ServiceOverview from "./ServiceOverview";
 import ServiceProcess from "./ServiceProcess";
 import ServiceProjects from "./ServiceProjects";
+import ServiceServices from "./ServiceServices";
 import ServiceStack from "./ServiceStack";
 
 /** Layout shared by every service page. All copy comes from `content/service-pages`. */
@@ -24,10 +26,12 @@ export default function ServicePage({ content }: { content: ServicePageContent }
     <>
       <ServiceHero service={service} offeringsId={offeringsId} {...content.hero} />
       <ServiceOfferings id={offeringsId} {...content.offerings} />
+      <ServiceServices {...content.services} />
       {hasProjects && <ServiceProjects projects={serviceProjects} {...content.projects} />}
-      <ServiceOverview curveFrom={hasProjects ? "dark" : "light"} {...content.overview} />
+      <ServiceOverview curveFrom={hasProjects ? "dark" : "muted"} {...content.overview} />
       <ServiceCapabilities {...content.capabilities} />
       <ServiceProcess {...content.process} />
+      <ServiceExpectations {...content.expectations} />
       <ServiceStack {...content.stack} />
       <ServiceFaq faqs={content.faqs} />
       <WorkTogether id={`${service.id}-cta`} />
