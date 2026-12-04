@@ -29,18 +29,18 @@ export default function SectionHeading({
   eyebrowStyle = "text",
   layout = "start",
 }: SectionHeadingProps) {
-  const heading = (
-    <>
-      {eyebrow && <p className={cn("eyebrow", eyebrowStyles[eyebrowStyle])}>{eyebrow}</p>}
-      <h2 className="heading-xl text-balance"><RevealWords text={title} /></h2>
-    </>
-  );
+  const label = eyebrow && <p className={cn("eyebrow", eyebrowStyles[eyebrowStyle])}>{eyebrow}</p>;
+  const split = layout === "split";
 
   return (
-    <div className={cn("mb-heading", layouts[layout])}>
-      {/* In the split layout, the eyebrow and title share the first column. */}
-      {layout === "split" ? <div>{heading}</div> : heading}
-      {description && <p className={cn("lead text-pretty", layout !== "split" && "mt-5")}><ScrollWords text={description} /></p>}
+    <div className="mb-heading">
+      {/* In the split layout, the eyebrow sits above both columns, so the title and description line up. */}
+      {split && label}
+      <div className={layouts[layout]}>
+        {!split && label}
+        <h2 className="heading-xl text-balance"><RevealWords text={title} /></h2>
+        {description && <p className={cn("lead text-pretty", !split && "mt-5")}><ScrollWords text={description} /></p>}
+      </div>
     </div>
   );
 }

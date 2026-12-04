@@ -3,11 +3,13 @@ import EnquiryForm from "@/components/forms/EnquiryForm";
 import { ButtonLink } from "@/components/ui/Button";
 import FaqList from "@/components/ui/FaqList";
 import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us | IT Services Hobart",
   description: "Get in touch with IT Services Hobart about websites, apps, software, hosting, marketing and IT support.",
-};
+  path: "/contact-us",
+});
 
 const cards = [
   { title: "Hobart", lines: ["Tasmania, Australia", "Local service and onsite support"] },

@@ -16,41 +16,75 @@ type OfferingCardsProps = {
 /** Image cards that scroll past a pinned summary of the current one. Small screens show a plain list. */
 export default function OfferingCards({ id, label, items }: OfferingCardsProps) {
   const cardsRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const cards = Array.from(cardsRef.current?.children ?? []);
-    // A card becomes active when it crosses a line 40% down the screen. Between cards, the last one stays active.
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries.find((item) => item.isIntersecting);
-        if (entry) setActive(cards.indexOf(entry.target));
-      },
-      { rootMargin: "-40% 0px -60% 0px" },
-    );
-    cards.forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const list = cardsRef.current;
+      const bar = barRef.current;
+      if (!list || !bar) return;
+      const line = innerHeight * 0.4;
+
+      // The active card is the last one whose top has passed a line 40% down the screen, or the first card before any has.
+      // Worked out from positions on every scroll, as an IntersectionObserver on a thin line misses fast scrolls.
+      let next = 0;
+      Array.from(list.children).forEach((card, i) => {
+        if (card.getBoundingClientRect().top <= line) next = i;
+      });
+      setActive(next);
+
+      // Orange bar on the screen's left edge, like the About page's Capabilities. It fills while the cards scroll past.
+      const box = list.getBoundingClientRect();
+      bar.style.setProperty("--progress", String(Math.min(Math.max((line - box.top) / box.height, 0), 1)));
+      // Clip the bar to its section, so it never runs over the next one.
+      const section = list.closest("section")?.getBoundingClientRect() ?? box;
+      const top = Math.max(section.top, 0);
+      const bottom = Math.max(innerHeight - section.bottom, 0);
+      bar.style.clipPath = `inset(${top}px 0 ${bottom}px 0)`;
+      bar.style.opacity = section.top < innerHeight && section.bottom > 0 ? "1" : "0";
+    };
+    const requestUpdate = () => {
+      frame ||= requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", requestUpdate, { passive: true });
+    window.addEventListener("resize", requestUpdate);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", requestUpdate);
+      window.removeEventListener("resize", requestUpdate);
+    };
   }, []);
 
   return (
-    <div className="pinned:grid pinned:grid-cols-[1fr_2fr] pinned:gap-10">
+    <div className="pinned:grid pinned:grid-cols-[2fr_3fr] pinned:gap-16">
+      <div
+        ref={barRef}
+        aria-hidden="true"
+        className="fixed inset-y-0 left-0 z-10 hidden w-1 opacity-0 transition-opacity pinned:block"
+      >
+        <div className="h-full origin-top scale-y-(--progress) bg-orange" />
+      </div>
       <div className="hidden pinned:block">
-        <div className="sticky top-16">
-          <p aria-hidden="true" className="text-8xl leading-none text-silver">
+        <div className="sticky top-8 roomy:top-16">
+          <p aria-hidden="true" className="text-7xl leading-none text-silver roomy:text-9xl">
             {String(active + 1).padStart(2, "0")}
           </p>
 
-          <nav aria-label={label} className="mt-6 flex flex-col">
+          <nav aria-label={label} className="mt-4 flex flex-col roomy:mt-8">
             {items.map((item, i) => (
               <a
                 key={item.title}
                 href={`#${id}-${i}`}
                 aria-current={i === active ? "true" : undefined}
                 className={cn(
-                  "flex min-h-9 items-center gap-4 tracking-tight before:shrink-0 before:bg-current",
+                  "flex items-center gap-4 py-1.5 tracking-tight before:h-0.5 before:shrink-0 before:bg-current",
                   i === active
-                    ? "text-xl font-bold before:h-1 before:w-9"
-                    : "text-lg text-slate before:mr-3 before:h-0.5 before:w-6 hover:text-orange-strong",
+                    ? "text-2xl font-bold before:w-9"
+                    : "text-lg text-slate before:mr-3 before:w-6 hover:text-orange-strong",
                 )}
               >
                 {item.title}
@@ -59,8 +93,8 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
           </nav>
 
           {/* Repeats the active card's text, which screen readers get from the card itself. */}
-          <div aria-hidden="true" className="mt-8">
-            <p className="heading-item">{items[active].title}</p>
+          <div aria-hidden="true" className="mt-4 roomy:mt-8">
+            <p className="heading-card">{items[active].title}</p>
             <p className="mt-3 body-text text-slate">{items[active].paragraphs[0]}</p>
           </div>
         </div>
@@ -74,13 +108,13 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
                 src={image.src}
                 alt={image.alt}
                 fill
-                sizes="(min-width: 80rem) 760px, (min-width: 48rem) 65vw, 100vw"
+                sizes="(min-width: 80rem) 670px, (min-width: 48rem) 55vw, 100vw"
                 className="object-cover"
               />
             </Reveal>
             <Reveal>
               <div className="mt-6 md:mt-0 pinned:sr-only">
-                <h3 className="heading-item">{title}</h3>
+                <h3 className="heading-card">{title}</h3>
                 <p className="mt-3 body-text text-slate">{summary}</p>
               </div>
               {details.map((paragraph) => (

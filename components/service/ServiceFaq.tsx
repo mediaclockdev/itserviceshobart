@@ -7,10 +7,12 @@ export default function ServiceFaq({ faqs }: { faqs: Faq[] }) {
   return (
     <Section tone="muted" curveFrom="dark">
       <div className="shell-content">
-        <SectionHeading layout="center" title="Frequently Asked Questions" />
-        <div className="mx-auto max-w-4xl">
-          <FaqList items={faqs} />
-        </div>
+        <SectionHeading
+          layout="split"
+          title="Frequently asked questions"
+          description="Clear answers about working with a local Hobart technology team."
+        />
+        <FaqList items={faqs} tone="numbered" />
       </div>
     </Section>
   );

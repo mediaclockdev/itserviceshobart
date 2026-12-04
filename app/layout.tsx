@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import EnquiryPopup from "@/components/forms/EnquiryPopup";
+import JsonLd from "@/components/ui/JsonLd";
 import { site } from "@/content/site";
+import { businessJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -12,18 +15,19 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url), // makes canonical and social URLs absolute
-  title: "IT Services Hobart | Websites, Software & Mobile Apps",
-  description:
-    "Websites, software and mobile apps that help businesses grow. Built by local experts with 8+ years of experience.",
+  title: site.title,
+  description: site.description,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
+    <html lang="en-AU" className={`${manrope.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
+        <JsonLd data={businessJsonLd} />
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <EnquiryPopup />
       </body>
     </html>
   );

@@ -1,6 +1,5 @@
-import Image from "next/image";
+import StatCards from "@/components/sections/StatCards";
 import Section from "@/components/ui/Section";
-import { stats } from "@/content/home";
 
 export default function Experience() {
   return (
@@ -14,31 +13,9 @@ export default function Experience() {
         </p>
       </div>
 
-      <div className="shell-content grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map((stat) => (
-          <StatCard key={stat.label} {...stat} />
-        ))}
+      <div className="shell-content">
+        <StatCards />
       </div>
     </Section>
-  );
-}
-
-function StatCard({ label, value, image }: (typeof stats)[number]) {
-  return (
-    <article className="flex flex-col overflow-hidden rounded-card border border-b-[6px] border-line border-b-orange bg-white shadow-card">
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={478}
-        height={267}
-        sizes="(min-width: 64rem) 280px, (min-width: 40rem) 50vw, 100vw"
-        className="aspect-video w-full object-cover"
-      />
-      <div className="flex flex-1 flex-col px-6 pt-3 pb-5">
-        <h3 className="flex min-h-12 items-center text-xl leading-tight font-extrabold tracking-tight">{label}</h3>
-        <span aria-hidden="true" className="mt-3 mb-4 h-[5px] w-12 rounded-full bg-orange" />
-        <p className="text-5xl font-extrabold tracking-tighter xl:text-6xl">{value}</p>
-      </div>
-    </article>
   );
 }

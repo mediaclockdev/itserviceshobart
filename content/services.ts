@@ -1,4 +1,4 @@
-// The six core services. Used by the Home page, menu, footer, service pages and enquiry form.
+// The six core services. Used by the Home and About pages, menu, footer, service pages and enquiry form.
 
 import type { ContentImage } from "./types";
 

@@ -4,30 +4,37 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import type { ServicePageContent } from "@/content/service-pages/types";
 
-export default function ServiceOverview({ image, reasons, ...intro }: ServicePageContent["overview"]) {
+type ServiceOverviewProps = ServicePageContent["overview"] & {
+  curveFrom: "light" | "dark";
+};
+
+/** Why choose us: a narrow image on the left, the reasons on the right. */
+export default function ServiceOverview({ image, reasons, curveFrom, ...intro }: ServiceOverviewProps) {
   return (
-    <Section curveFrom="dark">
+    <Section curveFrom={curveFrom}>
       <div className="shell-content">
         <SectionHeading layout="split" {...intro} />
 
-        <Reveal className="relative aspect-4/3 overflow-hidden rounded-feature md:aspect-video">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            sizes="(min-width: 80rem) 1180px, 100vw"
-            className="object-cover"
-          />
-        </Reveal>
+        <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 lg:gap-16">
+          <Reveal className="relative aspect-4/3 overflow-hidden rounded-feature md:aspect-4/5">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              sizes="(min-width: 80rem) 470px, (min-width: 48rem) 40vw, 100vw"
+              className="object-cover"
+            />
+          </Reveal>
 
-        <ul className="mt-heading grid gap-7 md:grid-cols-3 md:gap-8 lg:gap-12">
-          {reasons.map((reason) => (
-            <Reveal as="li" key={reason.title} className="border-t-2 border-orange pt-5 md:pt-6">
-              <h3 className="heading-item">{reason.title}</h3>
-              <p className="body-text mt-2 text-slate md:mt-3">{reason.description}</p>
-            </Reveal>
-          ))}
-        </ul>
+          <ul className="flex flex-col gap-7 md:gap-9">
+            {reasons.map((reason) => (
+              <Reveal as="li" key={reason.title} className="border-t-2 border-orange pt-5 md:pt-6">
+                <h3 className="heading-card">{reason.title}</h3>
+                <p className="body-text mt-2 text-slate md:mt-3">{reason.description}</p>
+              </Reveal>
+            ))}
+          </ul>
+        </div>
       </div>
     </Section>
   );

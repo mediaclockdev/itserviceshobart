@@ -2,7 +2,7 @@
 
 import { site } from "@/content/site";
 import {
-  countryCodeOptions,
+  COUNTRY_CODE,
   HONEYPOT_FIELD,
   limits,
   purposeOptions,
@@ -71,7 +71,6 @@ function readForm(formData: FormData): EnquiryData {
     purpose: get("purpose"),
     name: get("name"),
     email: get("email"),
-    countryCode: get("countryCode"),
     phone: get("phone"),
     project: get("project"),
   };
@@ -82,10 +81,7 @@ function validate(data: EnquiryData) {
   if (!purposeOptions.some((o) => o.value === data.purpose)) errors.purpose = "Please choose a purpose.";
   if (!data.name || data.name.length > limits.name) errors.name = "Please enter your name.";
   if (!EMAIL_RE.test(data.email) || data.email.length > limits.email) errors.email = "Please enter a valid email.";
-  if (data.phone) {
-    const validCode = countryCodeOptions.some((o) => o.value === data.countryCode);
-    if (!validCode || !PHONE_RE.test(data.phone)) errors.phone = "Please enter a valid phone number.";
-  }
+  if (!PHONE_RE.test(data.phone)) errors.phone = "Please enter a valid phone number.";
   if (data.project.length < 10 || data.project.length > limits.project) {
     errors.project = `Please tell us a little more (10–${limits.project} characters).`;
   }
@@ -104,7 +100,6 @@ function formatEnquiry(data: EnquiryData) {
 }
 
 /** Adds the country code and drops the leading 0, unless the number already starts with "+". */
-function formatPhone({ countryCode, phone }: EnquiryData) {
-  if (!phone) return "-";
-  return phone.startsWith("+") ? phone : `${countryCode} ${phone.replace(/^0/, "")}`;
+function formatPhone({ phone }: EnquiryData) {
+  return phone.startsWith("+") ? phone : `${COUNTRY_CODE} ${phone.replace(/^0/, "")}`;
 }

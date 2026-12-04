@@ -19,7 +19,7 @@ export default function ServiceStack({ groups, ...intro }: ServicePageContent["s
             >
               <StackIcon name={group.icon} />
               <h3 className="heading-item mt-4 mb-2">{group.title}</h3>
-              <p className="body-text text-fog">{group.tools.join(", ")}</p>
+              <p className="text-base leading-relaxed text-fog md:text-xl">{group.tools.join(", ")}</p>
             </Reveal>
           ))}
         </div>

@@ -1,22 +1,11 @@
+import HeroVideo from "@/components/sections/HeroVideo";
 import { ButtonLink } from "@/components/ui/Button";
 
 /** Starts behind the header and leaves room at the bottom for the Experience banner. */
 export default function Hero() {
   return (
     <section className="relative -mt-header overflow-hidden bg-charcoal pb-overlap text-white">
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        aria-hidden="true"
-        tabIndex={-1}
-        className="absolute inset-0 size-full object-cover object-bottom motion-reduce:hidden"
-      >
-        <source src="/assets/videos/hero-bg.mp4" type="video/mp4" />
-      </video>
-      <div aria-hidden="true" className="absolute inset-0 bg-linear-to-b from-ink/50 via-ink/15 to-ink/50" />
+      <HeroVideo />
 
       <div className="shell relative flex min-h-[588px] flex-col items-center justify-center gap-12 pt-header pb-10 text-center md:gap-20">
         <div>

@@ -10,7 +10,7 @@ export default function FeaturedProjects() {
       <div className="shell-content">
         <SectionHeading eyebrow="Our Recent Work" eyebrowStyle="line" title="Featured Projects" />
 
-        <ProjectGrid projects={projects} />
+        <ProjectGrid projects={projects.slice(0, 4)} />
 
         <div className="mt-heading text-center">
           {/* TODO: link to the projects page when it exists. */}
