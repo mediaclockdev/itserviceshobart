@@ -69,7 +69,7 @@ export const projects: Project[] = [
     description:
       "A platform for managing teams, communicating privately with clients, and creating QR codes for customer engagement.",
     image: {
-      src: "/assets/images/shared/projects/citykey.png",
+      src: "/assets/images/shared/projects/citykey.webp",
       alt: "CityKey mobile application showing an advertising analytics dashboard on a smartphone",
     },
     video: "/assets/videos/citykey-preview.mp4",
