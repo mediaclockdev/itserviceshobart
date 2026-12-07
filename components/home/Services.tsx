@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { services } from "@/content/services";
-import ServiceTabs from "./ServiceTabs";
+import OfferingCards from "@/components/service/OfferingCards";
 
 export default function Services() {
   return (
@@ -13,7 +13,16 @@ export default function Services() {
           title="Our Services"
           description="Technology that helps Hobart businesses work smarter and grow faster."
         />
-        <ServiceTabs services={services} />
+        <OfferingCards
+          id="services"
+          label="Our Services"
+          items={services.map((service) => ({
+            title: service.title,
+            image: service.image,
+            paragraphs: [service.description],
+            points: [],
+          }))}
+        />
         <div className="mt-heading text-center">
           <ButtonLink href="#home-enquiry" variant="outline">BOOK FREE CONSULTATION</ButtonLink>
         </div>

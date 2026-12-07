@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { ArrowIcon } from "@/components/ui/icons";
 import { reviews } from "@/content/home";
 import { cn } from "@/lib/cn";
@@ -51,7 +51,25 @@ export default function ReviewCarousel() {
   const go = (direction: 1 | -1) => {
     const list = listRef.current!;
     const step = (list.children[1] as HTMLElement).offsetLeft - (list.children[0] as HTMLElement).offsetLeft;
-    list.scrollBy({ left: direction * step, behavior: "smooth" });
+    // A whole page at a time, like the arrows on the design.
+    list.scrollBy({ left: direction * step * view.shown, behavior: "smooth" });
+  };
+
+  // Mouse drag, as touch and trackpads already scroll. Snapping is paused while dragging, then picks the nearest card.
+  const drag = useRef<{ x: number; left: number } | null>(null);
+  const onPointerDown = (event: PointerEvent<HTMLUListElement>) => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    drag.current = { x: event.clientX, left: event.currentTarget.scrollLeft };
+    event.currentTarget.style.scrollSnapType = "none";
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onPointerMove = (event: PointerEvent<HTMLUListElement>) => {
+    if (drag.current) event.currentTarget.scrollLeft = drag.current.left - (event.clientX - drag.current.x);
+  };
+  const onPointerUp = (event: PointerEvent<HTMLUListElement>) => {
+    if (!drag.current) return;
+    drag.current = null;
+    event.currentTarget.style.removeProperty("scroll-snap-type");
   };
 
   const atStart = view.first === 0;
@@ -63,7 +81,11 @@ export default function ReviewCarousel() {
       {/* Scrollbar hidden; the arrows, swipe or trackpad scroll it. */}
       <ul
         ref={listRef}
-        className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pb-4 [scrollbar-width:none] md:gap-8 [&::-webkit-scrollbar]:hidden"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        className="-mx-4 flex cursor-grab snap-x select-none active:cursor-grabbing snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pb-4 [scrollbar-width:none] md:gap-8 [&::-webkit-scrollbar]:hidden"
       >
         {reviews.map((review, i) => (
           <li key={i} className="flex w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)]">

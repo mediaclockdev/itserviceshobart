@@ -19,8 +19,9 @@ export default function RoadmapSteps({ steps }: { steps: RoadmapStep[] }) {
             <li
               key={step.title}
               className={cn(
-                "relative py-2.5 pl-6 md:pl-9 lg:py-4",
-                open && "before:absolute before:inset-y-3 before:-left-1 before:w-1.5 before:bg-orange",
+                // The orange marker grows down the open step.
+                "relative py-2.5 pl-6 md:pl-9 lg:py-4 before:absolute before:top-3 before:-left-1 before:w-1.5 before:bg-orange before:transition-[height] before:duration-500 before:ease-[cubic-bezier(.22,.61,.36,1)]",
+                open ? "before:h-[calc(100%-1.5rem)]" : "before:h-0",
               )}
             >
               <h3>
@@ -29,9 +30,10 @@ export default function RoadmapSteps({ steps }: { steps: RoadmapStep[] }) {
                   aria-expanded={open}
                   aria-controls={`${id}-${i}`}
                   onClick={() => setActive(i)}
+                  onMouseEnter={() => setActive(i)}
                   className={cn(
-                    "flex w-full items-baseline gap-4 py-1.5 text-left text-2xl lg:py-0 tracking-tight md:text-3xl",
-                    open ? "font-extrabold" : "font-semibold text-navy hover:text-orange-strong",
+                    "flex w-full cursor-pointer items-baseline gap-4 py-1.5 text-left text-2xl lg:py-0 tracking-tight transition-[font-size,color] duration-500 ease-[cubic-bezier(.22,.61,.36,1)]",
+                    open ? "font-extrabold md:text-[2.125rem]" : "font-semibold text-navy hover:text-orange-strong md:text-3xl",
                   )}
                 >
                   <span aria-hidden="true" className="text-base font-normal text-slate">
@@ -40,8 +42,13 @@ export default function RoadmapSteps({ steps }: { steps: RoadmapStep[] }) {
                   {step.title}
                 </button>
               </h3>
-              <Collapse open={open} id={`${id}-${i}`}>
-                <p className="max-w-lg pt-4 text-lg leading-relaxed text-slate">{step.description}</p>
+              <Collapse open={open} id={`${id}-${i}`} className="transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,.61,.36,1)]">
+                <p
+                  className={cn(
+                    "max-w-lg pt-4 text-lg leading-relaxed text-slate transition-[opacity,translate] duration-500",
+                    open ? "opacity-100" : "translate-y-2 opacity-0",
+                  )}
+                >{step.description}</p>
               </Collapse>
             </li>
           );

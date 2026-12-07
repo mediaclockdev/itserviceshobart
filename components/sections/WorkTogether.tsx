@@ -11,9 +11,11 @@ type WorkTogetherProps = {
   title?: string;
   description?: string;
   action?: { label: string; href: string };
+  /** Shows the client logo strip. Only the Home page uses it. */
+  showClientLogos?: boolean;
 };
 
-export default function WorkTogether({ id, title, description, action }: WorkTogetherProps) {
+export default function WorkTogether({ id, title, description, action, showClientLogos = false }: WorkTogetherProps) {
   return (
     <Section id={id} tone="dark">
       <div className="shell-content grid gap-8 md:grid-cols-2 md:gap-16">
@@ -39,7 +41,7 @@ export default function WorkTogether({ id, title, description, action }: WorkTog
           </div>
         </div>
       </div>
-      <ClientLogos />
+      {showClientLogos && <ClientLogos />}
     </Section>
   );
 }

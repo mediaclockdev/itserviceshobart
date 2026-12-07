@@ -19,7 +19,7 @@ export default function ImageStack({ images, active, sizes, className }: ImageSt
           alt={image.alt}
           fill
           sizes={sizes}
-          className={cn("object-cover", i !== active && "invisible")}
+          className={cn("object-cover transition-[opacity,visibility,scale] duration-700 ease-[cubic-bezier(.22,.61,.36,1)]", i !== active && "invisible scale-[1.045] opacity-0")}
         />
       ))}
     </div>

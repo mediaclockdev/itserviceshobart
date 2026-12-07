@@ -1,4 +1,5 @@
 import Image from "next/image";
+import CountUp from "@/components/ui/CountUp";
 import { stats, type Stat } from "@/content/stats";
 
 /** Company numbers as image cards. */
@@ -26,7 +27,7 @@ function StatCard({ label, value, image }: Stat) {
       <div className="flex flex-1 flex-col px-6 pt-3 pb-5">
         <h3 className="flex min-h-12 items-center text-xl leading-tight font-extrabold tracking-tight">{label}</h3>
         <span aria-hidden="true" className="mt-3 mb-4 h-[5px] w-12 rounded-full bg-orange" />
-        <p className="text-5xl font-extrabold tracking-tighter xl:text-6xl">{value}</p>
+        <CountUp value={value} className="text-5xl font-extrabold tracking-tighter tabular-nums xl:text-6xl" />
       </div>
     </article>
   );

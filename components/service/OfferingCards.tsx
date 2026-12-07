@@ -120,6 +120,7 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
               {details.map((paragraph) => (
                 <p key={paragraph} className="mt-4 body-text text-slate pinned:mt-6">{paragraph}</p>
               ))}
+              {points.length > 0 && (
               <ul className="mt-5 flex flex-col gap-2.5 font-semibold pinned:flex-row pinned:flex-wrap pinned:gap-x-6">
                 {points.map((point) => (
                   <li key={point} className="flex items-center gap-2">
@@ -128,6 +129,7 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
                   </li>
                 ))}
               </ul>
+              )}
             </Reveal>
           </article>
         ))}
