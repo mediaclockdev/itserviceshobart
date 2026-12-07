@@ -2,7 +2,13 @@ import { services } from "@/content/services";
 
 // Shared by the enquiry form and its Server Action, so both accept the same values.
 
-export const purposeOptions = [...services.map((s) => s.title), "General Enquiry"].map((title) => ({
+/** Sub-services of Mobile App Development, each with its own page. Listed after it. */
+const mobileAppPages = ["iOS App Development", "Android App Development", "Cross-Platform App Development"];
+
+export const purposeOptions = [
+  ...services.flatMap((s) => (s.id === "mobile-app-development" ? [s.title, ...mobileAppPages] : s.title)),
+  "General Enquiry",
+].map((title) => ({
   value: title,
   label: title,
 }));

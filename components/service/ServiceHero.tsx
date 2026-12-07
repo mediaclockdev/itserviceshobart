@@ -15,6 +15,8 @@ type ServiceHeroProps = ServicePageContent["hero"] & {
   idPrefix?: string;
   /** False when the next section doesn't curve up over the hero, so the hero needs no room for it. */
   overlapped?: boolean;
+  /** Service preselected in the form, if not the service's title. Must be one of `purposeOptions`. */
+  purpose?: string;
 };
 
 /** Starts behind the header and runs under the next section's curved corners. The enquiry form sits beside the intro, or below it on smaller screens. */
@@ -22,6 +24,7 @@ export default function ServiceHero({
   service,
   offeringsId,
   title = service.title,
+  purpose = service.title,
   idPrefix = service.id,
   overlapped = true,
   eyebrow,
@@ -65,7 +68,7 @@ export default function ServiceHero({
         <div id={quoteId} className="scroll-mt-4 rounded-feature bg-white p-5 text-ink shadow-feature sm:p-8">
           <h2 className="heading-card">{form.title}</h2>
           <p className="body-text mt-2 mb-5 text-slate md:mb-6">{form.description}</p>
-          <EnquiryForm compact submitLabel={form.submitLabel} defaultPurpose={service.title} />
+          <EnquiryForm compact submitLabel={form.submitLabel} defaultPurpose={purpose} />
         </div>
       </div>
     </section>

@@ -43,7 +43,7 @@ export default function CrossPlatformAppDevelopmentPage() {
           areaServed: { "@type": "State", name: "Tasmania" },
         }}
       />
-      <ServiceHero service={service} idPrefix={ids} overlapped={false} offeringsId={`${ids}-why`} {...content.hero} />
+      <ServiceHero service={service} purpose="Cross-Platform App Development" idPrefix={ids} overlapped={false} offeringsId={`${ids}-why`} {...content.hero} />
       <TrustMarquee items={content.trust} />
       <ServiceServices id={`${ids}-why`} {...content.whyCrossPlatform} />
       <ServiceExpectations {...content.planning} />
@@ -60,7 +60,7 @@ export default function CrossPlatformAppDevelopmentPage() {
         description={content.cta.description}
         action={{ label: content.cta.label, href: `#${ids}-enquiry` }}
       />
-      <EnquirySection id={`${ids}-enquiry`} defaultPurpose={service.title} {...content.enquiry} />
+      <EnquirySection id={`${ids}-enquiry`} defaultPurpose="Cross-Platform App Development" {...content.enquiry} />
     </>
   );
 }

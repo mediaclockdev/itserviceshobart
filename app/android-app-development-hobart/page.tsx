@@ -43,7 +43,7 @@ export default function AndroidAppDevelopmentPage() {
           areaServed: { "@type": "State", name: "Tasmania" },
         }}
       />
-      <ServiceHero service={service} idPrefix={ids} overlapped={false} offeringsId={`${ids}-why`} {...content.hero} />
+      <ServiceHero service={service} purpose="Android App Development" idPrefix={ids} overlapped={false} offeringsId={`${ids}-why`} {...content.hero} />
       <TrustMarquee items={content.trust} />
       <ServiceServices id={`${ids}-why`} {...content.whyCrossPlatform} />
       <ServiceExpectations {...content.planning} />
@@ -60,7 +60,7 @@ export default function AndroidAppDevelopmentPage() {
         description={content.cta.description}
         action={{ label: content.cta.label, href: `#${ids}-enquiry` }}
       />
-      <EnquirySection id={`${ids}-enquiry`} defaultPurpose={service.title} {...content.enquiry} />
+      <EnquirySection id={`${ids}-enquiry`} defaultPurpose="Android App Development" {...content.enquiry} />
     </>
   );
 }

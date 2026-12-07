@@ -78,21 +78,25 @@ export const reviews: {
   {
     name: "Client review",
     placeholder: true,
+    date: "12/05/2026",
     text: "Professional, responsive and easy to work with. The final result was clean, intuitive and aligned with what we were looking for.",
   },
   {
     name: "Client review",
     placeholder: true,
+    date: "28/04/2026",
     text: "Clear advice, fair pricing and a finished product our customers enjoy using. We would happily work with the team again.",
   },
   {
     name: "Client review",
     placeholder: true,
+    date: "15/03/2026",
     text: "They took the time to understand our business and delivered exactly what we needed, on time and on budget.",
   },
   {
     name: "Client review",
     placeholder: true,
+    date: "02/02/2026",
     text: "Friendly local team with real technical depth. Support after launch has been quick and reliable.",
   },
 ];

@@ -106,13 +106,7 @@ export default function ReviewCarousel() {
                 )}
                 <div className="min-w-0 flex-1">
                   <p className="text-xl font-bold">{review.name}</p>
-                  {review.placeholder ? (
-                    <span className="mt-1 inline-block rounded-md border border-line px-2 py-0.5 text-sm font-semibold text-slate">
-                      Sample placeholder
-                    </span>
-                  ) : (
-                    <p className="text-slate">{review.date}</p>
-                  )}
+                  {review.date && <p className="text-slate">{review.date}</p>}
                 </div>
                 <GoogleG />
               </div>
