@@ -49,10 +49,10 @@ export default function ServiceHero({
           measured to where the next section's curve starts (it overlaps the section's own bottom padding). */}
       <div className="shell-content relative grid items-center gap-10 pt-4 pb-section md:pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-6">
         <div>
-          <p className="eyebrow">{eyebrow}</p>
+          {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h1 className="heading-hero text-balance"><RevealWords text={title} /></h1>
           <p className="lead mt-5"><RevealWords text={tagline} /></p>
-          <p className="body-text mt-4 max-w-xl text-fog">{description}</p>
+          {description && <p className="body-text mt-4 max-w-xl text-fog">{description}</p>}
 
           <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-8">
             {/* From lg, the form is already beside the intro. */}

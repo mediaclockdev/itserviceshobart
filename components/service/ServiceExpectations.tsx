@@ -108,8 +108,8 @@ export default function ServiceExpectations({ scenarios, included, ...intro }: S
                 <p aria-hidden="true" className="text-8xl font-bold leading-none tracking-tight text-transparent [-webkit-text-stroke:1.5px_rgb(241_90_38/.6)]">
                   {number(active)}
                 </p>
-                <p className="eyebrow mt-8">How we start</p>
-                <p className="heading-card text-balance">{current.title}</p>
+                <p className="eyebrow mt-8">{current.label ?? "How we start"}</p>
+                <p className="heading-card text-balance">{current.heading ?? current.title}</p>
                 <p className="body-text mt-5 text-fog">{current.description}</p>
               </div>
             </div>

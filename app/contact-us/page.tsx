@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import EnquiryForm from "@/components/forms/EnquiryForm";
+import EnquirySection from "@/components/sections/EnquirySection";
 import { ButtonLink } from "@/components/ui/Button";
 import FaqList from "@/components/ui/FaqList";
 import { site } from "@/content/site";
@@ -92,20 +92,13 @@ export default function ContactPage() {
       </section>
 
       {/* Form */}
-      <section id="contact-form" className="section scroll-mt-4">
-        <div className="shell grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-          <div>
-            <h2 className="heading-lg">Let’s Connect!</h2>
-            <p className="mt-8 text-2xl leading-snug text-slate md:text-[28px]">
-              Use the form below, or send us an email at{" "}
-              <a href={site.email.href} className="inline-block py-1.5 wrap-anywhere text-navy underline decoration-orange underline-offset-4 lg:py-0">
-                {site.email.label}
-              </a>
-            </p>
-          </div>
-          <EnquiryForm submitLabel="SEND REQUEST" />
-        </div>
-      </section>
+      <EnquirySection
+        id="contact-form"
+        title="Let’s Build Something Amazing Together"
+        description="Share your details below and our team will get back to you shortly."
+        formTitle="Drop Your Message"
+        submitLabel="Book my free slot"
+      />
     </>
   );
 }

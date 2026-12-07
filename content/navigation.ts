@@ -10,8 +10,8 @@ export const serviceCategories = [
     services: [
       ["◫", "Mobile App Development", "Custom apps for iPhone and Android"],
       ["⇄", "Cross-Platform App Development", "One app that runs on every phone", "/cross-platform-app-development-hobart"],
-      ["◇", "iOS App Development", "Native apps for iPhone and iPad"],
-      ["▣", "Android App Development", "Native apps for Android devices"],
+      ["◇", "iOS App Development", "Native apps for iPhone and iPad", "/ios-app-development-hobart"],
+      ["▣", "Android App Development", "Native apps for Android devices", "/android-app-development-hobart"],
     ],
   },
   {

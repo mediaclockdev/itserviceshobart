@@ -58,3 +58,12 @@ export function CloseIcon(props: IconProps) {
     </Icon>
   );
 }
+
+/** Points right; rotate 180° for left. */
+export function ArrowIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 12h14M13 6l6 6-6 6" />
+    </Icon>
+  );
+}

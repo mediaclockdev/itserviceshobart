@@ -13,9 +13,9 @@ export type ServicePageContent = {
   id: ServiceId;
   meta: { title: string; description: string };
   hero: {
-    eyebrow: string;
+    eyebrow?: string;
     tagline: string;
-    description: string;
+    description?: string;
     trustNote?: string;
     form: FormCopy;
   };
@@ -34,7 +34,8 @@ export type ServicePageContent = {
   };
   /** What working with us looks like for each kind of client, then what every client gets. */
   expectations: SectionIntro & {
-    scenarios: { title: string; description: string }[];
+    /** `title` labels the tab. `label` and `heading` sit above the description, defaulting to "How we start" and `title`. */
+    scenarios: { title: string; label?: string; heading?: string; description: string }[];
     included: { title: string; items: string[] };
   };
   capabilities: SectionIntro & {

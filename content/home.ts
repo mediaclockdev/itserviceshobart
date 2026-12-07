@@ -53,12 +53,38 @@ export const roadmap: RoadmapStep[] = [
   },
 ];
 
-// TODO: the design also uses review-01.png, review-02.png and review-03.png.
-// Once supplied, save them in images/home/reviews/ and add them here. Put the review text in `alt`.
-export const reviews: ContentImage[] = [
+// TODO: replace the placeholder reviews with real Google reviews.
+/** `placeholder` marks a sample card; it shows a badge and "Example only". `image` is an optional client photo. */
+export const reviews: { name: string; date?: string; text: string; image?: string; placeholder?: boolean }[] = [
   {
-    src: "/assets/images/home/reviews/chris-drury.png",
-    alt: "Five-star Google review from Chris Drury: Neil produced the perfect website for our small business. The layout was simple, clear, attractive and logical.",
+    name: "Chris Drury",
+    date: "05/06/2026",
+    text: "Neil produced the perfect website for our small business. The layout was simple, clear, attractive and logical. There was good communication throughout the...",
+  },
+  {
+    name: "Client review",
+    placeholder: true,
+    text: "A great experience from start to finish. The team understood our requirements and kept us informed throughout the development process.",
+  },
+  {
+    name: "Client review",
+    placeholder: true,
+    text: "Professional, responsive and easy to work with. The final result was clean, intuitive and aligned with what we were looking for.",
+  },
+  {
+    name: "Client review",
+    placeholder: true,
+    text: "Clear advice, fair pricing and a finished product our customers enjoy using. We would happily work with the team again.",
+  },
+  {
+    name: "Client review",
+    placeholder: true,
+    text: "They took the time to understand our business and delivered exactly what we needed, on time and on budget.",
+  },
+  {
+    name: "Client review",
+    placeholder: true,
+    text: "Friendly local team with real technical depth. Support after launch has been quick and reliable.",
   },
 ];
 
