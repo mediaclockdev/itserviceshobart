@@ -53,7 +53,7 @@ export default function IosAppDevelopmentPage() {
       <ServiceOverview curveFrom="dark" {...content.whyUs} />
       <ServiceCapabilities curveFrom="light" {...content.tasmanianBusinesses} />
       <Reviews id={`${ids}-reviews`} title={content.reviewsTitle} curveFrom="dark" />
-      <ServiceFaq curveFrom="muted" title="Lorem Ipsum Dolor" faqs={content.faqs} />
+      <ServiceFaq curveFrom="muted" title={content.faqTitle} faqs={content.faqs} />
       <WorkTogether
         id={`${ids}-cta`}
         title={content.cta.title}
