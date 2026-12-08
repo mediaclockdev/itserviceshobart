@@ -20,11 +20,11 @@ export const serviceCategories = [
     label: "Web & Software Development",
     visual: { src: "/assets/images/shared/projects/holistic-wellbeing.png", label: "Web & Software Development" },
     services: [
-      ["⌘", "Website Development", "Fast, scalable business websites"],
-      ["▦", "Web Application Development", "Purpose-built browser-based systems"],
-      ["◎", "eCommerce Development", "Online stores built to sell"],
-      ["⚙", "Custom Software Development", "Tools shaped around how you work"],
-      ["✦", "UI/UX Design", "Clear, easy-to-use screens"],
+      ["⌘", "Website Development", "Fast, scalable business websites", "/website-development-hobart"],
+      ["▦", "Web Application Development", "Purpose-built browser-based systems", "/web-application-development-hobart"],
+      ["◎", "eCommerce Development", "Online stores built to sell", "/ecommerce-development-hobart"],
+      ["⚙", "Custom Software Development", "Tools shaped around how you work", "/custom-software-development-hobart"],
+      ["✦", "UI/UX Design", "Clear, easy-to-use screens", "/ui-ux-design-hobart"],
     ],
   },
   {

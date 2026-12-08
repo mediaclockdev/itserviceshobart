@@ -20,11 +20,12 @@ export default function ServicePage({ content }: { content: ServicePageContent }
   const serviceProjects = projects.filter((project) => project.service === service.id);
   const hasProjects = serviceProjects.length > 0;
   // Section ids start with the service id. Next.js can keep several pages in the DOM, so they can't repeat.
-  const offeringsId = `${service.id}-services`;
+  const ids = content.idPrefix ?? service.id;
+  const offeringsId = `${ids}-services`;
 
   return (
     <>
-      <ServiceHero service={service} offeringsId={offeringsId} {...content.hero} />
+      <ServiceHero service={service} title={content.title} idPrefix={ids} offeringsId={offeringsId} {...content.hero} />
       <ServiceOfferings id={offeringsId} {...content.offerings} />
       <ServiceServices {...content.services} />
       {hasProjects && <ServiceProjects projects={serviceProjects} {...content.projects} />}
@@ -34,8 +35,8 @@ export default function ServicePage({ content }: { content: ServicePageContent }
       <ServiceExpectations {...content.expectations} />
       <ServiceStack {...content.stack} />
       <ServiceFaq title="Frequently Asked Questions" faqs={content.faqs} />
-      <WorkTogether id={`${service.id}-cta`} />
-      <EnquirySection id={`${service.id}-enquiry`} defaultPurpose={service.title} {...content.enquiry} />
+      <WorkTogether id={`${ids}-cta`} />
+      <EnquirySection id={`${ids}-enquiry`} defaultPurpose={service.title} {...content.enquiry} />
     </>
   );
 }

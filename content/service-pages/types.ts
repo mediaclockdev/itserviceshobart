@@ -11,6 +11,9 @@ type FormCopy = { title: string; description: string; submitLabel: string };
 export type ServicePageContent = {
   /** Sets the page heading, the service picked in the forms, the projects shown and the section ids. */
   id: ServiceId;
+  /** Page heading and section-id prefix, when several pages share one core service. */
+  title?: string;
+  idPrefix?: string;
   meta: { title: string; description: string };
   hero: {
     eyebrow?: string;
