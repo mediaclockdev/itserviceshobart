@@ -5,7 +5,7 @@ import { ButtonLink } from "@/components/ui/Button";
 export default function Hero() {
   return (
     <section className="relative -mt-header overflow-hidden bg-charcoal pb-overlap text-white">
-      <HeroVideo src="/assets/videos/home-hero.mp4" />
+      <HeroVideo src="/assets/videos/home-hero.mp4" overlay={false} />
 
       <div className="shell relative flex min-h-[588px] flex-col items-center justify-center gap-12 pt-header pb-10 text-center md:gap-20">
         <div>
