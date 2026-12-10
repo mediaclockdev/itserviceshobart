@@ -2,7 +2,7 @@ import Image from "next/image";
 
 /** Background photo and overlay for a hero. The hero must be `relative`, with its content `relative` too. */
 export default function HeroImage({
-  src = "/assets/images/shared/team/team-hobart.webp",
+  src = "/assets/images/shared/team/team-hobart.jpg",
   alt = "The IT Services Hobart team at our Hobart office",
 }: { src?: string; alt?: string }) {
   return (

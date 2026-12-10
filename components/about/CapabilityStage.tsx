@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { CheckIcon } from "@/components/ui/icons";
+import { ArrowIcon, CheckIcon } from "@/components/ui/icons";
 import type { Capability } from "@/content/about";
 import { cn } from "@/lib/cn";
 
@@ -180,7 +180,7 @@ export default function CapabilityStage({ items }: { items: Capability[] }) {
                   </ul>
                   {item.href && (
                     <Link href={item.href} className="tap-link mt-3 gap-1.5 font-extrabold hover:text-orange-strong stage:max-lg:mt-1 stage:lg:mt-[calc(.75*var(--u))]">
-                      Explore {item.title} <span aria-hidden="true">→</span>
+                      Explore {item.title} <ArrowIcon className="inline size-4 align-[-2px]" />
                     </Link>
                   )}
                 </div>

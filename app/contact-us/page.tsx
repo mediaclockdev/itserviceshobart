@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HeroImage from "@/components/sections/HeroImage";
+import { ArrowIcon } from "@/components/ui/icons";
 import EnquirySection from "@/components/sections/EnquirySection";
 import { ButtonLink } from "@/components/ui/Button";
 import FaqList from "@/components/ui/FaqList";
@@ -45,7 +46,7 @@ export default function ContactPage() {
         <div className="shell relative flex min-h-[420px] items-end justify-between gap-6 pt-10 pb-16 md:min-h-[520px]">
           <div>
             <h1 className="heading-display">Let’s Talk</h1>
-            <a href="#contact-form" aria-label="Jump to contact form" className="mt-7 block text-5xl leading-none">↓</a>
+            <a href="#contact-form" aria-label="Jump to contact form" className="mt-7 block w-fit"><ArrowIcon className="size-12 rotate-90" strokeWidth="1.5" /></a>
           </div>
           <ButtonLink href="#contact-form" variant="ghost" className="max-md:hidden">LET’S TALK</ButtonLink>
         </div>

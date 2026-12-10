@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ChevronIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/icons";
+import { ArrowIcon, ChevronIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/icons";
 import { navLinks, serviceCategories } from "@/content/navigation";
 import { serviceHref } from "@/content/services";
 import { site } from "@/content/site";
@@ -135,7 +135,7 @@ export default function Header() {
               >
                 <span className="icon-tile"><Image src={c.icon} alt="" width={26} height={26} /></span>
                 <span className="flex-1">{c.label}</span>
-                <b className={cn("text-[22px] font-black", active.key !== c.key && "opacity-0")}>→</b>
+                <ArrowIcon className={cn("size-5", active.key !== c.key && "opacity-0")} strokeWidth="2.5" />
               </button>
             ))}
           </div>
@@ -158,7 +158,7 @@ export default function Header() {
                   <strong className="block text-[17px] leading-[1.22] font-bold">{title}</strong>
                   <small className="mt-[5px] block text-sm leading-[1.38] text-slate">{desc}</small>
                 </span>
-                <i className="text-xl not-italic transition-transform group-hover:translate-x-1">→</i>
+                <ArrowIcon className="size-5 transition-transform group-hover:translate-x-1" />
               </Link>
             ))}
           </div>
@@ -171,7 +171,7 @@ export default function Header() {
             <Image src={active.visual.src} alt="" aria-hidden="true" fill sizes="270px" key={active.key} className="object-cover transition duration-500 motion-reduce:transition-none starting:translate-x-[42px] starting:opacity-0" />
             <span aria-hidden="true" className="absolute inset-x-0 top-[35%] bottom-0 bg-linear-to-b from-transparent via-[rgb(7_17_22/.56)] via-38% to-[rgb(7_17_22/.94)]" />
             <span className="absolute inset-x-5 bottom-5 text-[26px] leading-[1.02] font-extrabold">{active.visual.label}</span>
-            <span className="absolute top-[17px] right-[17px] grid size-[50px] place-items-center rounded-full bg-orange text-2xl">↗</span>
+            <span className="absolute top-[17px] right-[17px] grid size-[50px] place-items-center rounded-full bg-orange"><ArrowIcon className="size-6 -rotate-45" /></span>
           </Link>
         </div>
 

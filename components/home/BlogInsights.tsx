@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowIcon } from "@/components/ui/icons";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import Section from "@/components/ui/Section";
@@ -55,7 +56,7 @@ function PostRow({ category, title, excerpt, date, href, image }: (typeof posts)
             aria-label={`Read article: ${title}`}
             className="tap-link gap-1 font-extrabold transition-colors hover:text-orange"
           >
-            READ ARTICLE <span aria-hidden="true">→</span>
+            READ ARTICLE <ArrowIcon className="inline size-4 align-[-2px]" />
           </Link>
         </div>
       </div>
