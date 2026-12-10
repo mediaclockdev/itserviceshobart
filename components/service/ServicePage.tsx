@@ -25,7 +25,7 @@ export default function ServicePage({ content }: { content: ServicePageContent }
 
   return (
     <>
-      <ServiceHero service={service} title={content.title} idPrefix={ids} offeringsId={offeringsId} {...content.hero} />
+      <ServiceHero service={service} title={content.title} idPrefix={ids} offeringsId={offeringsId} alignTop={content.id === "mobile-app-development"} {...content.hero} />
       <ServiceOfferings id={offeringsId} {...content.offerings} />
       <ServiceServices {...content.services} />
       {hasProjects && <ServiceProjects projects={serviceProjects} {...content.projects} />}

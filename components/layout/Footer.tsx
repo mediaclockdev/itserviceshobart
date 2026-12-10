@@ -7,7 +7,7 @@ const columns = [
   {
     title: "About Us",
     links: [
-      ["/about-us", "About IT Services Hobart"],
+      ["/about-us", "IT Services Hobart"],
       ["/#featured-projects", "Featured Projects"],
       ["/#client-voices", "Client Voices"],
       ["/#blog-insights", "Blog"],
@@ -58,14 +58,16 @@ export default function Footer() {
           />
           <a
             href={site.phone.href}
-            className="block py-[11px] text-sm leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
+            className="flex items-center gap-2 py-[11px] text-sm leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
           >
+            <Image src="/assets/icons/services/dialer.svg" alt="Mobile" width={20} height={20} />
             {site.phone.label}
           </a>
           <a
             href={site.landline.href}
-            className="block py-[11px] text-sm leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
+            className="flex items-center gap-2 py-[11px] text-sm leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
           >
+            <Image src="/assets/icons/services/landline.svg" alt="Landline" width={20} height={20} />
             {site.landline.label}
           </a>
           <a

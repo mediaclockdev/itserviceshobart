@@ -63,6 +63,18 @@ export const mobileAppDevelopment: ServicePageContent = {
       "Businesses in Tasmania increasingly rely on local developers who understand the market and offer cost-effective yet high-quality mobile app solutions.",
     items: [
       {
+        title: "iOS App Development",
+        image: {
+          src: "/assets/images/services/mobile-app-development/ios-app-development.webp",
+          alt: "iPhone showing an app dashboard in the IT Services Hobart office",
+        },
+        paragraphs: [
+          "With over 54% market share in Australia, iOS remains the preferred choice for premium app users. Our iOS app development service in Hobart focuses on creating elegant, reliable, and intuitive applications that meet Apple’s strict design and performance standards.",
+          "Using Swift and Objective-C, we build native iPhone and iPad apps that offer lightning-fast performance, clean design, and advanced security. From concept to App Store deployment, we ensure every iOS app we deliver is optimised for user engagement.",
+        ],
+        points: ["Elegant & Intuitive UI", "Lightning-fast Performance", "App Store Optimization"],
+      },
+      {
         title: "Android App Development",
         image: {
           src: "/assets/images/shared/blog/web-application-development-hobart.png",
@@ -74,18 +86,6 @@ export const mobileAppDevelopment: ServicePageContent = {
           "We develop Android apps using Kotlin and Java, ensuring high performance, smooth navigation, and robust security. Whether it’s an eCommerce platform, educational tool, or logistics tracking system, we optimise your app for speed, usability, and long-term stability.",
         ],
         points: ["High Performance & Speed", "Smooth Navigation", "Robust Security"],
-      },
-      {
-        title: "iOS App Development",
-        image: {
-          src: "/assets/images/services/mobile-app-development/cover.jpg",
-          alt: "iPhone showing an app dashboard with performance charts",
-        },
-        paragraphs: [
-          "With over 54% market share in Australia, iOS remains the preferred choice for premium app users. Our iOS app development service in Hobart focuses on creating elegant, reliable, and intuitive applications that meet Apple’s strict design and performance standards.",
-          "Using Swift and Objective-C, we build native iPhone and iPad apps that offer lightning-fast performance, clean design, and advanced security. From concept to App Store deployment, we ensure every iOS app we deliver is optimised for user engagement.",
-        ],
-        points: ["Elegant & Intuitive UI", "Lightning-fast Performance", "App Store Optimization"],
       },
       {
         title: "IoT App Development",
@@ -109,42 +109,42 @@ export const mobileAppDevelopment: ServicePageContent = {
     items: [
       {
         title: "New App Builds",
-        icon: "rocket",
+        icon: "/assets/icons/app/new-app-builds.svg",
         tags: ["iOS", "Android", "MVP"],
         description:
           "A first release focused on the user journeys that prove your product, with room to grow after launch.",
       },
       {
         title: "App Rebuilds and Replatforming",
-        icon: "refresh",
+        icon: "/assets/icons/app/app-rebuilds-and-replatforming.svg",
         tags: ["Native", "Cross-platform"],
         description:
           "Move an ageing or struggling app onto a modern, maintainable codebase, keeping your existing users and data intact.",
       },
       {
         title: "Backend and Device Integration",
-        icon: "plug",
+        icon: "/assets/icons/app/backend-and-device-integration.svg",
         tags: ["APIs", "Push", "Payments"],
         description:
           "Connect your app to your existing systems, payments, notifications, location, camera and device sensors.",
       },
       {
         title: "Offline Functionality and Performance Optimisation",
-        icon: "bolt",
+        icon: "/assets/icons/app/offline-functionality-and-sync.svg",
         tags: ["Offline Mode", "Sync", "Speed"],
         description:
           "Apps that keep working on poor networks, load quickly and handle data sync sensibly, which matters across regional Tasmania.",
       },
       {
         title: "App Release and Store Management",
-        icon: "upload",
+        icon: "/assets/icons/app/app-release-and-store-submission.svg",
         tags: ["App Store", "Google Play", "CI/CD"],
         description:
           "We take care of signing, build pipelines, testing tracks and store review preparation, so every release is smooth and repeatable.",
       },
       {
         title: "Mobile App Review and Assessment",
-        icon: "search",
+        icon: "/assets/icons/app/mobile-app-review-and-audits.svg",
         tags: ["Audit", "Risk Report", "Roadmap"],
         description:
           "We review your app and release process, then give you a clear list of risks and a practical plan to fix them.",

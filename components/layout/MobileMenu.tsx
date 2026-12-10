@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useId, useState } from "react";
 import Collapse from "@/components/ui/Collapse";
@@ -43,15 +44,19 @@ export default function MobileMenu({ id, onNavigate }: MobileMenuProps) {
           <div className="mb-2 ml-3 flex flex-col gap-3 border-l-2 border-line pt-1 pl-2">
             {serviceCategories.map((category) => (
               <div key={category.key}>
-                <p className="px-3 pb-1 text-xs font-extrabold tracking-wider text-orange-strong uppercase">{category.label}</p>
+                <p className="flex items-center gap-2 px-3 pb-1 text-xs font-extrabold tracking-wider text-orange-strong uppercase">
+                  <Image src={category.icon} alt="" width={18} height={18} />
+                  {category.label}
+                </p>
                 <ul>
-                  {category.services.map(([, title, , href]) => (
+                  {category.services.map(([icon, title, , href]) => (
                     <li key={title}>
                       <Link
                         href={href ?? serviceHref(title)}
                         onClick={onNavigate}
-                        className="block rounded-[14px] px-3 py-2.5 text-slate hover:bg-mist"
+                        className="flex items-center gap-3 rounded-[14px] px-3 py-2.5 text-slate hover:bg-mist"
                       >
+                        <Image src={icon} alt="" width={24} height={24} />
                         {title}
                       </Link>
                     </li>

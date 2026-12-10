@@ -1,12 +1,66 @@
 import type { Metadata } from "next";
-import ServicePage from "@/components/service/ServicePage";
-import { loremServicePage } from "@/content/service-pages/lorem";
+import EnquirySection from "@/components/sections/EnquirySection";
+import TrustMarquee from "@/components/sections/TrustMarquee";
+import WorkTogether from "@/components/sections/WorkTogether";
+import Reviews from "@/components/home/Reviews";
+import ServiceCapabilities from "@/components/service/ServiceCapabilities";
+import ServiceExpectations from "@/components/service/ServiceExpectations";
+import ServiceFaq from "@/components/service/ServiceFaq";
+import ServiceHero from "@/components/service/ServiceHero";
+import ServiceOverview from "@/components/service/ServiceOverview";
+import ServiceProcess from "@/components/service/ServiceProcess";
+import ServiceProjects from "@/components/service/ServiceProjects";
+import ServiceServices from "@/components/service/ServiceServices";
+import ServiceStack from "@/components/service/ServiceStack";
+import JsonLd from "@/components/ui/JsonLd";
+import { projects } from "@/content/projects";
+import { webApplicationDevelopment as content } from "@/content/service-pages/web-application-development";
+import { getService } from "@/content/services";
+import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
-const content = loremServicePage("software-development", "Web Application Development", "webapp");
+const path = "/web-application-development-hobart";
+// Starts every section id, as Next.js can keep several pages in the DOM.
+const ids = "webapp";
 
-export const metadata: Metadata = pageMetadata({ ...content.meta, path: "/web-application-development-hobart" });
+export const metadata: Metadata = pageMetadata({ ...content.meta, path });
 
-export default function Page() {
-  return <ServicePage content={content} />;
+/** A sub-page of Web Development, so it shares that service’s image, projects and form option. */
+export default function WebApplicationDevelopmentPage() {
+  const service = getService("web-development");
+  const serviceProjects = projects.filter((project) => project.service === service.id);
+
+  return (
+    <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Web Application Development",
+          description: content.meta.description,
+          url: `${site.url}${path}`,
+          provider: { "@id": `${site.url}/#business` },
+          areaServed: { "@type": "State", name: "Tasmania" },
+        }}
+      />
+      <ServiceHero service={service} purpose="Web Application Development" idPrefix={ids} overlapped={false} offeringsId={`${ids}-why`} {...content.hero} />
+      <TrustMarquee items={content.trust} />
+      <ServiceServices id={`${ids}-why`} {...content.whyInvest} />
+      <ServiceExpectations {...content.planning} />
+      <ServiceProjects curveFrom="light" projects={serviceProjects} {...content.projects} />
+      <ServiceProcess {...content.process} />
+      <ServiceStack curveFrom="muted" {...content.stack} />
+      <ServiceOverview curveFrom="dark" {...content.whyUs} />
+      <ServiceCapabilities curveFrom="light" {...content.tasmanianBusinesses} />
+      <Reviews id={`${ids}-reviews`} title={content.reviewsTitle} curveFrom="dark" />
+      <ServiceFaq curveFrom="muted" title={content.faqTitle} faqs={content.faqs} />
+      <WorkTogether
+        id={`${ids}-cta`}
+        title={content.cta.title}
+        description={content.cta.description}
+        action={{ label: content.cta.label, href: `#${ids}-enquiry` }}
+      />
+      <EnquirySection id={`${ids}-enquiry`} defaultPurpose="Web Application Development" {...content.enquiry} />
+    </>
+  );
 }

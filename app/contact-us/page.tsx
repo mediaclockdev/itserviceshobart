@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import HeroImage from "@/components/sections/HeroImage";
 import EnquirySection from "@/components/sections/EnquirySection";
 import { ButtonLink } from "@/components/ui/Button";
 import FaqList from "@/components/ui/FaqList";
@@ -11,10 +12,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact-us",
 });
 
-const cards = [
-  { title: "Hobart", lines: ["Tasmania, Australia", "Local service and onsite support"] },
-  { title: "Email", href: site.email.href, lines: [site.email.label] },
-  { title: "Phone", href: site.phone.href, lines: [site.phone.label] },
+type Line = string | { label: string; href: string };
+
+const cards: { title: string; lines: Line[] }[] = [
+  { title: "Hobart", lines: ["111 Macquarie St, Hobart TAS 7000, Australia", "Local service and onsite support"] },
+  { title: "Email", lines: [site.email] },
+  { title: "Phone", lines: [site.phone, site.landline] },
   { title: "Services", lines: ["Web, apps, software, hosting, marketing and IT support"] },
 ];
 
@@ -37,8 +40,9 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-charcoal text-white">
-        <div className="shell flex min-h-[420px] items-end justify-between gap-6 pt-24 pb-16 md:min-h-[520px]">
+      <section className="relative -mt-header overflow-hidden bg-charcoal pt-header text-white">
+        <HeroImage />
+        <div className="shell relative flex min-h-[420px] items-end justify-between gap-6 pt-10 pb-16 md:min-h-[520px]">
           <div>
             <h1 className="heading-display">Let’s Talk</h1>
             <a href="#contact-form" aria-label="Jump to contact form" className="mt-7 block text-5xl leading-none">↓</a>
@@ -61,8 +65,8 @@ export default function ContactPage() {
               <article key={c.title} className="border-t border-line pt-8">
                 <h3 className="heading-card mb-5">{c.title}</h3>
                 {c.lines.map((l) =>
-                  c.href ? (
-                    <a key={l} href={c.href} className="block py-2 text-lg wrap-anywhere text-slate hover:text-orange md:text-xl lg:py-0">{l}</a>
+                  typeof l === "object" ? (
+                    <a key={l.label} href={l.href} className="block py-2 text-lg wrap-anywhere text-slate hover:text-orange md:text-xl lg:py-0">{l.label}</a>
                   ) : (
                     <p key={l} className="text-lg text-slate md:text-xl">{l}</p>
                   ),

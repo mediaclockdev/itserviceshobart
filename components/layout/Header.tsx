@@ -133,7 +133,7 @@ export default function Header() {
                 onClick={() => setActive(c)}
                 className={`flex min-h-[62px] items-center gap-3 rounded-[14px] px-[13px] py-[9px] text-left text-[15px] leading-[1.15] font-[750] transition-colors ${active.key === c.key ? "bg-navy text-white" : "hover:bg-white"}`}
               >
-                <span className="icon-tile">{c.icon}</span>
+                <span className="icon-tile"><Image src={c.icon} alt="" width={26} height={26} /></span>
                 <span className="flex-1">{c.label}</span>
                 <b className={cn("text-[22px] font-black", active.key !== c.key && "opacity-0")}>→</b>
               </button>
@@ -153,7 +153,7 @@ export default function Header() {
                 onClick={() => setMegaOpen(false)}
                 className="group grid grid-cols-[44px_1fr_24px] items-center gap-3.5 border-r border-b border-line px-[18px] py-[22px] transition-colors hover:bg-mist [&:nth-child(2n)]:border-r-0"
               >
-                <span className="text-[27px] text-orange">{icon}</span>
+                <Image src={icon} alt="" width={36} height={36} />
                 <span>
                   <strong className="block text-[17px] leading-[1.22] font-bold">{title}</strong>
                   <small className="mt-[5px] block text-sm leading-[1.38] text-slate">{desc}</small>

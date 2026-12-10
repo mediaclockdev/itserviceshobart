@@ -8,15 +8,15 @@ type ServiceOverviewProps = ServicePageContent["overview"] & {
   curveFrom: "muted" | "dark";
 };
 
-/** Why choose us: a narrow image on the left, the reasons on the right. */
+/** Why choose us: the reasons on the left, a narrow image on the right. */
 export default function ServiceOverview({ image, reasons, curveFrom, ...intro }: ServiceOverviewProps) {
   return (
     <Section curveFrom={curveFrom}>
       <div className="shell-content">
         <SectionHeading layout="split" {...intro} />
 
-        <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 lg:gap-16">
-          <Reveal className="relative aspect-4/3 overflow-hidden rounded-feature md:aspect-4/5">
+        <div className="grid gap-8 md:grid-cols-[3fr_2fr] md:items-center md:gap-12 lg:gap-16">
+          <Reveal className="relative aspect-4/3 overflow-hidden rounded-feature md:order-last md:aspect-4/5">
             <Image
               src={image.src}
               alt={image.alt}

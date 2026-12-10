@@ -53,3 +53,21 @@ export type ServicePageContent = {
   faqs: Faq[];
   enquiry: FormCopy & { formTitle: string };
 };
+
+/** A sub-page of a core service, e.g. SEO under Digital Marketing. `components/service/SubServicePage` renders it. */
+export type SubServicePageContent = {
+  /** Page heading, schema name and the service picked in the forms. */
+  name: string;
+  meta: ServicePageContent["meta"];
+  hero: ServicePageContent["hero"] & { title: string };
+  trust: string[];
+  why: ServicePageContent["services"];
+  planning: ServicePageContent["expectations"];
+  stack: ServicePageContent["stack"];
+  process: ServicePageContent["process"];
+  industries: ServicePageContent["capabilities"];
+  whyUs: ServicePageContent["overview"];
+  faqs: Faq[];
+  cta: { title: string; description: string; label: string };
+  enquiry: ServicePageContent["enquiry"];
+};

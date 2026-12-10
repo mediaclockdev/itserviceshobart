@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Reveal from "@/components/ui/Reveal";
 import TiltCard from "@/components/ui/TiltCard";
 import Section from "@/components/ui/Section";
@@ -14,7 +15,8 @@ const icons = {
   search: "M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM21 21l-4.3-4.3",
 };
 
-export type ServiceIconName = keyof typeof icons;
+/** A built-in icon, or the path of an icon file in `public`. */
+export type ServiceIconName = keyof typeof icons | `/${string}`;
 
 /** Numbered service cards with an icon and short tags, on a grey background. */
 export default function ServiceServices({ id, items, ...intro }: ServicePageContent["services"] & { id?: string }) {
@@ -23,18 +25,19 @@ export default function ServiceServices({ id, items, ...intro }: ServicePageCont
       <div className="shell-content">
         <SectionHeading layout="split" {...intro} />
         <ul className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">
-          {items.map((item, i) => (
+          {items.map((item) => (
             <Reveal as="li" key={item.title} className="flex">
               <TiltCard className="flex w-full flex-col rounded-feature border-2 border-orange/15 bg-white p-6 shadow-card hover:border-orange/50 md:p-8">
-              <div className="flex items-start justify-between">
+              <div>
                 <span data-depth className="grid size-16 place-items-center rounded-card bg-orange/12 text-orange-strong">
-                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-7">
-                    <path d={icons[item.icon]} />
-                  </svg>
+                  {item.icon.startsWith("/") ? (
+                    <Image src={item.icon} alt="" width={36} height={36} />
+                  ) : (
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-7">
+                      <path d={icons[item.icon as keyof typeof icons]} />
+                    </svg>
+                  )}
                 </span>
-                <p aria-hidden="true" className="text-5xl font-bold leading-none tracking-tight text-transparent [-webkit-text-stroke:1.5px_rgb(241_90_38/.3)]">
-                  {String(i + 1).padStart(2, "0")}
-                </p>
               </div>
               <h3 className="heading-item mt-6">{item.title}</h3>
               <p className="body-text mt-3 mb-6 text-slate">{item.description}</p>

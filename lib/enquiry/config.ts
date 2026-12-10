@@ -5,11 +5,13 @@ import { services } from "@/content/services";
 /** Sub-services of Mobile App Development, each with its own page. Listed after it. */
 const mobileAppPages = ["iOS App Development", "Android App Development", "Cross-Platform App Development"];
 /** Sub-services of Web Development, each with its own page. Listed after it. */
-const webPages = ["Website Development"];
+const webPages = ["Website Development", "Web Application Development"];
+/** Sub-services of Digital Marketing, each with its own page. Listed after it. */
+const marketingPages = ["SEO Services", "Performance Marketing", "Social Media Marketing"];
 
 export const purposeOptions = [
   ...services.flatMap((s) =>
-    s.id === "mobile-app-development" ? [s.title, ...mobileAppPages] : s.id === "web-development" ? [s.title, ...webPages] : s.title,
+    s.id === "mobile-app-development" ? [s.title, ...mobileAppPages] : s.id === "web-development" ? [s.title, ...webPages] : s.id === "digital-marketing" ? [s.title, ...marketingPages] : s.title,
   ),
   "General Enquiry",
 ].map((title) => ({

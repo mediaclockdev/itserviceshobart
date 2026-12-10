@@ -43,6 +43,7 @@ export const services: Service[] = [
   },
   {
     id: "digital-marketing",
+    href: "/digital-marketing-hobart",
     title: "Digital Marketing",
     description:
       "Focused campaigns, search visibility and content strategies that help local customers discover your business, trust your brand and choose you first.",
