@@ -38,39 +38,39 @@ export const ecommerceDevelopment = {
     items: [
       {
         title: "Sell 24/7",
-        icon: "refresh",
+        icon: "/assets/icons/ecommerce/sell-24-7.svg",
         tags: ["Always open", "Wider reach"],
         description:
           "Your shop stays open for customers across Tasmania and Australia, even when your physical doors are closed.",
       },
       {
         title: "Designed to Convert",
-        icon: "upload",
+        icon: "/assets/icons/ecommerce/designed-to-convert.svg",
         tags: ["Easy shopping", "Fewer abandoned carts"],
         description: "Clear product pages, simple navigation and a smooth checkout turn visitors into paying customers.",
       },
       {
         title: "Secure Payments",
-        icon: "plug",
+        icon: "/assets/icons/ecommerce/secure-payments.svg",
         tags: ["Stripe and PayPal", "Safe checkout"],
         description: "Trusted payment gateways and secure checkout protect your customers and build confidence to buy.",
       },
       {
         title: "Easy to Manage",
-        icon: "search",
+        icon: "/assets/icons/ecommerce/easy-to-manage.svg",
         tags: ["Simple admin", "Stock control"],
         description: "Add products, update prices, manage stock and process orders from one simple dashboard.",
       },
       {
         title: "Fast on Every Device",
-        icon: "bolt",
+        icon: "/assets/icons/ecommerce/fast-on-every-device.svg",
         tags: ["Mobile-first", "Fast loading"],
         description:
           "Your store loads quickly and works properly on phones, tablets and desktops, where most shoppers browse.",
       },
       {
         title: "Built to Grow",
-        icon: "rocket",
+        icon: "/assets/icons/ecommerce/built-to-grow.svg",
         tags: ["Scalable design", "Room to grow"],
         description:
           "Add more products, new payment methods, shipping options and marketing tools as your sales increase.",
@@ -176,20 +176,20 @@ export const ecommerceDevelopment = {
     title: "Our eCommerce Technology Stack",
     description: "We choose tools to fit your store, not the other way round. These are the technologies we use most.",
     groups: [
-      { title: "eCommerce Platforms", icon: "plug", tools: ["WooCommerce", "Shopify", "custom builds"] },
-      { title: "CMS", icon: "layers", tools: ["WordPress", "headless CMS options"] },
-      { title: "Front-End", icon: "layers", tools: ["HTML", "CSS", "JavaScript", "React", "Next.js"] },
-      { title: "Back-End", icon: "server", tools: ["PHP", "Laravel", "Node.js"] },
-      { title: "Databases", icon: "database", tools: ["MySQL", "PostgreSQL", "MongoDB"] },
-      { title: "Payments", icon: "plug", tools: ["Stripe", "PayPal", "Apple Pay", "Google Pay", "Afterpay"] },
+      { title: "eCommerce Platforms", icon: "/assets/icons/ecommerce/ecommerce-platforms.svg", tools: ["WooCommerce", "Shopify", "custom builds"] },
+      { title: "CMS", icon: "/assets/icons/ecommerce/cms.svg", tools: ["WordPress", "headless CMS options"] },
+      { title: "Front-End", icon: "/assets/icons/ecommerce/front-end.svg", tools: ["HTML", "CSS", "JavaScript", "React", "Next.js"] },
+      { title: "Back-End", icon: "/assets/icons/ecommerce/back-end.svg", tools: ["PHP", "Laravel", "Node.js"] },
+      { title: "Databases", icon: "/assets/icons/ecommerce/databases.svg", tools: ["MySQL", "PostgreSQL", "MongoDB"] },
+      { title: "Payments", icon: "/assets/icons/ecommerce/payments.svg", tools: ["Stripe", "PayPal", "Apple Pay", "Google Pay", "Afterpay"] },
       {
         title: "Shipping and Operations",
-        icon: "chart",
+        icon: "/assets/icons/ecommerce/shipping-and-operations.svg",
         tools: ["Australia Post", "shipping calculators", "inventory and accounting integrations"],
       },
       {
         title: "Hosting and Performance",
-        icon: "aws",
+        icon: "/assets/icons/ecommerce/hosting-and-performance.svg",
         tools: ["AWS", "managed hosting", "CDN", "caching", "Core Web Vitals optimisation"],
       },
     ],

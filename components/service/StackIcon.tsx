@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 // Font Awesome Free icons (CC BY 4.0, fontawesome.com/license/free), in the live site's colours.
 const icons = {
   android: {
@@ -62,10 +64,13 @@ const icons = {
   },
 };
 
-export type StackIconName = keyof typeof icons;
+/** A built-in icon, or the path of an icon file in `public`. */
+export type StackIconName = keyof typeof icons | `/${string}`;
 
 export default function StackIcon({ name }: { name: StackIconName }) {
-  const { color, viewBox, path } = icons[name];
+  // Icon files have their own colours and some padding, so they're drawn larger to match the built-in glyphs.
+  if (name.startsWith("/")) return <Image src={name} alt="" width={40} height={40} className="-m-[5px] size-10" />;
+  const { color, viewBox, path } = icons[name as keyof typeof icons];
   return (
     <svg aria-hidden="true" viewBox={viewBox} fill="currentColor" className={`h-[30px] w-auto ${color}`}>
       <path d={path} />
