@@ -41,19 +41,22 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative -mt-header overflow-hidden bg-charcoal pt-header text-white">
+      <section className="relative -mt-header overflow-hidden bg-charcoal pt-header pb-(--section-radius) text-white">
         <HeroImage />
-        <div className="shell relative flex min-h-[420px] items-end justify-between gap-6 pt-10 pb-16 md:min-h-[520px]">
-          <div>
-            <h1 className="heading-display">Let’s Talk</h1>
-            <a href="#contact-form" aria-label="Jump to contact form" className="mt-7 block w-fit"><ArrowIcon className="size-12 rotate-90" strokeWidth="1.5" /></a>
+        <div className="shell relative flex min-h-[400px] flex-col items-start justify-center py-10">
+          <h1 className="heading-display">Let’s Talk</h1>
+          <span aria-hidden className="mt-8 block h-px w-28 bg-linear-to-r from-white/60 to-transparent" />
+          <div className="mt-10 flex items-center gap-8">
+            <ButtonLink href="#contact-form" variant="ghost">LET’S TALK</ButtonLink>
+            <a href="#contact-form" aria-label="Jump to contact form" className="block leading-none">
+              <ArrowIcon className="size-10 rotate-90" strokeWidth="1.5" />
+            </a>
           </div>
-          <ButtonLink href="#contact-form" variant="ghost" className="max-md:hidden">LET’S TALK</ButtonLink>
         </div>
       </section>
 
       {/* Contact details */}
-      <section className="section">
+      <section className="section section-curve relative -mt-(--section-radius) bg-white">
         <div className="shell grid gap-12 lg:grid-cols-[1fr_2fr]">
           <div>
             <h2 className="heading-lg">Contact</h2>

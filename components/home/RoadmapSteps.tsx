@@ -6,13 +6,14 @@ import ImageStack from "@/components/ui/ImageStack";
 import type { RoadmapStep } from "@/content/home";
 import { cn } from "@/lib/cn";
 
-export default function RoadmapSteps({ steps }: { steps: RoadmapStep[] }) {
+/** `dark` swaps the colours for dark sections. */
+export default function RoadmapSteps({ steps, dark = false }: { steps: RoadmapStep[]; dark?: boolean }) {
   const id = useId();
   const [active, setActive] = useState(0);
 
   return (
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-      <ol className="border-l-2 border-navy max-lg:order-last">
+      <ol className={cn("border-l-2 max-lg:order-last", dark ? "border-white/30" : "border-navy")}>
         {steps.map((step, i) => {
           const open = i === active;
           return (
@@ -33,10 +34,10 @@ export default function RoadmapSteps({ steps }: { steps: RoadmapStep[] }) {
                   onMouseEnter={() => setActive(i)}
                   className={cn(
                     "flex w-full cursor-pointer items-baseline gap-4 py-1.5 text-left text-2xl lg:py-0 tracking-tight transition-[font-size,color] duration-500 ease-[cubic-bezier(.22,.61,.36,1)]",
-                    open ? "font-extrabold md:text-[2.125rem]" : "font-semibold text-navy hover:text-orange-strong md:text-3xl",
+                    open ? "font-extrabold md:text-[2.125rem]" : cn("font-semibold hover:text-orange-strong md:text-3xl", dark ? "text-white/70" : "text-navy"),
                   )}
                 >
-                  <span aria-hidden="true" className="text-base font-normal text-slate">
+                  <span aria-hidden="true" className={cn("text-base font-normal", dark ? "text-fog" : "text-slate")}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {step.title}
@@ -45,7 +46,8 @@ export default function RoadmapSteps({ steps }: { steps: RoadmapStep[] }) {
               <Collapse open={open} id={`${id}-${i}`} className="transition-[grid-template-rows] duration-500 ease-[cubic-bezier(.22,.61,.36,1)]">
                 <p
                   className={cn(
-                    "max-w-lg pt-4 text-lg leading-relaxed text-slate transition-[opacity,translate] duration-500",
+                    "max-w-lg pt-4 text-lg leading-relaxed transition-[opacity,translate] duration-500",
+                    dark ? "text-fog" : "text-slate",
                     open ? "opacity-100" : "translate-y-2 opacity-0",
                   )}
                 >{step.description}</p>

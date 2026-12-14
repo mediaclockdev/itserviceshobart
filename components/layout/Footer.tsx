@@ -10,7 +10,7 @@ const columns = [
       ["/about-us", "IT Services Hobart"],
       ["/#featured-projects", "Featured Projects"],
       ["/#client-voices", "Client Voices"],
-      ["/#blog-insights", "Blog"],
+      ["/our-work", "Our Work"],
       ["/contact-us", "Contact"],
     ],
   },

@@ -7,10 +7,12 @@ type ProjectGridProps = {
   projects: Project[];
   /** Turn off when every project is the same type. The number then moves into the title. */
   showCategory?: boolean;
+  /** For light sections. */
+  light?: boolean;
 };
 
-/** Staggered project cards, for dark sections. Two columns, or one row of three when there are exactly three. */
-export default function ProjectGrid({ projects, showCategory = true }: ProjectGridProps) {
+/** Staggered project cards, for dark sections (or light ones with `light`). Two columns, or one row of three when there are exactly three. */
+export default function ProjectGrid({ projects, showCategory = true, light = false }: ProjectGridProps) {
   const three = projects.length === 3;
   return (
     <div
@@ -28,6 +30,7 @@ export default function ProjectGrid({ projects, showCategory = true }: ProjectGr
           key={project.title}
           number={String(i + 1).padStart(2, "0")}
           showCategory={showCategory}
+          light={light}
           className={three ? "lg:nth-2:top-24" : "md:even:top-40"}
           {...project}
         />
@@ -36,12 +39,12 @@ export default function ProjectGrid({ projects, showCategory = true }: ProjectGr
   );
 }
 
-type ProjectCardProps = Project & { number: string; showCategory: boolean; className: string };
+type ProjectCardProps = Project & { number: string; showCategory: boolean; light: boolean; className: string };
 
-function ProjectCard({ number, showCategory, className, category, title, description, image, video }: ProjectCardProps) {
+function ProjectCard({ number, showCategory, light, className, category, title, description, image, video, caseStudy }: ProjectCardProps) {
   return (
     <Reveal as="article" className={cn("relative", className)}>
-      <ProjectMedia image={image} video={video} />
+      <ProjectMedia image={image} video={video} caseStudy={caseStudy} />
       {showCategory && (
         <p className="mt-5 -mb-2 text-sm font-extrabold tracking-[.14em] text-orange uppercase">
           {number} · {category}
@@ -51,7 +54,7 @@ function ProjectCard({ number, showCategory, className, category, title, descrip
         {!showCategory && <span className="text-orange">{number} · </span>}
         {title}
       </h3>
-      <p className="body-text mt-2 text-fog">{description}</p>
+      <p className={cn("body-text mt-2", light ? "text-slate" : "text-fog")}>{description}</p>
     </Reveal>
   );
 }

@@ -13,8 +13,7 @@ export default function FeaturedProjects() {
         <ProjectGrid projects={projects.slice(0, 4)} />
 
         <div className="mt-heading text-center">
-          {/* TODO: link to the projects page when it exists. */}
-          <ButtonLink href="#featured-projects" variant="ghost">SEE MORE PROJECTS</ButtonLink>
+          <ButtonLink href="/our-work" variant="ghost">SEE MORE PROJECTS</ButtonLink>
         </div>
       </div>
     </Section>

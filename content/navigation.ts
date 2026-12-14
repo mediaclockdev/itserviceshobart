@@ -55,6 +55,6 @@ export const serviceCategories = [
 export const navLinks = [
   { href: "/", label: "Home" },
   { href: "/about-us", label: "About Us" },
-  { href: "/#blog-insights", label: "Blogs" },
+  { href: "/our-work", label: "Our Work" },
   { href: "/contact-us", label: "Contact" },
 ];

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { caseStudyHref, projects } from "@/content/projects";
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 
@@ -7,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "/",
     "/about-us",
+    "/our-work",
     "/contact-us",
     "/cross-platform-app-development-hobart",
     "/ios-app-development-hobart",
@@ -20,7 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/domain-registration-hobart",
   ];
   const servicePages = services.flatMap((service) => service.href ?? []);
-  return [...pages, ...servicePages].map((path) => ({
+  const caseStudies = projects.flatMap((p) => (p.caseStudy ? caseStudyHref(p.caseStudy) : []));
+  return [...pages, ...servicePages, ...caseStudies].map((path) => ({
     url: new URL(path, site.url).href,
   }));
 }

@@ -427,6 +427,7 @@ body {
   }
 }
 
+@keyframes sound-bar { to { transform: scaleY(.35); } }
 @keyframes reveal-word { from { transform: translateY(140%); } }
 @keyframes reveal-block { from { opacity: 0; transform: translateY(40px); } }
 @keyframes expectations-timer { from { transform: scaleX(0); } }
