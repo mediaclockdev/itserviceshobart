@@ -34,8 +34,8 @@ export default function ServicePage({ content }: { content: ServicePageContent }
       <ServiceProcess {...content.process} />
       <ServiceExpectations {...content.expectations} />
       <ServiceStack {...content.stack} />
-      <ServiceFaq title="Frequently Asked Questions" faqs={content.faqs} />
-      <WorkTogether id={`${ids}-cta`} />
+      <ServiceFaq title="Frequently Asked Questions" description={content.faqDescription} faqs={content.faqs} />
+      <WorkTogether id={`${ids}-cta`} {...content.cta} />
       <EnquirySection id={`${ids}-enquiry`} defaultPurpose={service.title} {...content.enquiry} />
     </>
   );

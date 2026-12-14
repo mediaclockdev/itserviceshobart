@@ -1,23 +1,21 @@
-// Copy from the current live page: itserviceshobart.com.au/digital-marketing-hobart/
-// Sections the live page doesn't have (services, expectations, capabilities) follow the Mobile App Development page.
+// Copy from the client's Digital Marketing copy doc.
 
 import type { ServicePageContent } from "./types";
 
 export const digitalMarketing: ServicePageContent = {
   id: "digital-marketing",
+  title: "Digital Marketing: Get Found, Get Enquiries, Grow",
 
   meta: {
     title: "Digital Marketing Hobart | IT Services Hobart",
     description:
-      "Looking for digital marketing in Hobart? SEO, Google Ads, social media and content campaigns that grow your visibility, enquiries and revenue.",
+      "Local, data-driven digital marketing in Hobart. SEO, Google Ads and social media marketing that bring Tasmanian businesses more leads and customers.",
   },
 
   hero: {
-    eyebrow: "Most Trusted Digital Marketing Service in Hobart",
-    tagline: "Local & Affordable Digital Marketing",
+    tagline: "Local, data-driven marketing that brings Tasmanian businesses more customers.",
     description:
-      "We help Tasmanian businesses grow their online visibility, attract customers and increase revenue through proven, data-driven digital strategies.",
-    trustNote: "Trusted by 100+ Businesses in Tasmania",
+      "We plan and run SEO, Google Ads, and social media marketing for businesses, then report on the numbers that matter for leads, conversions and return on spend.",
     form: {
       title: "Get A Free Quote",
       description: "How can we help your business today?",
@@ -28,8 +26,7 @@ export const digitalMarketing: ServicePageContent = {
   overview: {
     eyebrow: "Why Choose IT Services Hobart",
     title: "Why Businesses Choose IT Services Hobart",
-    description:
-      "Our clients trust us because we focus on measurable growth, not vanity metrics. We tailor each campaign to your brand, audience and goals, so every click and conversion brings you closer to success.",
+    description: "We focus on measurable growth with campaigns customize to your brand, audience and budget.",
     image: {
       src: "/assets/images/shared/stats/hobart-waterfront.webp",
       alt: "Hobart waterfront",
@@ -38,17 +35,17 @@ export const digitalMarketing: ServicePageContent = {
       {
         title: "A Strategy, Not Just a Presence",
         description:
-          "Every business needs a plan for being found online. We build one around your market, your customers and your budget.",
+          "Being online is not the same as being found. We build a plan around your market, your customers, and your budget.",
       },
       {
-        title: "Local Insight, Global Trends",
+        title: "Local Insight, Proven Methods",
         description:
-          "We understand the Hobart and Tasmanian market and blend creativity, data and technology to deliver campaigns that actually perform.",
+          "We understand the Hobart and Tasmanian market and combine local knowledge with data and proven channels to deliver campaigns that perform.",
       },
       {
         title: "Measurable Results",
         description:
-          "We don’t guess. We execute based on data and report on the numbers that matter: traffic, leads, conversions and return on spend.",
+          "We don't guess. We track traffic, leads, conversions and return on ad spend, and show you the numbers every month.",
       },
     ],
   },
@@ -61,32 +58,32 @@ export const digitalMarketing: ServicePageContent = {
   offerings: {
     title: "Our Core Digital Marketing Services",
     description:
-      "Hobart businesses are increasingly turning to digital channels to reach their audiences. We cover the channels that bring in real enquiries.",
+      "Hobart businesses win customers online when they are easy to find and easy to contact. We cover the digital channels that bring in real enquiries.",
     // TODO: swap in dedicated images for each service.
     items: [
       {
-        title: "Search Engine Optimisation (SEO)",
+        title: "Search Engine Optimization (SEO)",
         image: {
           src: "/assets/images/services/digital-marketing/cover.jpg",
           alt: "Digital marketing dashboard on a desktop screen and smartphone",
         },
         paragraphs: [
-          "Rank higher and attract organic, high-intent traffic with SEO strategies tailored to the Hobart market.",
-          "We start with keyword and competitor research, then improve your site’s content, structure, speed and local listings, so customers searching for what you offer find you first.",
+          "Rank higher on Google and in local map results and attract customers who are already searching for services what you offer.",
+          "We research keywords and competitors, then optimise your content, website speed, structure and local listings to drive consistent, high-intent traffic.",
         ],
-        points: ["Local SEO & Google Business Profile", "Keyword & Competitor Research", "On-page & Technical SEO"],
+        points: ["Local SEO and Google Business Profile", "Keyword and competitor research", "On-page and technical SEO"],
       },
       {
-        title: "PPC & Google Ads",
+        title: "Google Ads and PPC",
         image: {
           src: "/assets/images/shared/stats/industry-experience.webp",
           alt: "Marketer reviewing campaign charts across two monitors",
         },
         paragraphs: [
-          "Drive instant visibility with smart, cost-effective ad campaigns that put your brand in front of ready-to-buy customers.",
-          "We set up and manage campaigns on Google Ads, Meta and LinkedIn, then refine targeting, bids and ad copy using real-time data so your budget goes where it performs.",
+          "Get in front of ready-to-buy customers quickly, with every dollar of ad to spend tracked.",
+          "We set up and manage campaigns on Google Ads, Meta and LinkedIn, then refine targeting, bids, ad copy and landing pages using real data. Your budget moves toward what performs.",
         ],
-        points: ["Google Search & Display Ads", "Meta & LinkedIn Ads", "Conversion Tracking"],
+        points: ["Google Search and Display Ads", "Meta and LinkedIn Ads", "Conversion tracking and reporting"],
       },
       {
         title: "Social Media Marketing",
@@ -95,10 +92,10 @@ export const digitalMarketing: ServicePageContent = {
           alt: "Designer arranging content layouts on a glass wall",
         },
         paragraphs: [
-          "Build awareness and engagement on Facebook, Instagram and LinkedIn with creative content strategies.",
-          "From content calendars to posts, videos and paid boosts, we help you grow an audience that knows, trusts and chooses your business.",
+          "Build an audience on Facebook, Instagram and LinkedIn that knows, trusts and chooses your business.",
+          "From content calendars to posts, short video and paid boosts, we keep your brand active and engaging, so you stay visible between sales.",
         ],
-        points: ["Content Planning & Creation", "Community Engagement", "Paid Social Campaigns"],
+        points: ["Content planning and creation", "Community engagement", "Paid social campaigns"],
       },
     ],
   },
@@ -106,92 +103,82 @@ export const digitalMarketing: ServicePageContent = {
   services: {
     title: "What We Can Do for Your Marketing",
     description:
-      "Each campaign is tailored to your company’s objectives. Pick the service that fits where your business is today.",
+      "Every campaign is built around your goals and budget. Choose the service that fits where your business is today.",
     items: [
       {
-        title: "Search Engine Optimisation",
+        title: "Search Engine Optimization",
         icon: "search",
         tags: ["Local SEO", "Keywords", "Technical"],
-        description:
-          "Rank higher and attract organic, high-intent traffic with SEO strategies designed for the Hobart market.",
+        description: "Be found by customers searching for your services in Hobart and across Tasmania.",
       },
       {
-        title: "PPC & Google Ads",
+        title: "Performance Marketing",
         icon: "bolt",
         tags: ["Google Ads", "Meta Ads", "LinkedIn"],
-        description:
-          "Instant visibility with cost-effective ad campaigns that reach customers who are ready to buy.",
+        description: "Instant visibility through ads that reach people ready to buy.",
       },
       {
         title: "Social Media Marketing",
         icon: "rocket",
         tags: ["Facebook", "Instagram", "LinkedIn"],
-        description:
-          "Build awareness and engagement with creative content that grows your audience.",
+        description: "Grow awareness and engagement with content your audience enjoys.",
       },
       {
         title: "Content Marketing",
         icon: "upload",
         tags: ["Blogs", "Video", "Creative"],
-        description:
-          "Educate and convert with blogs, videos and creative posts that establish your authority.",
+        description: "Build trust and authority with blogs, video and creative posts that answer your customers' questions.",
       },
       {
-        title: "Email Marketing & Automation",
+        title: "Email Marketing and Automation",
         icon: "plug",
         tags: ["Campaigns", "Automation", "CRM"],
-        description:
-          "Nurture leads and improve retention with personalised campaigns that speak directly to your audience.",
+        description: "Nurture leads and brings customers back with campaigns that arrive at the right time.",
       },
       {
-        title: "Conversion Optimisation",
+        title: "Conversion Optimization",
         icon: "refresh",
-        tags: ["UX", "CTAs", "A/B Testing"],
-        description:
-          "Turn more visitors into paying customers with a better user experience and compelling calls to action.",
+        tags: ["UX", "Calls to action", "A/B testing"],
+        description: "Turn more of your existing visitors into enquiries and sales.",
       },
     ],
   },
 
   expectations: {
     title: "What You Can Expect from Us",
-    description:
-      "Every business is different. Here’s what working with us looks like, depending on where you’re starting from.",
+    description: "Every business starts from a different place. Here's how we work with you, depending on yours.",
     scenarios: [
       {
-        title: "If you’re just getting started online",
-        description:
-          "We start with discovery. We learn about your business, audience and competitors, then recommend the channels that will bring results soonest for your budget.",
+        title: "If you're just getting started online",
+        description: "We start with discovery, then recommend the channels that will deliver results soonest for your budget.",
       },
       {
-        title: "If you’re not showing up on Google",
+        title: "If you're not showing up on Google",
         description:
-          "We audit your website, search rankings and Google Business Profile, then give you a clear, prioritised plan to improve your local visibility.",
+          "We audit your website, rankings, and Google Business Profile, then give you a clear, prioritized plan to improve local visibility.",
       },
       {
-        title: "If you’re spending on ads without results",
+        title: "If you're spending on ads without results",
         description:
-          "We review your campaigns, tracking and landing pages first. You get an honest assessment of where budget is being wasted and what to change.",
+          "We review your campaigns, tracking and landing pages first, then give you an honest view of where budget is being wasted and what to change.",
       },
       {
         title: "If your social media has stalled",
-        description:
-          "We build a content plan around your brand and audience, so you post consistently with content people actually engage with.",
+        description: "We build a content plan around your brand and audience, so you post consistently with content people respond to.",
       },
       {
         title: "If you want to grow an established business",
-        description:
-          "We combine short-term wins from paid ads with long-term growth from SEO and content, and scale what’s working.",
+        description: "We combine quick wins from paid ads with long-term growth from SEO and content, and scale what works.",
       },
     ],
     included: {
-      title: "What every client gets",
+      title: "What Every Client Gets",
       items: [
-        "A named point of contact, in Hobart, who answers your calls",
+        "A named point of contact in Hobart who answers your calls",
         "Plain-English updates, with no jargon and no surprises",
         "A clear roadmap from day one",
-        "No wasted budget on unproven tactics",
-        "Constant optimisation for better results",
+        "No budget wasted on unproven tactics",
+        "Ongoing optimization for better results",
         "Detailed monthly performance reports",
       ],
     },
@@ -201,30 +188,12 @@ export const digitalMarketing: ServicePageContent = {
     eyebrow: "What We Do",
     title: "Digital Marketing Capabilities",
     items: [
-      {
-        title: "SEO & Local Search",
-        description: "Higher rankings on Google and in local map results for the searches that matter.",
-      },
-      {
-        title: "Paid Advertising",
-        description: "Google, Meta and LinkedIn campaigns managed for return on spend.",
-      },
-      {
-        title: "Social Media",
-        description: "Content and campaigns that grow awareness and engagement.",
-      },
-      {
-        title: "Content Creation",
-        description: "Blogs, videos and creative posts that build your authority.",
-      },
-      {
-        title: "Email & Automation",
-        description: "Personalised campaigns that nurture leads and keep customers coming back.",
-      },
-      {
-        title: "Analytics & Reporting",
-        description: "Clear reports on impressions, traffic, conversions and ROI.",
-      },
+      { title: "Local Search Visibility", description: "Show up on Google and map results when nearby customers search." },
+      { title: "Lead-Generating Ads", description: "Google, Meta and LinkedIn campaigns managed to return on spend." },
+      { title: "Audience Growth", description: "Social content and campaigns that grow awareness and engagement." },
+      { title: "Authority Content", description: "Blogs, videos and posts that build trust before customers contact you." },
+      { title: "Customer Nurturing", description: "Email and automation that follow up leads and keep customers coming back." },
+      { title: "Clear Reporting", description: "Plain-English reports on traffic, leads, conversions and ROI." },
     ],
   },
 
@@ -232,43 +201,29 @@ export const digitalMarketing: ServicePageContent = {
     eyebrow: "Our Methodology",
     title: "Our Proven Marketing Procedure",
     description:
-      "Our digital marketing service is structured around transparency, analytics and long-term ROI. We don’t guess; we execute based on data.",
+      "Our approach is built on transparency, analytics, and long-term return. We don't guess, we test, measure and improve.",
     steps: [
       {
-        title: "Discovery & Research",
+        title: "Discovery and Research",
         description:
-          "We learn about your business, target audience and competitors. Using keyword research, analytics and insights, we identify opportunities for growth and visibility.",
-        image: {
-          src: "/assets/images/shared/process/discovery-planning.webp",
-          alt: "Team planning a project around a whiteboard",
-        },
+          "We learn about your business, audience, and competitors. Keyword research, analytics, and market insights show where the best opportunities are.",
+        image: { src: "/assets/images/shared/process/discovery-planning.webp", alt: "Team planning a project around a whiteboard" },
       },
       {
-        title: "Strategy & Campaign Planning",
-        description:
-          "We develop a data-driven strategy, including SEO, PPC, content and social channels, aligned with your goals and marketing budget.",
-        image: {
-          src: "/assets/images/shared/process/strategy-architecture.jpg",
-          alt: "Team mapping out a strategy",
-        },
+        title: "Strategy and Campaign Planning",
+        description: "We build a clear plan across SEO, ads, content and social channels, matched to your goals and budget.",
+        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out a strategy" },
       },
       {
-        title: "Execution & Optimisation",
-        description:
-          "We launch multi-platform campaigns and continually refine them using real-time analytics to boost reach, clicks and conversions.",
-        image: {
-          src: "/assets/images/shared/process/design-development.webp",
-          alt: "Two people working on campaign content across several monitors",
-        },
+        title: "Execution and Optimization",
+        description: "We launch your campaigns and keep improving them with live data, to lift reach, clicks and conversions.",
+        image: { src: "/assets/images/shared/process/design-development.webp", alt: "Two people working on campaign content across several monitors" },
       },
       {
-        title: "Reporting & Continuous Improvement",
+        title: "Reporting and Continuous Improvement",
         description:
-          "Detailed monthly reports show impressions, traffic, conversions and ROI, so you always know how your campaigns are performing.",
-        image: {
-          src: "/assets/images/shared/process/testing-quality-assurance.jpg",
-          alt: "Reviewing performance results across several monitors",
-        },
+          "Monthly reports show impressions, traffic, conversions, and ROI, so you always know what is working and what we'll do next.",
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing performance results across several monitors" },
       },
     ],
   },
@@ -276,46 +231,58 @@ export const digitalMarketing: ServicePageContent = {
   stack: {
     eyebrow: "Technologies We Use",
     title: "Our Digital Marketing Technology Stack",
-    description:
-      "An integrated set of marketing tools lets us run high-performance, cross-channel campaigns that maximise your return on investment.",
+    description: "We use an integrated set of tools to run joined-up campaigns, track results, and report with confidence.",
     groups: [
-      { title: "Analytics & SEO", icon: "chart", tools: ["Google Analytics 4", "Google Search Console", "SEMrush", "Ahrefs"] },
+      { title: "Analytics and Reporting", icon: "chart", tools: ["Google Analytics 4", "Google Search Console", "Data Studio"] },
+      { title: "SEO", icon: "layers", tools: ["SEMrush", "Ahrefs", "Ubersuggest"] },
       { title: "Advertising", icon: "bullhorn", tools: ["Google Ads", "Meta Ads Manager", "LinkedIn Ads"] },
-      { title: "Automation & CRM", icon: "envelope", tools: ["HubSpot", "Mailchimp", "Zoho Campaigns"] },
-      { title: "Social & Content", icon: "share", tools: ["Canva", "Hootsuite", "Buffer", "Power BI"] },
+      { title: "Email, CRM and Automation", icon: "envelope", tools: ["HubSpot", "Mailchimp", "Zoho Campaigns"] },
+      { title: "Social and Content", icon: "share", tools: ["Canva", "Hootsuite", "Buffer"] },
     ],
   },
+
+  faqDescription: "Clear answers about working with a local Hobart marketing team.",
 
   faqs: [
     {
       q: "What does your digital marketing service include?",
-      a: "SEO, PPC, social media, content marketing and email automation, each tailored to your business’s objectives.",
+      a: "SEO, Google Ads and paid social, social media management, content marketing, email automation and reporting. Each is tailored to your goals and budget, and you can start with one service and add more later.",
     },
     {
       q: "How long does it take to see results?",
-      a: "Paid ads can deliver instant visibility, while SEO and organic strategies take 3–6 months to show full results. Our hybrid approach combines short-term wins with sustainable long-term growth.",
+      a: "Paid ads can deliver visibility within days of launch. SEO and organic growth usually take around 3 to 6 months to show their full effect. We combine both, so you get early wins while long-term growth builds.",
     },
     {
-      q: "Is your service affordable for small businesses?",
-      a: "Yes. We offer flexible packages designed for startups, small businesses and growing enterprises.",
+      q: "How much does digital marketing cost in Hobart?",
+      a: "It depends on your goals, competition, and the channels you choose. We offer flexible packages for startups, small businesses, and established organizations, and we give you a clear proposal after an initial conversation.",
     },
     {
-      q: "What industries do you serve?",
-      a: "We’ve helped businesses in retail, education, healthcare, real estate and professional services improve their online presence and customer reach.",
+      q: "Should I choose SEO or Google Ads?",
+      a: "It depends on your timeline and budget. Google Ads brings customers sooner, while SEO builds lasting visibility at a lower cost per lead over time. Most businesses benefit from both, and we recommend the right mix.",
     },
     {
-      q: "Do you offer reports and insights?",
-      a: "Yes. We provide transparent, detailed reports with real data on engagement, leads and conversions, so you can track your success clearly.",
+      q: "Which industries do you work with?",
+      a: "We work with local businesses and professional organizations across Tasmania and Australia, including services, retail, health, education and property.",
+    },
+    {
+      q: "Will I get reports?",
+      a: "Yes. You receive a clear monthly report with real numbers on traffic, leads, conversions and return on spend, plus what we will do next.",
     },
     {
       q: "Where is IT Services Hobart based?",
-      a: "We’re based in Hobart, Tasmania, and work with clients across Tasmania and the rest of Australia, in person or remotely.",
+      a: "We're at 111 Macquarie St, Hobart, Tasmania, and work with clients across Tasmania and the rest of Australia, in person or remotely.",
     },
     {
       q: "Is the first consultation free?",
-      a: "Yes. The initial conversation is free, with no obligation to continue.",
+      a: "Yes. The first conversation is free and carries no obligation to continue.",
     },
   ],
+
+  cta: {
+    title: "Ready to Grow Your Business Online?",
+    description:
+      "Tell us about your business and goals, and our Hobart team will give you a clear, honest plan to bring in more customers.",
+  },
 
   enquiry: {
     title: "Let’s Build Something Amazing Together",

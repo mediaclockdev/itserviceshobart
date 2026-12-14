@@ -45,9 +45,9 @@ export const serviceCategories = [
     label: "Business Email & Hosting",
     visual: { src: "/assets/images/shared/menu/support-maintenance.png", label: "Business Email & Hosting" },
     services: [
-      ["/assets/icons/services/business-email-solutions.svg", "Business Email Solutions", "Professional, secure business email"],
-      ["/assets/icons/services/web-hosting-services.svg", "Web Hosting Services", "Fast, managed and dependable hosting"],
-      ["/assets/icons/services/domain-registration-and-management.svg", "Domain Registration & Management", "Register, renew and manage domains"],
+      ["/assets/icons/services/business-email-solutions.svg", "Business Email Solutions", "Professional, secure business email", "/business-email-solutions-hobart"],
+      ["/assets/icons/services/web-hosting-services.svg", "Web Hosting Services", "Fast, managed and dependable hosting", "/web-hosting-services-hobart"],
+      ["/assets/icons/services/domain-registration-and-management.svg", "Domain Registration & Management", "Register, renew and manage domains", "/domain-registration-hobart"],
     ],
   },
 ];

@@ -51,6 +51,10 @@ export type ServicePageContent = {
     groups: { title: string; icon: StackIconName; tools: string[] }[];
   };
   faqs: Faq[];
+  /** Replaces the FAQ section's default intro line. */
+  faqDescription?: string;
+  /** Replaces the closing call to action's default copy. */
+  cta?: { title: string; description: string };
   enquiry: FormCopy & { formTitle: string };
 };
 

@@ -15,6 +15,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/performance-marketing-hobart",
     "/social-media-marketing-hobart",
     "/ecommerce-development-hobart",
+    "/business-email-solutions-hobart",
+    "/web-hosting-services-hobart",
+    "/domain-registration-hobart",
   ];
   const servicePages = services.flatMap((service) => service.href ?? []);
   return [...pages, ...servicePages].map((path) => ({

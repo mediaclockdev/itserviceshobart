@@ -7,7 +7,9 @@ export default function ServiceFaq({
   faqs,
   curveFrom = "dark",
   title = "Frequently asked questions",
+  description = "Clear answers about working with a local Hobart technology team.",
 }: {
+  description?: string;
   faqs: Faq[];
   curveFrom?: "light" | "muted" | "dark";
   title?: string;
@@ -18,7 +20,7 @@ export default function ServiceFaq({
         <SectionHeading
           layout="split"
           title={title}
-          description="Clear answers about working with a local Hobart technology team."
+          description={description}
         />
         <FaqList items={faqs} tone="numbered" />
       </div>
