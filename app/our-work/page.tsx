@@ -38,7 +38,7 @@ export default function OurWorkPage() {
             maskImage: "radial-gradient(circle at 25% 25%, #000 0%, #000 8%, transparent 40%)",
           }}
         />
-        <div className="shell relative flex min-h-[480px] flex-col items-start justify-center py-10">
+        <div className="shell relative flex min-h-[400px] flex-col items-start justify-center py-10">
           <h1 className="heading-display">Our Work</h1>
           <span aria-hidden className="mt-8 block h-px w-28 bg-linear-to-r from-white/60 to-transparent" />
           <div className="mt-10 flex items-center gap-8">
