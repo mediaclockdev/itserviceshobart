@@ -1,5 +1,3 @@
-// Written from the Digital Marketing page's social media copy. TODO: check with the client.
-
 import type { SubServicePageContent } from "./types";
 
 export const socialMediaMarketing: SubServicePageContent = {
@@ -14,7 +12,7 @@ export const socialMediaMarketing: SubServicePageContent = {
   hero: {
     title: "Social Media Marketing: Content That Builds Your Audience",
     tagline:
-      "We plan, create and manage social media for Tasmanian businesses, building awareness and engagement on Facebook, Instagram and LinkedIn.",
+      "We plan, create and manage social media for Tasmanian businesses, building awareness and engagement on Facebook, TikTok, Instagram, LinkedIn.",
     form: {
       title: "Get A Free Quote",
       description: "How can we help your business today?",
@@ -27,41 +25,41 @@ export const socialMediaMarketing: SubServicePageContent = {
   why: {
     title: "Why Invest in Social Media?",
     description:
-      "Your customers spend time on social every day. Consistent, useful content keeps your business front of mind when they’re ready to buy.",
+      "Your customers spend time on social media every day. Consistent, useful content keeps your business in front of your mind when they’re ready to buy.",
     items: [
       {
         title: "Brand Awareness",
-        icon: "rocket",
+        icon: "eye",
         tags: ["Reach", "Recognition"],
         description: "Get your business seen by more local people, more often.",
       },
       {
         title: "Engaged Community",
-        icon: "refresh",
+        icon: "users",
         tags: ["Comments", "Messages", "Reviews"],
-        description: "Build relationships with customers who comment, share and recommend you.",
+        description: "Build relationships with customers who comment, share, and recommend you.",
       },
       {
         title: "Consistent Content",
-        icon: "upload",
+        icon: "calendar",
         tags: ["Content calendar", "Posts", "Video"],
-        description: "A planned calendar of posts, so your pages never go quiet.",
+        description: "A planned calendar of posts keeps your pages active and your brand easy to recognize.",
       },
       {
         title: "Paid Social Campaigns",
-        icon: "bolt",
+        icon: "megaphone",
         tags: ["Meta Ads", "LinkedIn Ads"],
-        description: "Boost your best content and target precise local audiences with paid campaigns.",
+        description: "Boost your best content and reach precise local audiences with targeted campaigns.",
       },
       {
         title: "Traffic and Enquiries",
-        icon: "plug",
+        icon: "pointer",
         tags: ["Website visits", "Leads"],
-        description: "Turn followers into website visitors, enquiries and customers.",
+        description: "Turn followers into website visitors, enquiries, and customers.",
       },
       {
-        title: "Insight Into Your Audience",
-        icon: "search",
+        title: "Insight into Your Audience",
+        icon: "pieChart",
         tags: ["Analytics", "Reporting"],
         description: "Learn what your customers respond to and use it across all your marketing.",
       },
@@ -76,31 +74,34 @@ export const socialMediaMarketing: SubServicePageContent = {
         title: "Know Your Audience",
         label: "How we start",
         heading: "Start With Who You Want to Reach",
-        description: "We define your ideal customers and which platforms they actually use.",
+        description: "We define your ideal customers and find out which platforms they use, so effort goes where your audience is, not everywhere at once.",
       },
       {
         title: "Find Your Voice",
-        label: "Be recognisable",
-        heading: "A Consistent Brand Personality",
-        description: "We agree a tone, visual style and content themes that feel like your business.",
+        label: "Sound like you",
+        heading: "Content That Feels Like Your Business",
+        description:
+          "We agree with a tone, visual style and content themes that reflect your brand, so every post feels consistent and recognizable.",
       },
       {
         title: "Plan Your Content",
-        label: "Stay consistent",
-        heading: "A Calendar You Can Approve",
-        description: "You see and approve a monthly content calendar before anything is posted.",
+        label: "You stay in control",
+        heading: "Approve It Before It Posts",
+        description:
+          "You see and approve a monthly content calendar before anything goes live, so there are no surprises on your pages.",
       },
       {
         title: "Engage, Don’t Just Post",
-        label: "Build community",
-        heading: "Conversations, Not Broadcasts",
-        description: "We respond to comments and messages and join relevant local conversations.",
+        label: "Build relationships",
+        heading: "Join the Conversation",
+        description:
+          "We respond to comments and messages and take part in relevant local conversations, because social media works best when it is two-way.",
       },
       {
         title: "Measure and Improve",
-        label: "No surprises",
-        heading: "Clear Reports Every Month",
-        description: "Monthly reports show reach, engagement, followers and enquiries, with what we’ll change next.",
+        label: "Keep getting better",
+        heading: "See What’s Working, Then Do More of It",
+        description: "Monthly reports show reach, engagement, followers and enquiries, along with what we’ll change next month.",
       },
     ],
     included: {
@@ -118,41 +119,42 @@ export const socialMediaMarketing: SubServicePageContent = {
 
   stack: {
     title: "Our Social Media Toolkit",
-    description: "The tools we use to create, schedule and measure your social content.",
+    description: "The tools we use to create, schedule, and measure your social content.",
     groups: [
       { title: "Platforms", icon: "share", tools: ["Facebook", "Instagram", "LinkedIn"] },
-      { title: "Content", icon: "layers", tools: ["Canva", "Adobe Express", "Short-form video"] },
+      { title: "Content Creation", icon: "layers", tools: ["Canva", "Adobe Express", "short-form video editing"] },
       { title: "Scheduling", icon: "envelope", tools: ["Meta Business Suite", "Hootsuite", "Buffer"] },
-      { title: "Ads & Analytics", icon: "chart", tools: ["Meta Ads Manager", "LinkedIn Ads", "Power BI"] },
+      { title: "Ads and Analytics", icon: "chart", tools: ["Meta Ads Manager", "LinkedIn Ads", "Looker Studio"] },
     ],
   },
 
   process: {
     title: "Our Social Media Process",
+    description: "Social media works through steady, planned effort. This is the monthly cycle we follow.",
     steps: [
       {
-        title: "Discovery & Audit",
-        description: "We review your current pages, audience and competitors to find quick wins and opportunities.",
+        title: "Discovery and Audit",
+        description: "We review your current pages, audiences, and competitors to find quick wins and opportunities.",
         image: { src: "/assets/images/shared/process/discovery-planning.webp", alt: "Team planning a project around a whiteboard" },
       },
       {
-        title: "Strategy & Calendar",
-        description: "We set goals, content themes and a monthly calendar for your approval.",
+        title: "Strategy and Calendar",
+        description: "We set goals, content themes, and a monthly calendar for your approval.",
         image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out a strategy" },
       },
       {
         title: "Content Creation",
-        description: "We design graphics, write captions and produce short videos in your brand style.",
+        description: "We design graphics, write captions, and produce short videos in your brand style.",
         image: { src: "/assets/images/shared/blog/app-development-customer-engagement.png", alt: "Designer arranging content layouts on a glass wall" },
       },
       {
-        title: "Publishing & Engagement",
-        description: "We schedule posts, run paid campaigns and respond to comments and messages.",
+        title: "Publishing and Engagement",
+        description: "We schedule posts, run paid campaigns, and respond to comments and messages.",
         image: { src: "/assets/images/shared/process/design-development.webp", alt: "Two people working on content across several monitors" },
       },
       {
-        title: "Reporting & Improvement",
-        description: "Monthly reports show what worked and guide next month’s content.",
+        title: "Reporting and Improvement",
+        description: "Monthly reports show what worked and guided next month’s content.",
         image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing performance results across several monitors" },
       },
     ],
@@ -166,13 +168,13 @@ export const socialMediaMarketing: SubServicePageContent = {
       { title: "Trades and Services", description: "Show your work, build trust and win referrals." },
       { title: "Health and Wellbeing", description: "Share helpful advice and bring in new clients." },
       { title: "Professional Services", description: "Build authority and connections on LinkedIn." },
-      { title: "Community and Education", description: "Keep members, parents and supporters informed and involved." },
+      { title: "Community and Education", description: "Keep members, parents, and supporters informed and involved." },
     ],
   },
 
   whyUs: {
     title: "Why Hobart Businesses Choose Us",
-    description: "Real people, local knowledge and content that sounds like you.",
+    description: "Real people, local knowledge, and content that sounds like you.",
     image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront" },
     reasons: [
       {
@@ -190,14 +192,16 @@ export const socialMediaMarketing: SubServicePageContent = {
     ],
   },
 
+  faqDescription: "Clear answers about working with a local Hobart social media team.",
+
   faqs: [
     {
       q: "Which social media platforms should my business be on?",
-      a: "It depends on your customers. Facebook and Instagram suit most local businesses, while LinkedIn suits professional and B2B services. We’ll recommend the right mix.",
+      a: "It depends on your customers. Facebook and Instagram suit most local businesses, while LinkedIn suits professional and B2B services. We recommend the right mix.",
     },
     {
       q: "How often will you post?",
-      a: "We agree a posting schedule that fits your goals and budget, typically several posts a week, planned in a monthly calendar.",
+      a: "We agree with a posting schedule that fits your goals and budget, typically several posts a week, planned in a monthly calendar.",
     },
     {
       q: "Do I get to approve content before it’s posted?",
@@ -205,11 +209,23 @@ export const socialMediaMarketing: SubServicePageContent = {
     },
     {
       q: "Do you manage paid social ads too?",
-      a: "Yes. We run Meta and LinkedIn ad campaigns alongside your organic content.",
+      a: "Yes. We run Meta and LinkedIn ad campaigns alongside your organic content. For larger campaigns, our Performance Marketing service gives paid ads dedicated attention.",
     },
     {
       q: "How do you measure results?",
-      a: "Monthly reports cover reach, engagement, follower growth, website visits and enquiries from social.",
+      a: "Monthly reports cover reach, engagement, follower growth, website visits and enquiries from social media.",
+    },
+    {
+      q: "How long does it take to see results?",
+      a: "Social media builds over time. You can usually see better engagement and a more consistent presence within the first few months, while steady audience and enquiry growth takes longer. We report on progress every month.",
+    },
+    {
+      q: "How much does social media management cost?",
+      a: "It depends on how many platforms you use, how often you post, and whether you want paid campaigns. We offer flexible packages and give you a clear proposal after your free social review.",
+    },
+    {
+      q: "Do I keep ownership of my social accounts?",
+      a: "Yes. Your pages and accounts stay in your business name, and you keep full access.",
     },
   ],
 

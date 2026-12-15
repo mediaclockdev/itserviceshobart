@@ -36,42 +36,42 @@ export const iosAppDevelopment = {
     items: [
       {
         title: "A Premium Experience",
-        icon: "rocket",
+        icon: "star",
         tags: ["Native speed", "Smooth design"],
         description:
           "Native speed, fluid animation and familiar gestures make your app a pleasure to use.",
       },
       {
         title: "Trusted Sign-In and Security",
-        icon: "search",
+        icon: "shieldCheck",
         tags: ["Face ID", "Privacy first"],
         description:
           "Face ID, Touch ID and Apple's privacy controls make logging in quick and data protection feel safe.",
       },
       {
         title: "Faster Checkout",
-        icon: "bolt",
+        icon: "creditCard",
         tags: ["Apple Pay", "One-tap payment"],
         description:
           "Apple Pay speeds up purchases and cuts abandoned carts, so more visitors become paying customers.",
       },
       {
         title: "Stay in Touch",
-        icon: "upload",
+        icon: "bell",
         tags: ["Push notifications", "Repeat customers"],
         description:
           "Push notifications to bring customers back with timely offers and reminders, without paying for ads every time.",
       },
       {
         title: "Works Offline",
-        icon: "refresh",
+        icon: "wifiOff",
         tags: ["Offline mode", "Auto sync"],
         description:
           "Staff and customers stay productive when signal drops, and data syncs when a connection returns.",
       },
       {
         title: "iPhone, iPad and Beyond",
-        icon: "plug",
+        icon: "devices",
         tags: ["iPhone and iPad", "Widgets"],
         description:
           "One app can serve phones and tablets and extend to widgets and the Apple Watch where it adds value.",

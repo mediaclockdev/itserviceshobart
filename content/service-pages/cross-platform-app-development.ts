@@ -34,12 +34,12 @@ export const crossPlatformAppDevelopment = {
     description:
       "For most business apps, a single cross-platform build delivers iPhone and Android reach with lower cost and faster delivery.",
     items: [
-      { title: "Lower Build Cost", icon: "rocket", tags: ["One codebase", "One team"], description: "One team and one codebase replace two parallel projects, so more of your budget goes into features and design." },
-      { title: "Faster Launch", icon: "bolt", tags: ["Both stores", "One cycle"], description: "Both app stores are targeted from the same development cycle, which gets your app in front of customers sooner." },
-      { title: "Consistent Experience", icon: "plug", tags: ["Same brand", "Same flow"], description: "Customers on iPhone and Android see the same brand, the same features and the same flow." },
-      { title: "Simpler Updates", icon: "upload", tags: ["Fix once", "Release everywhere"], description: "Fix a bug or add a feature once, then release it to every user at the same time." },
-      { title: "Easier Maintenance", icon: "refresh", tags: ["Fewer moving parts", "Lower running costs"], description: "A single codebase means fewer moving parts to look after and lower running costs over the life of the app." },
-      { title: "Wider Reach From Day One", icon: "search", tags: ["iPhone users", "Android users"], description: "You don't have to guess which platform your customers prefer, because you launch for both." },
+      { title: "Lower Build Cost", icon: "dollar", tags: ["One codebase", "One team"], description: "One team and one codebase replace two parallel projects, so more of your budget goes into features and design." },
+      { title: "Faster Launch", icon: "rocket", tags: ["Both stores", "One cycle"], description: "Both app stores are targeted from the same development cycle, which gets your app in front of customers sooner." },
+      { title: "Consistent Experience", icon: "layers", tags: ["Same brand", "Same flow"], description: "Customers on iPhone and Android see the same brand, the same features and the same flow." },
+      { title: "Simpler Updates", icon: "cloudDownload", tags: ["Fix once", "Release everywhere"], description: "Fix a bug or add a feature once, then release it to every user at the same time." },
+      { title: "Easier Maintenance", icon: "wrench", tags: ["Fewer moving parts", "Lower running costs"], description: "A single codebase means fewer moving parts to look after and lower running costs over the life of the app." },
+      { title: "Wider Reach From Day One", icon: "globe", tags: ["iPhone users", "Android users"], description: "You don't have to guess which platform your customers prefer, because you launch for both." },
     ],
   } satisfies Page["services"],
 

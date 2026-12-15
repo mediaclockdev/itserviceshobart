@@ -38,7 +38,7 @@ export const websiteDevelopment = {
     items: [
       {
         title: "A Strong First Impression",
-        icon: "rocket",
+        icon: "star",
         tags: ["Custom design", "Brand trust"],
         description: "A clean, professional design builds trust in seconds and sets you apart from competitors.",
       },
@@ -50,26 +50,26 @@ export const websiteDevelopment = {
       },
       {
         title: "Fast on Every Device",
-        icon: "bolt",
+        icon: "gauge",
         tags: ["Mobile-first", "Fast loading"],
         description:
           "Your site looks and works properly on phones, tablets and desktops, so no visitor is lost to a poor experience.",
       },
       {
         title: "Designed to Convert",
-        icon: "upload",
+        icon: "funnel",
         tags: ["Clear calls to action", "Easy enquiries"],
         description: "Clear calls to action, simple forms and easy navigation turn visitors into enquiries and sales.",
       },
       {
         title: "Easy to Manage",
-        icon: "refresh",
+        icon: "sliders",
         tags: ["Simple CMS", "Self-service edits"],
         description: "Update pages, products and blog posts, without needing a developer for every change.",
       },
       {
         title: "Secure and Scalable",
-        icon: "plug",
+        icon: "shieldCheck",
         tags: ["Secure hosting", "Room to grow"],
         description:
           "Secure hosting, regular backups and a solid foundation let your site grow as your business does.",

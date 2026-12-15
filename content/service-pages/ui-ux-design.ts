@@ -37,38 +37,38 @@ export const uiUxDesign = {
     items: [
       {
         title: "Happier Users",
-        icon: "rocket",
+        icon: "smile",
         tags: ["Easy to use", "Less frustration"],
         description: "Clear layouts and intuitive navigation help people do what they came to do, without confusion or frustration.",
       },
       {
         title: "Higher Conversions",
-        icon: "bolt",
+        icon: "trendingUp",
         tags: ["Clear calls to action", "Smoother journeys"],
         description: "Well-designed journeys, forms and calls to action turn more visitors into enquiries, sign-ups and sales.",
       },
       {
         title: "Lower Development Costs",
-        icon: "refresh",
+        icon: "dollar",
         tags: ["Prototype first", "Less rework"],
         description: "Fixing a design on screen costs far less than fixing it in code, so testing early avoids expensive rework.",
       },
       {
         title: "A Stronger Brand",
-        icon: "upload",
+        icon: "palette",
         tags: ["Consistent look", "Brand trust"],
         description: "Consistent colors, type and visuals make your business look professional and build trust at first glance.",
       },
       {
         title: "Accessible to Everyone",
-        icon: "search",
+        icon: "accessibility",
         tags: ["Accessibility", "Wider audience"],
         description:
           "Readable text, good contrast and clear controls make your product usable by more people, including those with disabilities.",
       },
       {
         title: "Ready for Development",
-        icon: "plug",
+        icon: "code",
         tags: ["Design system", "Smooth handover"],
         description: "Organized files, design systems and clear handover notes let developers build exactly what was approved.",
       },

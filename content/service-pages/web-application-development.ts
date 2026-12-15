@@ -38,14 +38,14 @@ export const webApplicationDevelopment = {
     items: [
       {
         title: "Built Around Your Business",
-        icon: "rocket",
+        icon: "workflow",
         tags: ["Customized workflows", "No wasted features"],
         description:
           "Features and workflows match how your team works, instead of forcing you to adapt to generic software.",
       },
       {
         title: "Access from Anywhere",
-        icon: "bolt",
+        icon: "globe",
         tags: ["Any device", "No installs"],
         description:
           "Your team and customers log in from any browser and any device, with nothing to download or install.",
@@ -59,20 +59,20 @@ export const webApplicationDevelopment = {
       },
       {
         title: "Connected to Your Tools",
-        icon: "plug",
+        icon: "link",
         tags: ["API integrations", "One source of truth"],
         description:
           "Link your app to payments, accounting, CRM, email and other systems, so your data flows without copy-and-paste.",
       },
       {
         title: "Secure and Controlled",
-        icon: "search",
+        icon: "lock",
         tags: ["User roles", "Data protection"],
         description: "Role-based access, encrypted data and regular backups keep sensitive information protected.",
       },
       {
         title: "Ready to Scale",
-        icon: "upload",
+        icon: "expand",
         tags: ["Scalable design", "Room to grow"],
         description:
           "A solid architecture lets your app handle more users, more data and new features as your business grows.",

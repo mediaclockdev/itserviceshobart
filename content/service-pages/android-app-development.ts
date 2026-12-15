@@ -37,42 +37,42 @@ export const androidAppDevelopment = {
     items: [
       {
         title: "Direct Line to Customers",
-        icon: "rocket",
+        icon: "bell",
         tags: ["Push notifications", "Repeat customers"],
         description:
           "Push notifications bring people back with timely offers and reminders, without paying for ads every time.",
       },
       {
         title: "Better Everyday Experience",
-        icon: "bolt",
+        icon: "smartphone",
         tags: ["Native speed", "Device features"],
         description:
           "Fast loading, smooth navigation and features that use the camera, GPS and biometrics.",
       },
       {
         title: "Works Offline",
-        icon: "refresh",
+        icon: "wifiOff",
         tags: ["Offline mode", "Auto sync"],
         description:
           "Staff and customers stay productive in areas of Tasmania with patchy coverage, and data syncs when signal returns.",
       },
       {
         title: "Stronger Loyalty",
-        icon: "upload",
+        icon: "heart",
         tags: ["Home screen presence", "Rewards"],
         description:
           "An icon on the home screen keeps your brand in front of customers every day.",
       },
       {
         title: "Smarter Operations",
-        icon: "plug",
+        icon: "cpu",
         tags: ["Less paperwork", "Live data"],
         description:
           "Replace paper forms, manual timesheets and double handling with a simple, secure app.",
       },
       {
         title: "Flexible Reach",
-        icon: "search",
+        icon: "globe",
         tags: ["Phones and tablets", "Rugged devices"],
         description:
           "Android runs on phones, tablets and rugged handhelds, which suits both consumer and business use.",

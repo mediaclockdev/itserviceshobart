@@ -1,5 +1,3 @@
-// Written from the Digital Marketing page's PPC copy. TODO: check with the client.
-
 import type { SubServicePageContent } from "./types";
 
 export const performanceMarketing: SubServicePageContent = {
@@ -12,9 +10,9 @@ export const performanceMarketing: SubServicePageContent = {
   },
 
   hero: {
-    title: "Performance Marketing: Paid Ads Measured on Results",
+    title: "Performance Marketing in Hobart: Paid Ads Measured on Results",
     tagline:
-      "We plan, run and optimise Google, Meta and LinkedIn ad campaigns that put your business in front of ready-to-buy customers, and report on what every dollar returns.",
+      "We plan, run and optimize Google, Meta and LinkedIn ad campaigns that put your business in front of ready-to-buy customers, and report on what every dollar returns.",
     form: {
       title: "Get A Free Quote",
       description: "How can we help your business today?",
@@ -31,39 +29,39 @@ export const performanceMarketing: SubServicePageContent = {
     items: [
       {
         title: "Instant Visibility",
-        icon: "bolt",
+        icon: "eye",
         tags: ["Search ads", "Day-one results"],
-        description: "Appear at the top of Google the day your campaign goes live, while SEO builds in the background.",
+        description: "Appear at the top of Google as soon as your campaign goes live, while SEO builds in the background.",
       },
       {
         title: "Precise Targeting",
-        icon: "search",
+        icon: "target",
         tags: ["Location", "Audience", "Intent"],
         description: "Reach people by what they search, where they are and who they are, so budget isn’t wasted.",
       },
       {
-        title: "Pay for Results",
-        icon: "rocket",
+        title: "Focused on Results",
+        icon: "trendingUp",
         tags: ["Cost per lead", "ROAS"],
-        description: "We optimise for enquiries and sales, not impressions, and cut what doesn’t convert.",
+        description: "We optimize enquiries and sales, not impressions, and cut what doesn’t convert.",
       },
       {
         title: "Full Conversion Tracking",
-        icon: "plug",
+        icon: "barChart",
         tags: ["GA4", "Calls", "Forms"],
-        description: "Calls, form submissions and purchases are tracked, so you know exactly what’s working.",
+        description: "Calls, form submissions, and purchases are tracked, so you know exactly what is working.",
       },
       {
         title: "Better Landing Pages",
-        icon: "upload",
+        icon: "layout",
         tags: ["CRO", "A/B testing"],
         description: "We improve the pages your ads send people to, so more clicks become customers.",
       },
       {
-        title: "Constant Optimisation",
-        icon: "refresh",
+        title: "Constant Optimization",
+        icon: "sliders",
         tags: ["Bids", "Keywords", "Ad copy"],
-        description: "Campaigns are reviewed and refined continually using real-time data.",
+        description: "Campaigns are reviewed and refined continually using live data.",
       },
     ],
   },
@@ -75,32 +73,37 @@ export const performanceMarketing: SubServicePageContent = {
       {
         title: "Define Your Goals",
         label: "How we start",
-        heading: "Start With What Success Looks Like",
-        description: "We agree what a lead or sale is worth to you, so campaigns are judged on real business results.",
+        heading: "Start With What a Lead Is Worth",
+        description:
+          "We agree on what a lead or sale is worth to your business, so campaigns are judged on real results and not on clicks.",
       },
       {
         title: "Set Up Tracking",
         label: "Measure first",
-        heading: "No Campaign Without Tracking",
-        description: "We set up conversion tracking for calls, forms and purchases before spending a dollar.",
+        heading: "Track Everything Before You Spend",
+        description:
+          "We set up conversion tracking calls, forms and purchases before spending a dollar, so every result can be traced back to its source.",
       },
       {
         title: "Choose the Right Channels",
-        label: "Right place",
-        heading: "Search, Social or Both",
-        description: "We recommend Google, Meta or LinkedIn based on where your customers are and how they buy.",
+        label: "Pick the right platform",
+        heading: "Go Where Your Customers Are",
+        description:
+          "We recommend Google, Meta or LinkedIn based on where your customers are and how they buy, so you don’t spread budget across channels that won’t pay back.",
       },
       {
         title: "Start Lean, Then Scale",
-        label: "Test early",
-        heading: "Prove It Before Growing It",
-        description: "We begin with a focused test budget and scale the campaigns that deliver the best return.",
+        label: "Test first",
+        heading: "Prove It Small, Then Grow It",
+        description:
+          "We begin with a focused test budget and scale the campaigns that deliver the best return, rather than committing a large spend upfront.",
       },
       {
         title: "Agree a Clear Budget",
         label: "No surprises",
-        heading: "Ad Spend and Fees in Writing",
-        description: "You know exactly what goes to the ad platforms and what our management costs, every month.",
+        heading: "Know Where Every Dollar Goes",
+        description:
+          "You know exactly what goes to the ad platforms and what our management costs, every month, with no hidden fees.",
       },
     ],
     included: {
@@ -118,40 +121,42 @@ export const performanceMarketing: SubServicePageContent = {
 
   stack: {
     title: "Our Advertising Toolkit",
-    description: "The platforms and tools we use to run, track and improve your campaigns.",
+    description: "The platforms and tools we use to run, track, and improve your campaigns.",
     groups: [
-      { title: "Search Ads", icon: "bullhorn", tools: ["Google Ads", "Microsoft Ads", "Keyword Planner"] },
+      { title: "Search Ads", icon: "bullhorn", tools: ["Google Ads", "Microsoft Ads", "Google Keyword Planner"] },
       { title: "Social Ads", icon: "share", tools: ["Meta Ads Manager", "LinkedIn Ads"] },
-      { title: "Tracking", icon: "chart", tools: ["Google Analytics 4", "Google Tag Manager", "Looker Studio"] },
-      { title: "Landing Pages", icon: "layers", tools: ["A/B testing", "Heatmaps", "Conversion optimisation"] },
+      { title: "Tracking", icon: "chart", tools: ["Google Analytics 4", "Google Tag Manager"] },
+      { title: "Landing Page Optimization", icon: "layers", tools: ["A/B testing", "heatmaps", "conversion rate optimization"] },
     ],
   },
 
   process: {
     title: "Our Performance Marketing Process",
+    description:
+      "Good ad management is a cycle, not a one-off setup. This is the process we repeat to keep results improving.",
     steps: [
       {
-        title: "Discovery & Research",
-        description: "We learn your business, customers and competitors, and research keywords and audiences.",
+        title: "Discovery and Research",
+        description: "We learn about your business, customers and competitors, and research keywords and audiences.",
         image: { src: "/assets/images/shared/process/discovery-planning.webp", alt: "Team planning a project around a whiteboard" },
       },
       {
-        title: "Strategy & Tracking",
-        description: "We plan channels, budgets and targets, and set up conversion tracking.",
+        title: "Strategy and Tracking",
+        description: "We plan channels, budgets, and targets, and set up conversion tracking.",
         image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out a strategy" },
       },
       {
-        title: "Campaign Build & Launch",
-        description: "We write the ads, build the campaigns and launch with a focused test budget.",
+        title: "Campaign Build and Launch",
+        description: "We write the ads, build the campaigns, and launch with a focused test budget.",
         image: { src: "/assets/images/shared/process/design-development.webp", alt: "Two people working on campaigns across several monitors" },
       },
       {
-        title: "Optimise & Scale",
-        description: "We refine bids, keywords, audiences and ads, then scale what delivers the best return.",
+        title: "Optimize and Scale",
+        description: "We refine bids, keywords, audiences, and ads, then scale out what delivers the best return.",
         image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing performance results across several monitors" },
       },
       {
-        title: "Reporting & Review",
+        title: "Reporting and Review",
         description: "Monthly reports show spend, leads, cost per lead and return, with clear next steps.",
         image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team reviewing results together" },
       },
@@ -166,7 +171,7 @@ export const performanceMarketing: SubServicePageContent = {
       { title: "Retail and eCommerce", description: "Shopping and remarketing campaigns that turn browsers into buyers." },
       { title: "Health and Wellbeing", description: "Bring new patients and clients to your booking page." },
       { title: "Professional Services", description: "LinkedIn and search campaigns that reach decision makers." },
-      { title: "Education and Events", description: "Promote enrolments, courses and events to the right audience." },
+      { title: "Education and Events", description: "Promote enrolments, courses, and events to the right audience." },
     ],
   },
 
@@ -185,36 +190,50 @@ export const performanceMarketing: SubServicePageContent = {
       },
       {
         title: "One Team, Whole Solution",
-        description: "Ads, landing pages, SEO and website changes all in one place, so improvements happen fast.",
+        description: "Ads, landing pages, SEO and website change all in one place, so improvements happen fast.",
       },
     ],
   },
 
+  faqDescription: "Clear answers about working with a local Hobart paid ads team.",
+
   faqs: [
     {
+      q: "What is performance marketing?",
+      a: "Performance marketing is paid advertising where results are tracked and judged on measurable outcomes, such as leads, calls, bookings and sales, rather than clicks or impressions alone.",
+    },
+    {
       q: "How much should I spend on Google Ads?",
-      a: "It depends on your industry, competition and goals. We recommend a starting budget after research and scale it once campaigns prove their return.",
+      a: "It depends on your industry, competition, and goals. We recommend a starting budget after research, then scale it once campaigns prove their return.",
     },
     {
       q: "How quickly will I see results?",
-      a: "Ads can bring traffic from the first day. Campaigns usually take a few weeks of data and optimisation to reach their best cost per lead.",
+      a: "Ads can bring traffic from the first day. Campaigns usually take a few weeks of data and optimization to reach their best cost per lead.",
     },
     {
       q: "Do I keep ownership of my ad accounts?",
-      a: "Yes. Ad accounts are set up in your business’s name, and you keep full access and history.",
+      a: "Yes. Ad accounts are set up in your business name, and you keep full access and history.",
     },
     {
       q: "Which platform is best for my business?",
-      a: "Google Search suits people actively looking for a service. Meta and LinkedIn suit building awareness and reaching specific audiences. Many businesses use a mix.",
+      a: "Google Search suits people actively looking for a service. Meta and LinkedIn suit building awareness and reaching specific audiences. Many businesses use a mix, and we recommend the right one for you.",
     },
     {
       q: "Is there a lock-in contract?",
-      a: "We agree terms upfront in writing. Ask us about flexible month-to-month options.",
+      a: "We agree with terms upfront in writing. Ask us about flexible month-to-month options.",
+    },
+    {
+      q: "How much does ad management cost?",
+      a: "Your ad spend goes directly to the platforms, and our management fee is agreed in writing before we start, so you always know both numbers.",
+    },
+    {
+      q: "How will I know my ads are working?",
+      a: "You receive a monthly report covering spend, leads, cost per lead and return, in plain English, along with what we plan to change next.",
     },
   ],
 
   cta: {
-    title: "Ready to Turn Ad Spend Into Enquiries?",
+    title: "Ready to Turn Ad Spend into Enquiries?",
     description: "Get a free review of your current campaigns, or a plan for your first one.",
     label: "Book Your Free Consultation",
   },

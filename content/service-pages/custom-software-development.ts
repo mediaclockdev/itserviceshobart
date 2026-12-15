@@ -38,7 +38,7 @@ export const customSoftwareDevelopment = {
     items: [
       {
         title: "Built Around Your Processes",
-        icon: "rocket",
+        icon: "workflow",
         tags: ["Customize workflows", "No wasted features"],
         description: "Features and workflows match how your team actually works, with no unused extras and no awkward workarounds.",
       },
@@ -51,26 +51,26 @@ export const customSoftwareDevelopment = {
       },
       {
         title: "Connect Your Systems",
-        icon: "plug",
+        icon: "link",
         tags: ["API integrations", "One source of truth"],
         description:
           "Link your software to accounting, CRM, payments, email and other tools, so data flows between them without copy-and-paste.",
       },
       {
         title: "Own Your Competitive Edge",
-        icon: "bolt",
+        icon: "trophy",
         tags: ["Unique capabilities", "Full ownership"],
         description: "Software designed for your business can do what your competitors' generic tools cannot, and no one else has it.",
       },
       {
         title: "Secure and Controlled",
-        icon: "search",
+        icon: "lock",
         tags: ["User roles", "Data protection"],
         description: "Role-based access, encrypted data and regular backups keep your sensitive business information protected.",
       },
       {
         title: "Ready to Scale",
-        icon: "upload",
+        icon: "expand",
         tags: ["Scalable design", "Room to grow"],
         description: "A solid architecture lets your software handle more users, more data and new features as your business grows.",
       },

@@ -71,6 +71,7 @@ export type SubServicePageContent = {
   process: ServicePageContent["process"];
   industries: ServicePageContent["capabilities"];
   whyUs: ServicePageContent["overview"];
+  faqDescription?: string;
   faqs: Faq[];
   cta: { title: string; description: string; label: string };
   enquiry: ServicePageContent["enquiry"];

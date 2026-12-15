@@ -44,7 +44,7 @@ export default function SubServicePage({ content, parent, path, ids }: { content
       <ServiceOverview curveFrom="muted" {...content.whyUs} />
       <ServiceCapabilities curveFrom="light" {...content.industries} />
       <Reviews id={`${ids}-reviews`} title="What Our Clients Say" curveFrom="dark" />
-      <ServiceFaq curveFrom="muted" title="Frequently Asked Questions" faqs={content.faqs} />
+      <ServiceFaq curveFrom="muted" title="Frequently Asked Questions" description={content.faqDescription} faqs={content.faqs} />
       <WorkTogether
         id={`${ids}-cta`}
         title={content.cta.title}
