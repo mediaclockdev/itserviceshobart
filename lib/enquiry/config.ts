@@ -2,17 +2,16 @@ import { services } from "@/content/services";
 
 // Shared by the enquiry form and its Server Action, so both accept the same values.
 
-/** Sub-services of Mobile App Development, each with its own page. Listed after it. */
-const mobileAppPages = ["iOS App Development", "Android App Development", "Cross-Platform App Development"];
-/** Sub-services of Web Development, each with its own page. Listed after it. */
-const webPages = ["Website Development", "Web Application Development", "eCommerce Development"];
-/** Sub-services of Digital Marketing, each with its own page. Listed after it. */
-const marketingPages = ["SEO Services", "Performance Marketing", "Social Media Marketing"];
+/** Sub-services with their own page, listed after their parent service. */
+const subPages: Record<string, string[]> = {
+  "mobile-app-development": ["iOS App Development", "Android App Development", "Cross-Platform App Development"],
+  "web-development": ["Website Development", "Web Application Development", "eCommerce Development"],
+  "digital-marketing": ["SEO Services", "Performance Marketing", "Social Media Marketing"],
+  "business-email-hosting": ["Business Email Solutions"],
+};
 
 export const purposeOptions = [
-  ...services.flatMap((s) =>
-    s.id === "mobile-app-development" ? [s.title, ...mobileAppPages] : s.id === "web-development" ? [s.title, ...webPages] : s.id === "digital-marketing" ? [s.title, ...marketingPages] : s.title,
-  ),
+  ...services.flatMap((s) => [s.title, ...(subPages[s.id] ?? [])]),
   "General Enquiry",
 ].map((title) => ({
   value: title,
