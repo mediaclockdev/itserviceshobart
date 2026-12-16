@@ -7,7 +7,7 @@ const subPages: Record<string, string[]> = {
   "mobile-app-development": ["iOS App Development", "Android App Development", "Cross-Platform App Development"],
   "web-development": ["Website Development", "Web Application Development", "eCommerce Development"],
   "digital-marketing": ["SEO Services", "Performance Marketing", "Social Media Marketing"],
-  "business-email-hosting": ["Business Email Solutions"],
+  "business-email-hosting": ["Business Email Solutions", "Web Hosting Services", "Domain Registration & Management"],
 };
 
 export const purposeOptions = [

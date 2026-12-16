@@ -111,7 +111,7 @@ export default function OfferingCards({ id, label, items, swipe = false }: Offer
       >
         {items.map(({ title, image, mobileImage, paragraphs: [summary, ...details], points }, i) => (
           <article key={title} id={`${id}-${i}`} className={cn("scroll-mt-16 md:grid md:grid-cols-2 md:gap-16 pinned:block", swipe && "max-md:w-[85%] max-md:shrink-0 max-md:snap-start")}>
-            <Reveal className="relative aspect-video overflow-hidden md:aspect-auto pinned:aspect-6/5 rounded-feature">
+            <Reveal className="relative aspect-video overflow-hidden md:aspect-4/3 md:self-center rounded-feature">
               <Image
                 src={image.src}
                 alt={image.alt}

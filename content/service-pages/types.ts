@@ -38,7 +38,7 @@ export type ServicePageContent = {
   /** What working with us looks like for each kind of client, then what every client gets. */
   expectations: SectionIntro & {
     /** `title` labels the tab. `label` and `heading` sit above the description, defaulting to "How we start" and `title`. */
-    scenarios: { title: string; label?: string; heading?: string; description: string }[];
+    scenarios: { title: string; label?: string; heading?: string; subheading?: string; description: string }[];
     included: { title: string; items: string[] };
   };
   capabilities: SectionIntro & {

@@ -5,7 +5,8 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { projects } from "@/content/projects";
 
-export default function FeaturedProjects() {
+/** Ends with the client logo strip unless `logos={false}` (when the hero shows it instead). */
+export default function FeaturedProjects({ logos = true }: { logos?: boolean }) {
   return (
     <Section id="featured-projects" tone="dark" curveFrom="light">
       <div className="shell-content">
@@ -17,7 +18,7 @@ export default function FeaturedProjects() {
           <ButtonLink href="/our-work" variant="ghost">SEE MORE PROJECTS</ButtonLink>
         </div>
       </div>
-      <ClientLogos />
+      {logos && <ClientLogos />}
     </Section>
   );
 }

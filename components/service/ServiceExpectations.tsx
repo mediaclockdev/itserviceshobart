@@ -93,7 +93,8 @@ export default function ServiceExpectations({ scenarios, included, ...intro }: S
                       )}
                     </button>
                     <Collapse open={open} className="transition-[grid-template-rows] duration-500 md:hidden">
-                      <p className="body-text px-4 pt-3 pb-2 text-slate">{scenario.description}</p>
+                      {scenario.subheading && <p className="px-4 pt-3 font-semibold text-orange-strong">{scenario.subheading}</p>}
+                      <p className={cn("body-text px-4 pb-2 text-slate", scenario.subheading ? "pt-1" : "pt-3")}>{scenario.description}</p>
                     </Collapse>
                   </li>
                 );
@@ -110,6 +111,7 @@ export default function ServiceExpectations({ scenarios, included, ...intro }: S
                 </p>
                 <p className="eyebrow mt-8">{current.label ?? "How we start"}</p>
                 <p className="heading-card text-balance">{current.heading ?? current.title}</p>
+                {current.subheading && <p className="mt-2 text-lg font-semibold text-orange">{current.subheading}</p>}
                 <p className="body-text mt-5 text-fog">{current.description}</p>
               </div>
             </div>

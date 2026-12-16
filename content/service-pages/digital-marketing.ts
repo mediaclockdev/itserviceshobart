@@ -64,7 +64,7 @@ export const digitalMarketing: ServicePageContent = {
       {
         title: "Search Engine Optimization (SEO)",
         image: {
-          src: "/assets/images/services/digital-marketing/cover.jpg",
+          src: "/assets/images/services/digital-marketing/cover.webp",
           alt: "Digital marketing dashboard on a desktop screen and smartphone",
         },
         paragraphs: [

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState, type CSSProperties } from "react";
 import Collapse from "@/components/ui/Collapse";
@@ -127,18 +126,15 @@ export default function MobileMenu({ id, open, onNavigate }: MobileMenuProps) {
                           className={cn("transition-[grid-template-rows,opacity] duration-[320ms,200ms]", EASE, catOpen ? "opacity-100" : "opacity-0")}
                         >
                           <ul className="pr-3 pl-5">
-                            {category.services.map(([icon, title, desc, href]) => (
+                            {category.services.map(([, title, desc, href]) => (
                               <li key={title} className="border-l border-orange/45 last:mb-3">
                                 <Link
                                   href={href ?? serviceHref(title)}
                                   onClick={onNavigate}
                                   title={desc}
-                                  className="flex min-h-[42px] items-center justify-between gap-3 py-[9px] pl-[13px] text-sm leading-[1.4] font-semibold text-[#ddd] transition-colors hover:text-orange"
+                                  className="flex min-h-[42px] items-center justify-between gap-3 py-[9px] pl-[13px] text-sm leading-[1.4] font-semibold text-white transition-colors hover:text-orange"
                                 >
-                                  <span className="flex items-center gap-3">
-                                    <Image src={icon} alt="" width={22} height={22} className="shrink-0" />
-                                    {title}
-                                  </span>
+                                  <span>{title}</span>
                                   <ArrowIcon aria-hidden="true" className="size-4 shrink-0 -rotate-45 text-orange" />
                                 </Link>
                               </li>
