@@ -13,7 +13,7 @@ export default function Hero() {
             We Build the Software <br className="max-md:hidden" />
             Your Business Actually Needs.
           </h1>
-          <p className="mt-4 text-base md:text-lg text-white/80">Websites, software and mobile apps that help businesses grow.</p>
+          <p className="mt-4 text-base font-medium md:text-lg text-white/90">Websites, software and mobile apps that help businesses grow.</p>
         </div>
         <div className="flex w-full flex-col justify-center gap-3 sm:flex-row sm:gap-4">
           <ButtonLink href="/contact-us" variant="ghost">LET’S TALK</ButtonLink>

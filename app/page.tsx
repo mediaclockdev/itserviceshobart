@@ -25,7 +25,7 @@ export default function HomePage() {
       <Reviews title="What Our Clients Say" />
       <Audience />
       <BlogInsights />
-      <WorkTogether id="contact-cta" showClientLogos />
+      <WorkTogether id="contact-cta" />
       <ConsultationEnquiry id="home-enquiry" />
     </>
   );

@@ -1,59 +1,67 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { ArrowIcon } from "@/components/ui/icons";
+import { useEffect, useRef, type PointerEvent } from "react";
 import { reviews } from "@/content/home";
 import { cn } from "@/lib/cn";
 
 const AVATAR_COLOURS = ["bg-[#7b5aa6]", "bg-[#3f7a6a]", "bg-[#55709c]", "bg-[#a0623f]", "bg-[#5b6b7a]", "bg-[#8a4f6d]"];
-const pad = (n: number) => String(n).padStart(2, "0");
 
 function GoogleG() {
   return (
-    <svg viewBox="0 0 48 48" aria-label="Google review" role="img" className="size-7 shrink-0">
-      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z" />
-      <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z" />
+    <svg viewBox="0 0 48 48" aria-label="Google review" role="img" className="size-8 shrink-0 md:size-[34px]">
+      <path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.15v5.08h6.62c3.86-3.56 6.07-8.79 6.07-14.74z" />
+      <path fill="#34A853" d="M24 44c5.5 0 10.13-1.82 13.51-4.8l-6.62-5.08c-1.84 1.23-4.190 1.96-6.89 1.96-5.32 0-9.830-3.59-11.44-8.42H5.73v5.24A20 20 0 0 0 24 44z" />
+      <path fill="#FBBC05" d="M12.56 27.66a12.02 12.02 0 0 1 0-7.32V15.1H5.73a20 20 0 0 0 0 17.8l6.83-5.24z" />
+      <path fill="#EA4335" d="M24 11.92c3 0 5.69 1.03 7.8 3.06l5.850-5.85C34.11 5.85 29.49 4 24 4A20 20 0 0 0 5.73 15.1l6.83 5.24C14.17 15.51 18.68 11.92 24 11.92z" />
     </svg>
   );
 }
 
-/** Review cards in a sideways scroller with a progress bar, a "01-03 / 06" counter and arrows. */
+/** Review cards drifting sideways in a seamless loop. Swipe or drag to move them by hand. */
+/** Width of one full set of cards. The list holds two sets, so jumping back by this is invisible. */
+const loopWidth = (list: HTMLElement) =>
+  (list.children[reviews.length] as HTMLElement).offsetLeft - (list.children[0] as HTMLElement).offsetLeft;
+
 export default function ReviewCarousel() {
   const listRef = useRef<HTMLUListElement>(null);
-  const [view, setView] = useState({ first: 0, shown: 3, progress: 0 });
-
-  // Works out which cards are in view from the scroll position.
+  // Drifts slowly and continuously, looping seamlessly over the second set of cards. Snapping is off while it
+  // drifts, as it would pull each frame back. Eases to a stop while hovered, touched or focused, and eases back
+  // up after; off with reduced motion.
+  const paused = useRef(false);
   useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const list = listRef.current!;
-    const update = () => {
-      const card = list.children[0] as HTMLElement;
-      const step = (list.children[1] as HTMLElement).offsetLeft - card.offsetLeft;
-      const shown = Math.max(1, Math.round((list.clientWidth + step - card.offsetWidth) / step));
-      const max = list.scrollWidth - list.clientWidth;
-      setView({
-        first: Math.min(Math.round(list.scrollLeft / step), reviews.length - shown),
-        shown,
-        progress: max > 0 ? list.scrollLeft / max : 0,
-      });
+    const SPEED = 40; // pixels per second
+    let frame = 0;
+    let last = 0;
+    let speed = 0;
+    let pos = list.scrollLeft;
+    const tick = (now: number) => {
+      const dt = last ? Math.min((now - last) / 1000, 0.05) : 0;
+      last = now;
+      // Someone scrolled by hand: carry on from where they left it.
+      if (Math.abs(list.scrollLeft - pos) > 2) pos = list.scrollLeft;
+      speed += ((paused.current ? 0 : SPEED) - speed) * Math.min(1, dt * 4);
+      if (speed > 0.5) {
+        list.style.scrollSnapType = "none";
+        pos += speed * dt;
+        const loop = loopWidth(list);
+        if (pos >= loop) pos -= loop;
+        list.scrollLeft = pos;
+      }
+      frame = requestAnimationFrame(tick);
     };
-    update();
-    list.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      list.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
   }, []);
-
-  const go = (direction: 1 | -1) => {
-    const list = listRef.current!;
-    const step = (list.children[1] as HTMLElement).offsetLeft - (list.children[0] as HTMLElement).offsetLeft;
-    // A whole page at a time, like the arrows on the design.
-    list.scrollBy({ left: direction * step * view.shown, behavior: "smooth" });
+  const pause = () => (paused.current = true);
+  // Touch brings snapping back, so a swipe lands on a card. Hover leaves it off, as snapping would jerk the row.
+  const pauseForTouch = () => {
+    paused.current = true;
+    listRef.current?.style.removeProperty("scroll-snap-type");
   };
+  const resume = () => (paused.current = false);
 
   // Mouse drag, as touch and trackpads already scroll. Snapping is paused while dragging, then picks the nearest card.
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -72,12 +80,9 @@ export default function ReviewCarousel() {
     event.currentTarget.style.removeProperty("scroll-snap-type");
   };
 
-  const atStart = view.first === 0;
-  const atEnd = view.first + view.shown >= reviews.length;
-  const barWidth = (view.shown / reviews.length) * 100;
-
   return (
-    <div>
+    <div onMouseEnter={pause} onMouseLeave={resume} onTouchStart={pauseForTouch} onTouchEnd={resume} onFocus={(e) => e.target.matches(":focus-visible") && pause()}
+      onBlur={() => !listRef.current?.parentElement?.matches(":hover") && resume()}>
       {/* Scrollbar hidden; the arrows, swipe or trackpad scroll it. */}
       <ul
         ref={listRef}
@@ -85,68 +90,44 @@ export default function ReviewCarousel() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="-mx-4 flex cursor-grab snap-x select-none active:cursor-grabbing snap-mandatory scroll-px-4 gap-6 overflow-x-auto px-4 pb-4 [scrollbar-width:none] md:gap-8 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 flex cursor-grab snap-x select-none active:cursor-grabbing snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden"
       >
-        {reviews.map((review, i) => (
-          <li key={i} className="flex w-[85%] shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)]">
-            <article className="flex w-full flex-col gap-5 rounded-card border border-line bg-white p-6 shadow-card md:p-8">
-              <div className="flex items-center gap-4">
+        {/* Drawn twice for the seamless loop; the copy is hidden from screen readers. */}
+        {[...reviews, ...reviews].map((review, j) => {
+          const i = j % reviews.length;
+          return (
+          <li key={j} aria-hidden={j >= reviews.length || undefined} className="flex w-[85%] shrink-0 snap-start sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-2rem)/3)]">
+            {/* Compact Google-style card: 40px avatar, name, G logo, star row with date, text clamped to 4 lines. */}
+            <article className="flex w-full flex-col rounded-xl border border-[#dfe3e7] bg-white p-4 text-[#202124] shadow-[0_2px_6px_rgb(3_20_37/.02)] sm:p-5">
+              <div className="flex items-center gap-3">
                 {review.image ? (
-                  <Image src={review.image} alt="" width={64} height={64} className="size-16 shrink-0 rounded-full object-cover" />
+                  <Image src={review.image} alt="" width={40} height={40} className="size-10 shrink-0 rounded-full object-cover" />
                 ) : (
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "grid size-16 shrink-0 place-items-center rounded-full text-2xl font-bold text-white",
+                      "grid size-10 shrink-0 place-items-center rounded-full text-lg font-semibold text-white",
                       AVATAR_COLOURS[i % AVATAR_COLOURS.length],
                     )}
                   >
                     {review.placeholder ? "CAJMRS"[i % 6] : review.name[0]}
                   </span>
                 )}
-                <div className="min-w-0 flex-1">
-                  <p className="text-xl font-bold">{review.name}</p>
-                  {review.date && <p className="text-slate">{review.date}</p>}
-                </div>
+                <p className="min-w-0 flex-1 text-[15px] leading-snug font-bold">{review.name}</p>
                 <GoogleG />
               </div>
-              <p role="img" aria-label="5 out of 5 stars" className="text-3xl leading-none text-star">★★★★★</p>
-              <p className="body-text flex-1">{review.text}</p>
-              <p className="text-slate">{review.placeholder ? "Example only · Replace with a real review" : "Review excerpt"}</p>
+              <div className="mt-3.5 mb-3 flex flex-wrap items-center gap-2.5">
+                <p role="img" aria-label="5 out of 5 stars" className="text-base leading-none tracking-[.1em] text-[#fbbc04]">★★★★★</p>
+                {review.date && <p className="text-xs whitespace-nowrap text-[#5f6368]">{review.date}</p>}
+              </div>
+              <p className="line-clamp-4 text-sm leading-[1.65] text-[#3c4043]">{review.text}</p>
+              {review.placeholder && <p className="mt-auto pt-3 text-xs text-[#5f6368]">Example only · Replace with a real review</p>}
             </article>
           </li>
-        ))}
+          );
+        })}
       </ul>
 
-      <div className="mt-8 flex items-center justify-between gap-6">
-        <div aria-hidden="true" className="relative h-1 w-24 overflow-hidden sm:w-40 rounded-full bg-line md:w-72">
-          <span
-            className="absolute inset-y-0 rounded-full bg-ink transition-[left] duration-300"
-            style={{ width: `${barWidth}%`, left: `${view.progress * (100 - barWidth)}%` }}
-          />
-        </div>
-        <div className="flex items-center gap-3 md:gap-6">
-          <p aria-live="polite" className="whitespace-nowrap tracking-wider text-slate tabular-nums">
-            {pad(view.first + 1)}
-            {view.shown > 1 && `-${pad(view.first + view.shown)}`} / {pad(reviews.length)}
-          </p>
-          {([-1, 1] as const).map((direction) => {
-            const disabled = direction < 0 ? atStart : atEnd;
-            return (
-              <button
-                key={direction}
-                type="button"
-                onClick={() => go(direction)}
-                disabled={disabled}
-                aria-label={direction < 0 ? "Previous reviews" : "Next reviews"}
-                className="grid size-12 cursor-pointer place-items-center rounded-full border border-line bg-white text-2xl transition-colors hover:border-ink disabled:cursor-default disabled:opacity-40 disabled:hover:border-line sm:size-14 md:size-16"
-              >
-                <ArrowIcon className={cn("size-6", direction < 0 && "rotate-180")} />
-              </button>
-            );
-          })}
-        </div>
-      </div>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import ClientLogos from "@/components/sections/ClientLogos";
 import ProjectGrid from "@/components/sections/ProjectGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import Section from "@/components/ui/Section";
@@ -16,6 +17,7 @@ export default function FeaturedProjects() {
           <ButtonLink href="/our-work" variant="ghost">SEE MORE PROJECTS</ButtonLink>
         </div>
       </div>
+      <ClientLogos />
     </Section>
   );
 }
