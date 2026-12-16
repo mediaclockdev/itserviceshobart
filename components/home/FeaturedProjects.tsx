@@ -10,7 +10,7 @@ export default function FeaturedProjects() {
       <div className="shell-content">
         <SectionHeading eyebrow="Our Recent Work" eyebrowStyle="line" title="Featured Projects" />
 
-        <ProjectGrid projects={projects.slice(0, 4)} />
+        <ProjectGrid projects={projects.slice(0, 4)} swipe />
 
         <div className="mt-heading text-center">
           <ButtonLink href="/our-work" variant="ghost">SEE MORE PROJECTS</ButtonLink>

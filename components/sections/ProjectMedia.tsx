@@ -36,7 +36,7 @@ export default function ProjectMedia({ image, video, caseStudy }: Pick<Project, 
 
   return (
     <div
-      className="group relative aspect-5/6 overflow-hidden rounded-card bg-navy"
+      className="group relative aspect-4/3 md:aspect-5/6 overflow-hidden rounded-card bg-navy"
       onPointerMove={follow}
       // A tap also fires enter and leave, so hover only follows a mouse or pen.
       onPointerEnter={(event) => {

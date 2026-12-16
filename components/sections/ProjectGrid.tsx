@@ -9,15 +9,18 @@ type ProjectGridProps = {
   showCategory?: boolean;
   /** For light sections. */
   light?: boolean;
+  /** Below md, show the cards as a sideways swipe row instead of a list. */
+  swipe?: boolean;
 };
 
 /** Staggered project cards, for dark sections (or light ones with `light`). Two columns, or one row of three when there are exactly three. */
-export default function ProjectGrid({ projects, showCategory = true, light = false }: ProjectGridProps) {
+export default function ProjectGrid({ projects, showCategory = true, light = false, swipe = false }: ProjectGridProps) {
   const three = projects.length === 3;
   return (
     <div
       className={cn(
         "grid gap-10",
+        swipe && "max-md:-mx-4 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:gap-4 max-md:overflow-x-auto max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         three
           ? // The middle card sits 96px lower from lg, and the bottom padding makes room for it.
             "md:grid-cols-2 md:gap-x-10 md:gap-y-14 lg:grid-cols-3 lg:pb-24"
@@ -31,7 +34,7 @@ export default function ProjectGrid({ projects, showCategory = true, light = fal
           number={String(i + 1).padStart(2, "0")}
           showCategory={showCategory}
           light={light}
-          className={three ? "lg:nth-2:top-24" : "md:even:top-40"}
+          className={cn(three ? "lg:nth-2:top-24" : "md:even:top-40", swipe && "max-md:w-[85%] max-md:shrink-0 max-md:snap-start")}
           {...project}
         />
       ))}

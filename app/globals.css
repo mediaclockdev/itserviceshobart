@@ -137,13 +137,14 @@ body {
 @utility heading-hero {
   font-size: clamp(2.8rem, 4.8vw, 5.25rem);
   line-height: 0.97;
+  @media (width < 48rem) { font-size: clamp(2.125rem, 9.5vw, 2.8rem); }
   font-weight: 700;
   letter-spacing: -0.06em;
 }
 
 /* Large section heading */
 @utility heading-xl {
-  font-size: clamp(2.25rem, 9.6vw, 2.875rem);
+  font-size: clamp(1.875rem, 8.5vw, 2.5rem);
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.055em;

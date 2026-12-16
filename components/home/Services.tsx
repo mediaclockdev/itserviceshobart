@@ -16,6 +16,7 @@ export default function Services() {
         <OfferingCards
           id="services"
           label="Our Services"
+          swipe
           items={services.map((service) => ({
             title: service.title,
             image: service.image,

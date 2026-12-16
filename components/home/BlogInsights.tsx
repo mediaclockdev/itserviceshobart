@@ -14,7 +14,7 @@ export default function BlogInsights() {
       <div className="shell-content">
         <SectionHeading layout="center" eyebrow="Blogs" eyebrowStyle="pill" title="Insights & Ideas" />
 
-        <div className="flex flex-col gap-14">
+        <div className="flex flex-col gap-10 md:gap-14 max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:flex-row max-md:gap-4 max-md:overflow-x-auto max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {posts.map((post) => (
             <PostRow key={post.title} {...post} />
           ))}
@@ -31,7 +31,7 @@ export default function BlogInsights() {
 
 function PostRow({ category, title, excerpt, date, href, image }: (typeof posts)[number]) {
   return (
-    <article className="grid items-center gap-6 md:grid-cols-2 md:gap-12">
+    <article className="grid items-center gap-6 max-md:w-[85%] max-md:shrink-0 max-md:snap-start max-md:content-start md:grid-cols-2 md:gap-12">
       <div className="relative aspect-video overflow-hidden rounded-card bg-navy">
         <Image
           src={image.src}
@@ -45,10 +45,10 @@ function PostRow({ category, title, excerpt, date, href, image }: (typeof posts)
         <p className="w-fit rounded-full border border-white/70 px-3.5 py-2 text-xs leading-none font-extrabold tracking-[.14em] uppercase">
           {category}
         </p>
-        <h3 className="mt-6 text-3xl leading-tight font-semibold tracking-tight text-balance lg:text-4xl">
+        <h3 className="mt-4 md:mt-6 text-2xl md:text-3xl leading-tight font-semibold tracking-tight text-balance lg:text-4xl">
           <Link href={href} className="transition-colors hover:text-orange">{title}</Link>
         </h3>
-        <p className="mt-5 text-lg leading-relaxed text-fog">{excerpt}</p>
+        <p className="mt-3 md:mt-5 text-base md:text-lg leading-relaxed text-fog">{excerpt}</p>
         <div className="mt-3 flex items-center justify-between gap-5 text-sm">
           <time dateTime={date} className="text-fog">{dateFormat.format(new Date(date))}</time>
           <Link

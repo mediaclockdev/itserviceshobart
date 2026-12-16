@@ -11,10 +11,12 @@ type OfferingCardsProps = {
   id: string;
   label: string;
   items: ServicePageContent["offerings"]["items"];
+  /** Below md, show the cards as a sideways swipe row instead of a list. */
+  swipe?: boolean;
 };
 
 /** Image cards that scroll past a pinned summary of the current one. Small screens show a plain list. */
-export default function OfferingCards({ id, label, items }: OfferingCardsProps) {
+export default function OfferingCards({ id, label, items, swipe = false }: OfferingCardsProps) {
   const cardsRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
@@ -100,10 +102,16 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
         </div>
       </div>
 
-      <div ref={cardsRef} className="flex flex-col gap-14 pinned:gap-32">
+      <div
+        ref={cardsRef}
+        className={cn(
+          "flex flex-col gap-10 md:gap-14 pinned:gap-32",
+          swipe && "max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:flex-row max-md:gap-4 max-md:overflow-x-auto max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        )}
+      >
         {items.map(({ title, image, paragraphs: [summary, ...details], points }, i) => (
-          <article key={title} id={`${id}-${i}`} className="scroll-mt-16 md:grid md:grid-cols-2 md:gap-16 pinned:block">
-            <Reveal className="relative aspect-6/5 overflow-hidden md:aspect-auto pinned:aspect-6/5 rounded-feature">
+          <article key={title} id={`${id}-${i}`} className={cn("scroll-mt-16 md:grid md:grid-cols-2 md:gap-16 pinned:block", swipe && "max-md:w-[85%] max-md:shrink-0 max-md:snap-start")}>
+            <Reveal className="relative aspect-video overflow-hidden md:aspect-auto pinned:aspect-6/5 rounded-feature">
               <Image
                 src={image.src}
                 alt={image.alt}
