@@ -175,7 +175,7 @@ export default function Header() {
           </Link>
         </div>
 
-        {mobileOpen && <MobileMenu id="mobile-menu" onNavigate={() => setMobileOpen(false)} />}
+        <MobileMenu id="mobile-menu" open={mobileOpen} onNavigate={() => setMobileOpen(false)} />
       </nav>
     </header>
   );
