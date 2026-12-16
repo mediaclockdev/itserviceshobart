@@ -20,6 +20,7 @@ export default function Services() {
           items={services.map((service) => ({
             title: service.title,
             image: service.image,
+            mobileImage: service.mobileImage,
             paragraphs: [service.description],
             points: [],
           }))}

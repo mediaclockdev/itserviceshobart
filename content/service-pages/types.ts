@@ -29,7 +29,7 @@ export type ServicePageContent = {
   /** Heading for this service's projects. The section is hidden if there are none. */
   projects: SectionIntro;
   offerings: SectionIntro & {
-    items: { title: string; image: ContentImage; paragraphs: string[]; points: string[] }[];
+    items: { title: string; image: ContentImage; mobileImage?: ContentImage; paragraphs: string[]; points: string[] }[];
   };
   /** Services by the stage a client's app is at, shown as tagged cards. */
   services: SectionIntro & {

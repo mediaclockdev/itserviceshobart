@@ -109,7 +109,7 @@ export default function OfferingCards({ id, label, items, swipe = false }: Offer
           swipe && "max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:flex-row max-md:gap-4 max-md:overflow-x-auto max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         )}
       >
-        {items.map(({ title, image, paragraphs: [summary, ...details], points }, i) => (
+        {items.map(({ title, image, mobileImage, paragraphs: [summary, ...details], points }, i) => (
           <article key={title} id={`${id}-${i}`} className={cn("scroll-mt-16 md:grid md:grid-cols-2 md:gap-16 pinned:block", swipe && "max-md:w-[85%] max-md:shrink-0 max-md:snap-start")}>
             <Reveal className="relative aspect-video overflow-hidden md:aspect-auto pinned:aspect-6/5 rounded-feature">
               <Image
@@ -117,8 +117,12 @@ export default function OfferingCards({ id, label, items, swipe = false }: Offer
                 alt={image.alt}
                 fill
                 sizes="(min-width: 80rem) 670px, (min-width: 48rem) 55vw, 100vw"
-                className="object-cover"
+                className={cn("object-cover", mobileImage && "max-md:hidden")}
               />
+              {/* Phones get their own crop when there is one; hidden images aren't downloaded. */}
+              {mobileImage && (
+                <Image src={mobileImage.src} alt={mobileImage.alt} fill sizes="100vw" className="object-cover md:hidden" />
+              )}
             </Reveal>
             <Reveal>
               <div className="mt-6 md:mt-0 pinned:sr-only">

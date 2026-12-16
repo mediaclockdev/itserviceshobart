@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState, type CSSProperties } from "react";
 import Collapse from "@/components/ui/Collapse";
@@ -64,7 +65,7 @@ export default function MobileMenu({ id, open, onNavigate }: MobileMenuProps) {
       aria-label="Menu"
       inert={!open}
       data-open={open || undefined}
-      className="group invisible fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/88 text-white opacity-0 transition-[opacity,visibility] duration-300 [scrollbar-width:none] data-open:visible data-open:opacity-100 motion-reduce:transition-none lg:hidden [&_*]:motion-reduce:transition-none"
+      className="group invisible fixed inset-0 z-50 overflow-y-auto overscroll-contain bg-black/95 text-white opacity-0 transition-[opacity,visibility] duration-300 [scrollbar-width:none] data-open:visible data-open:opacity-100 motion-reduce:transition-none lg:hidden [&_*]:motion-reduce:transition-none"
     >
       <div
         className={cn(
@@ -126,7 +127,7 @@ export default function MobileMenu({ id, open, onNavigate }: MobileMenuProps) {
                           className={cn("transition-[grid-template-rows,opacity] duration-[320ms,200ms]", EASE, catOpen ? "opacity-100" : "opacity-0")}
                         >
                           <ul className="pr-3 pl-5">
-                            {category.services.map(([, title, desc, href]) => (
+                            {category.services.map(([icon, title, desc, href]) => (
                               <li key={title} className="border-l border-orange/45 last:mb-3">
                                 <Link
                                   href={href ?? serviceHref(title)}
@@ -134,7 +135,10 @@ export default function MobileMenu({ id, open, onNavigate }: MobileMenuProps) {
                                   title={desc}
                                   className="flex min-h-[42px] items-center justify-between gap-3 py-[9px] pl-[13px] text-sm leading-[1.4] font-semibold text-[#ddd] transition-colors hover:text-orange"
                                 >
-                                  {title}
+                                  <span className="flex items-center gap-3">
+                                    <Image src={icon} alt="" width={22} height={22} className="shrink-0" />
+                                    {title}
+                                  </span>
                                   <ArrowIcon aria-hidden="true" className="size-4 shrink-0 -rotate-45 text-orange" />
                                 </Link>
                               </li>
