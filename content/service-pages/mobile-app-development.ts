@@ -76,7 +76,7 @@ export const mobileAppDevelopment: ServicePageContent = {
           "With over 54% market share in Australia, iOS remains the preferred choice for premium app users. Our iOS app development service in Hobart focuses on creating elegant, reliable, and intuitive applications that meet Apple’s strict design and performance standards.",
           "Using Swift and Objective-C, we build native iPhone and iPad apps that offer lightning-fast performance, clean design, and advanced security. From concept to App Store deployment, we ensure every iOS app we deliver is optimised for user engagement.",
         ],
-        points: ["Elegant & Intuitive UI", "Lightning-fast Performance", "App Store Optimization"],
+        points: ["Elegant & Intuitive UI", "Lightning-fast Performance", "App Store Optimisation"],
       },
       {
         title: "Android App Development",

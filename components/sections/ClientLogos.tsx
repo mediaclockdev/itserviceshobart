@@ -9,10 +9,10 @@ export default function ClientLogos() {
   if (!clientLogos.length) return null;
 
   const row = (hidden?: boolean) => (
-    <ul aria-hidden={hidden} className="flex shrink-0 items-center gap-10 pr-10 motion-reduce:flex-wrap motion-reduce:justify-center md:gap-16 md:pr-16">
+    <ul aria-hidden={hidden} className="flex shrink-0 items-center gap-12 pr-12 motion-reduce:flex-wrap motion-reduce:justify-center md:gap-20 md:pr-20">
       {clientLogos.map((logo) => (
-        <li key={logo.src} className="relative h-14 w-40 shrink-0 md:h-20 md:w-52">
-          <Image src={logo.src} alt={hidden ? "" : logo.alt} fill sizes="256px" className="object-contain" />
+        <li key={logo.src} className="relative h-20 w-52 shrink-0 md:h-28 md:w-72">
+          <Image src={logo.src} alt={hidden ? "" : logo.alt} fill sizes="320px" className="object-contain" />
         </li>
       ))}
     </ul>

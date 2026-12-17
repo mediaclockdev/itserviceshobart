@@ -12,7 +12,7 @@ export const ecommerceDevelopment = {
 
   hero: {
     title: "eCommerce Development: Online Stores Built to Sell",
-    tagline: "Fast, secure online stores that turn browsers into buyers.",
+    tagline: "Fast, secure online stores that turn browsers into buyers",
     description:
       "We build custom eCommerce websites for Tasmanian businesses, designed for easy shopping, simple management and business growth, backed by local support.",
     form: {
@@ -176,8 +176,8 @@ export const ecommerceDevelopment = {
     title: "Our eCommerce Technology Stack",
     description: "We choose tools to fit your store, not the other way round. These are the technologies we use most.",
     groups: [
-      { title: "eCommerce Platforms", icon: "/assets/icons/ecommerce/ecommerce-platforms.svg", tools: ["WooCommerce", "Shopify", "custom builds"] },
-      { title: "CMS", icon: "/assets/icons/ecommerce/cms.svg", tools: ["WordPress", "headless CMS options"] },
+      { title: "eCommerce Platforms", icon: "/assets/icons/ecommerce/ecommerce-platforms.svg", tools: ["WooCommerce", "Shopify", "Custom builds"] },
+      { title: "CMS", icon: "/assets/icons/ecommerce/cms.svg", tools: ["WordPress", "Headless CMS options"] },
       { title: "Front-End", icon: "/assets/icons/ecommerce/front-end.svg", tools: ["HTML", "CSS", "JavaScript", "React", "Next.js"] },
       { title: "Back-End", icon: "/assets/icons/ecommerce/back-end.svg", tools: ["PHP", "Laravel", "Node.js"] },
       { title: "Databases", icon: "/assets/icons/ecommerce/databases.svg", tools: ["MySQL", "PostgreSQL", "MongoDB"] },
@@ -185,12 +185,12 @@ export const ecommerceDevelopment = {
       {
         title: "Shipping and Operations",
         icon: "/assets/icons/ecommerce/shipping-and-operations.svg",
-        tools: ["Australia Post", "shipping calculators", "inventory and accounting integrations"],
+        tools: ["Australia Post", "Shipping calculators", "Inventory and accounting integrations"],
       },
       {
         title: "Hosting and Performance",
         icon: "/assets/icons/ecommerce/hosting-and-performance.svg",
-        tools: ["AWS", "managed hosting", "CDN", "caching", "Core Web Vitals optimisation"],
+        tools: ["AWS", "Managed hosting", "CDN", "Caching", "Core Web Vitals optimisation"],
       },
     ],
   } satisfies Page["stack"],

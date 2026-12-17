@@ -25,9 +25,10 @@ function StatCard({ label, value, image }: Stat) {
         className="aspect-7/3 w-full object-cover max-sm:hidden"
       />
       <div className="flex flex-1 flex-col px-4 pt-4 pb-4 sm:px-6 sm:pt-3 sm:pb-5">
-        <h3 className="flex min-h-12 items-center text-base sm:text-xl leading-tight font-extrabold tracking-tight">{label}</h3>
-        <span aria-hidden="true" className="mt-3 mb-4 h-[5px] w-12 rounded-full bg-orange" />
+        {/* The number first, then what it counts. */}
         <CountUp value={value} className="text-4xl sm:text-5xl font-extrabold tracking-tighter tabular-nums xl:text-6xl" />
+        <span aria-hidden="true" className="mt-3 mb-3 h-[5px] w-12 rounded-full bg-orange" />
+        <h3 className="flex min-h-12 items-start text-base sm:text-xl leading-tight font-extrabold tracking-tight">{label}</h3>
       </div>
     </article>
   );

@@ -19,6 +19,8 @@ export default function ProjectGrid({ projects, showCategory = true, light = fal
   const three = projects.length === 3;
   return (
     <AutoAdvance
+      dotsLabel="Project"
+      dark={!light}
       className={cn(
         "grid gap-10",
         swipe && "max-md:-mx-4 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:gap-4 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",

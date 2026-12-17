@@ -117,7 +117,7 @@ export default function CapabilityStage({ items }: { items: Capability[] }) {
           <div className="stage:[--u:clamp(.8rem,2.5svh,1rem)] stage:lg:self-center">
             <p
               aria-hidden="true"
-              className="text-8xl leading-none text-silver xl:text-9xl stage:max-lg:hidden stage:lg:text-[calc(6*var(--u))] stage:xl:text-[calc(8*var(--u))] stage:lg:[@media(height<40rem)]:hidden stage:lg:max-xl:[@media(height<46rem)]:hidden"
+              className="text-8xl font-bold leading-none tracking-tight text-slate xl:text-9xl stage:max-lg:hidden stage:lg:text-[calc(6*var(--u))] stage:xl:text-[calc(8*var(--u))] stage:lg:[@media(height<40rem)]:hidden stage:lg:max-xl:[@media(height<46rem)]:hidden"
             >
               {String(active + 1).padStart(2, "0")}
             </p>

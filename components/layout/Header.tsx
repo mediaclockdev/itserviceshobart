@@ -47,7 +47,7 @@ export default function Header() {
   return (
     // Only the nav is positioned: a hero using `relative -mt-header` covers the
     // header background while the nav stays on top.
-    <header className="bg-charcoal text-white">
+    <header className="sticky top-0 z-50 bg-charcoal text-white">
       {/* Dims the page behind the open mega menu. */}
       {megaOpen && (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 hidden bg-[rgb(5_10_14/.76)] lg:block" />

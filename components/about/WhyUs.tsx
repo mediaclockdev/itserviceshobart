@@ -7,7 +7,7 @@ export default function WhyUs() {
   return (
     <Section id="about-why-us" tone="muted" curveFrom="light">
       <div className="shell-content">
-        <SectionHeading title="Why IT Services Hobart." />
+        <SectionHeading title="Why IT Services Hobart" />
         <StackedCards items={whyUs} />
       </div>
     </Section>

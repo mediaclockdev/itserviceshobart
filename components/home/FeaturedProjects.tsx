@@ -1,3 +1,4 @@
+import { cn } from "@/lib/cn";
 import ClientLogos from "@/components/sections/ClientLogos";
 import ProjectGrid from "@/components/sections/ProjectGrid";
 import { ButtonLink } from "@/components/ui/Button";
@@ -14,7 +15,7 @@ export default function FeaturedProjects({ logos = true }: { logos?: boolean }) 
 
         <ProjectGrid projects={projects.slice(0, 4)} swipe />
 
-        <div className="mt-heading text-center">
+        <div className={cn("mt-heading text-center", logos && "mb-heading")}>
           <ButtonLink href="/our-work" variant="ghost">SEE MORE PROJECTS</ButtonLink>
         </div>
       </div>

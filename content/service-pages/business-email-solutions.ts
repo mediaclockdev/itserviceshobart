@@ -58,7 +58,7 @@ export const businessEmailSolutions: SubServicePageContent = {
         title: "Built for Teamwork",
         icon: "users",
         tags: ["Shared mailboxes", "Calendars"],
-        description: "Shared mailboxes, calendars, and contacts help your team respond faster and stay organized.",
+        description: "Shared mailboxes, calendars, and contacts help your team respond faster and stay organised.",
       },
       {
         title: "Backed Up and Supported",
@@ -127,17 +127,17 @@ export const businessEmailSolutions: SubServicePageContent = {
     title: "Our Email and Hosting Platforms",
     description: "We choose reliable, widely supported platforms and set them up properly, so your email just works.",
     groups: [
-      { title: "Email Platforms", icon: "envelope", tools: ["Microsoft 365", "Google Workspace", "hosted business email"] },
+      { title: "Email Platforms", icon: "envelope", tools: ["Microsoft 365", "Google Workspace", "Hosted business email"] },
       {
         title: "Security",
         icon: "microchip",
-        tools: ["spam and phishing filtering", "multi-factor authentication", "SPF, DKIM and DMARC"],
+        tools: ["Spam and phishing filtering", "Multi-factor authentication", "SPF, DKIM and DMARC"],
       },
-      { title: "Migration and Backup", icon: "database", tools: ["mailbox migration", "email backup", "archiving"] },
+      { title: "Migration and Backup", icon: "database", tools: ["Mailbox migration", "Email backup", "Archiving"] },
       {
         title: "Domains and Hosting",
         icon: "server",
-        tools: ["domain registration", "DNS management", "SSL certificates", "website hosting"],
+        tools: ["Domain registration", "DNS management", "SSL certificates", "Website hosting"],
       },
     ],
   },
@@ -214,7 +214,7 @@ export const businessEmailSolutions: SubServicePageContent = {
       {
         title: "Local and Accountable",
         description:
-          "We are based in Hobart, so you can call us or meet us in person. When something goes wrong with email, you speak to someone who knows your setup, not a call center.",
+          "We are based in Hobart, so you can call us or meet us in person. When something goes wrong with email, you speak to someone who knows your setup, not a call centre.",
       },
       {
         title: "Honest Advice",

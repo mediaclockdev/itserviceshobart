@@ -12,7 +12,7 @@ export const performanceMarketing: SubServicePageContent = {
   hero: {
     title: "Performance Marketing in Hobart: Paid Ads Measured on Results",
     tagline:
-      "We plan, run and optimize Google, Meta and LinkedIn ad campaigns that put your business in front of ready-to-buy customers, and report on what every dollar returns.",
+      "We plan, run and optimise Google, Meta and LinkedIn ad campaigns that put your business in front of ready-to-buy customers, and report on what every dollar returns.",
     form: {
       title: "Get A Free Quote",
       description: "How can we help your business today?",
@@ -43,7 +43,7 @@ export const performanceMarketing: SubServicePageContent = {
         title: "Focused on Results",
         icon: "trendingUp",
         tags: ["Cost per lead", "ROAS"],
-        description: "We optimize enquiries and sales, not impressions, and cut what doesn’t convert.",
+        description: "We optimise enquiries and sales, not impressions, and cut what doesn’t convert.",
       },
       {
         title: "Full Conversion Tracking",
@@ -58,7 +58,7 @@ export const performanceMarketing: SubServicePageContent = {
         description: "We improve the pages your ads send people to, so more clicks become customers.",
       },
       {
-        title: "Constant Optimization",
+        title: "Constant Optimisation",
         icon: "sliders",
         tags: ["Bids", "Keywords", "Ad copy"],
         description: "Campaigns are reviewed and refined continually using live data.",
@@ -126,7 +126,7 @@ export const performanceMarketing: SubServicePageContent = {
       { title: "Search Ads", icon: "bullhorn", tools: ["Google Ads", "Microsoft Ads", "Google Keyword Planner"] },
       { title: "Social Ads", icon: "share", tools: ["Meta Ads Manager", "LinkedIn Ads"] },
       { title: "Tracking", icon: "chart", tools: ["Google Analytics 4", "Google Tag Manager"] },
-      { title: "Landing Page Optimization", icon: "layers", tools: ["A/B testing", "heatmaps", "conversion rate optimization"] },
+      { title: "Landing Page Optimisation", icon: "layers", tools: ["A/B testing", "Heatmaps", "Conversion rate optimisation"] },
     ],
   },
 
@@ -151,7 +151,7 @@ export const performanceMarketing: SubServicePageContent = {
         image: { src: "/assets/images/shared/process/design-development.webp", alt: "Two people working on campaigns across several monitors" },
       },
       {
-        title: "Optimize and Scale",
+        title: "Optimise and Scale",
         description: "We refine bids, keywords, audiences, and ads, then scale out what delivers the best return.",
         image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Reviewing performance results across several monitors" },
       },
@@ -209,7 +209,7 @@ export const performanceMarketing: SubServicePageContent = {
     },
     {
       q: "How quickly will I see results?",
-      a: "Ads can bring traffic from the first day. Campaigns usually take a few weeks of data and optimization to reach their best cost per lead.",
+      a: "Ads can bring traffic from the first day. Campaigns usually take a few weeks of data and optimisation to reach their best cost per lead.",
     },
     {
       q: "Do I keep ownership of my ad accounts?",

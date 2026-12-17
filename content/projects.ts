@@ -31,7 +31,7 @@ export const caseStudyHref = (study: CaseStudy) => `/our-work/${study.slug}`;
 export const projects: Project[] = [
   {
     service: "mobile-app-development",
-    category: "Mobile Application",
+    category: "Mobile App",
     title: "Neuworld · Fashion Shopping App",
     description:
       "A mobile shopping experience for discovering fashion drops, browsing collections and purchasing trend-led clothing and accessories.",
@@ -125,12 +125,12 @@ export const projects: Project[] = [
   {
     service: "mobile-app-development",
     category: "Mobile App",
-    title: "CityKey · Business Chat & QR Code Generator",
+    title: "Citikey · Business Chat & QR Code Generator",
     description:
       "A platform for managing teams, communicating privately with clients, and creating QR codes for customer engagement.",
     image: {
       src: "/assets/images/shared/projects/citykey.webp",
-      alt: "CityKey mobile application showing an advertising analytics dashboard on a smartphone",
+      alt: "Citikey mobile application showing an advertising analytics dashboard on a smartphone",
     },
     video: "/assets/videos/citykey-preview.mp4",
   },

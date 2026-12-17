@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useId, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/form/controls";
 import Field, { fieldProps } from "@/components/ui/form/Field";
@@ -167,7 +168,8 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
         )}
 
         <p className="text-sm text-slate">
-          By submitting this form, you agree that IT Services Hobart may contact you about this enquiry.
+          By submitting this form, you agree that IT Services Hobart may contact you about this enquiry. See our{" "}
+          <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-orange-strong">Privacy Policy</Link>.
         </p>
       </form>
     </div>

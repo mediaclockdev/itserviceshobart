@@ -67,6 +67,15 @@ export function ArrowIcon(props: IconProps) {
   );
 }
 
+export function MailIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-10 6L2 7" />
+    </Icon>
+  );
+}
+
 /** Filled brand marks for the social links. */
 function BrandIcon(props: IconProps) {
   return <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" {...props} />;

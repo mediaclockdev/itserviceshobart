@@ -43,7 +43,7 @@ export const socialMediaMarketing: SubServicePageContent = {
         title: "Consistent Content",
         icon: "calendar",
         tags: ["Content calendar", "Posts", "Video"],
-        description: "A planned calendar of posts keeps your pages active and your brand easy to recognize.",
+        description: "A planned calendar of posts keeps your pages active and your brand easy to recognise.",
       },
       {
         title: "Paid Social Campaigns",
@@ -81,7 +81,7 @@ export const socialMediaMarketing: SubServicePageContent = {
         label: "Sound like you",
         heading: "Content That Feels Like Your Business",
         description:
-          "We agree with a tone, visual style and content themes that reflect your brand, so every post feels consistent and recognizable.",
+          "We agree with a tone, visual style and content themes that reflect your brand, so every post feels consistent and recognisable.",
       },
       {
         title: "Plan Your Content",
@@ -122,7 +122,7 @@ export const socialMediaMarketing: SubServicePageContent = {
     description: "The tools we use to create, schedule, and measure your social content.",
     groups: [
       { title: "Platforms", icon: "share", tools: ["Facebook", "Instagram", "LinkedIn"] },
-      { title: "Content Creation", icon: "layers", tools: ["Canva", "Adobe Express", "short-form video editing"] },
+      { title: "Content Creation", icon: "layers", tools: ["Canva", "Adobe Express", "Short-form video editing"] },
       { title: "Scheduling", icon: "envelope", tools: ["Meta Business Suite", "Hootsuite", "Buffer"] },
       { title: "Ads and Analytics", icon: "chart", tools: ["Meta Ads Manager", "LinkedIn Ads", "Looker Studio"] },
     ],

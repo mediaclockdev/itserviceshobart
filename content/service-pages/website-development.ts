@@ -12,7 +12,7 @@ export const websiteDevelopment = {
 
   hero: {
     title: "Website Development: Fast, Custom Websites That Win You Customers",
-    tagline: "Websites built to look sharp, load fast and bring in enquiries.",
+    tagline: "Websites built to look sharp, load fast and bring in enquiries",
     description:
       "We build custom business and eCommerce websites for Tasmanian businesses, designed around your goals, optimised for search and supported by a local team.",
     form: {
@@ -178,14 +178,14 @@ export const websiteDevelopment = {
     title: "Our Website Technology Stack",
     description: "We choose tools to fit your goals, not the other way round. These are the technologies we use most.",
     groups: [
-      { title: "CMS", icon: "layers", tools: ["WordPress", "headless CMS options"] },
+      { title: "CMS", icon: "layers", tools: ["WordPress", "Headless CMS options"] },
       { title: "E-Commerce", icon: "plug", tools: ["WooCommerce", "Shopify"] },
       { title: "Front-End", icon: "layers", tools: ["HTML", "CSS", "JavaScript", "React", "Next.js"] },
       { title: "Back-End", icon: "server", tools: ["PHP", "Laravel", "Node.js"] },
       { title: "Databases", icon: "database", tools: ["MySQL", "PostgreSQL", "MongoDB"] },
-      { title: "Hosting and Deployment", icon: "aws", tools: ["AWS", "Google Cloud", "managed hosting", "CI/CD pipelines"] },
-      { title: "Integration", icon: "plug", tools: ["Stripe", "PayPal", "CRMs", "booking and email tools", "Google Analytics"] },
-      { title: "SEO and Performance", icon: "microchip", tools: ["Core Web Vitals optimisation", "schema markup", "caching and CDN"] },
+      { title: "Hosting and Deployment", icon: "aws", tools: ["AWS", "Google Cloud", "Managed hosting", "CI/CD pipelines"] },
+      { title: "Integration", icon: "plug", tools: ["Stripe", "PayPal", "CRMs", "Booking and email tools", "Google Analytics"] },
+      { title: "SEO and Performance", icon: "microchip", tools: ["Core Web Vitals optimisation", "Schema markup", "Caching and CDN"] },
     ],
   } satisfies Page["stack"],
 

@@ -57,6 +57,12 @@
   @media (width >= 69rem) { --header-height: 104px; }
 }
 
+/* The header is sticky, so links to a section stop below it. */
+html { scroll-padding-top: var(--header-height); }
+
+/* Space the sticky header takes at the top of the screen, for scripts that scroll. */
+:root { --header-offset: var(--header-height); }
+
 body {
   background: #fff;
   color: var(--color-navy);
@@ -434,18 +440,4 @@ body {
 @keyframes expectations-timer { from { transform: scaleX(0); } }
 @keyframes scroll-word { from { color: color-mix(in srgb, currentColor 50%, transparent); } }
 
-/* ---- FAQ answers ----
-   Slides answers open and closed. Browsers without support open them instantly. */
-@media (prefers-reduced-motion: no-preference) {
-  .faq-item {
-    interpolate-size: allow-keywords;
-    &::details-content {
-      block-size: 0;
-      overflow: clip;
-      opacity: 0;
-      transition: block-size .4s ease, opacity .4s ease, content-visibility .4s allow-discrete;
-    }
-    &[open]::details-content { block-size: auto; opacity: 1; }
-  }
-}
 

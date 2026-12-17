@@ -12,7 +12,7 @@ export const webApplicationDevelopment = {
 
   hero: {
     title: "Web Application Development: Custom Software That Runs in the Browser",
-    tagline: "Secure, scalable web apps that streamline your business.",
+    tagline: "Secure, scalable web apps that streamline your business",
     description:
       "We build custom web solutions for Hobart and Tasmanian businesses, including portals, booking systems, dashboards and internal tools. Accessible on any device, with no downloads and face-to-face local support.",
     form: {
@@ -39,7 +39,7 @@ export const webApplicationDevelopment = {
       {
         title: "Built Around Your Business",
         icon: "workflow",
-        tags: ["Customized workflows", "No wasted features"],
+        tags: ["Customised workflows", "No wasted features"],
         description:
           "Features and workflows match how your team works, instead of forcing you to adapt to generic software.",
       },
@@ -184,12 +184,12 @@ export const webApplicationDevelopment = {
     groups: [
       { title: "Front-End", icon: "layers", tools: ["React", "Next.js", "TypeScript", "HTML", "CSS"] },
       { title: "Back-End", icon: "server", tools: ["Node.js", "Laravel", "PHP", "Python"] },
-      { title: "APIs", icon: "plug", tools: ["REST and GraphQL APIs", "webhooks", "third-party integrations"] },
+      { title: "APIs", icon: "plug", tools: ["REST and GraphQL APIs", "Webhooks", "Third-party integrations"] },
       { title: "Databases", icon: "database", tools: ["PostgreSQL", "MySQL", "MongoDB", "Redis"] },
-      { title: "Authentication and Security", icon: "microchip", tools: ["role-based access", "single sign-on", "encryption"] },
+      { title: "Authentication and Security", icon: "microchip", tools: ["Role-based access", "Single sign-on", "Encryption"] },
       { title: "Cloud and Deployment", icon: "aws", tools: ["AWS", "Google Cloud", "Docker", "CI/CD pipelines"] },
-      { title: "Integration", icon: "plug", tools: ["Stripe", "PayPal", "CRMs", "accounting and email tools", "Google Maps"] },
-      { title: "Progressive Web Apps", icon: "layers", tools: ["installable, offline-capable web apps for mobile users"] },
+      { title: "Integration", icon: "plug", tools: ["Stripe", "PayPal", "CRMs", "Accounting and email tools", "Google Maps"] },
+      { title: "Progressive Web Apps", icon: "layers", tools: ["Installable, offline-capable web apps for mobile users"] },
     ],
   } satisfies Page["stack"],
 

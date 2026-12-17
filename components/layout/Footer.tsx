@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import HomeLink from "@/components/ui/HomeLink";
 import { serviceCategories } from "@/content/navigation";
 import { serviceHref } from "@/content/services";
 import { site } from "@/content/site";
 import {
+  MailIcon,
   FacebookIcon,
   GoogleIcon,
   InstagramIcon,
@@ -50,16 +52,18 @@ export default function Footer() {
           >
             111 Macquarie St, Hobart TAS 7000, Australia
           </a>
-          <Image
-            src="/assets/images/shared/brand/logo-it-services-hobart.webp"
-            alt="IT Services Hobart"
-            width={168}
-            height={80}
-            className="my-5 h-auto w-[168px]"
-          />
+          <HomeLink aria-label={`${site.name} home`} className="my-5 block w-fit">
+            <Image
+              src="/assets/images/shared/brand/logo-it-services-hobart.webp"
+              alt="IT Services Hobart"
+              width={168}
+              height={80}
+              className="h-auto w-[168px]"
+            />
+          </HomeLink>
           <a
             href={site.phone.href}
-            className="flex items-center gap-2 py-[11px] text-sm leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
+            className="flex items-center gap-2 py-[11px] text-base leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
           >
             <Image
               src="/assets/icons/services/dialer.svg"
@@ -71,7 +75,7 @@ export default function Footer() {
           </a>
           <a
             href={site.landline.href}
-            className="flex items-center gap-2 py-[11px] text-sm leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
+            className="flex items-center gap-2 py-[11px] text-base leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
           >
             <Image
               src="/assets/icons/services/landline.svg"
@@ -83,8 +87,9 @@ export default function Footer() {
           </a>
           <a
             href={site.email.href}
-            className="block py-[11px] text-sm leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
+            className="flex items-center gap-2 py-[11px] text-base leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
           >
+            <MailIcon className="size-5 shrink-0 text-orange" />
             {site.email.label}
           </a>
           <div className="mt-4 flex gap-3">
@@ -124,8 +129,10 @@ export default function Footer() {
       <div className="relative z-10 mx-auto flex max-w-[1260px] items-center justify-center border-t border-white/30 py-[22px] text-center text-[13px] text-fog md:min-h-[76px] md:py-0 md:text-sm">
         <p>
           © Copyright 2026{" "}
-          <strong className="font-bold text-white">{site.name}.</strong> All
+          <HomeLink className="font-bold text-white hover:text-orange">{site.name}</HomeLink>. All
           Rights Reserved.
+          <span aria-hidden="true" className="mx-2">·</span>
+          <Link href="/privacy-policy" className="text-white hover:text-orange">Privacy Policy</Link>
         </p>
       </div>
     </footer>

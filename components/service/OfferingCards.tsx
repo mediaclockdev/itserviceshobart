@@ -1,6 +1,6 @@
 "use client";
 
-import { useAutoAdvance } from "@/components/ui/AutoAdvance";
+import { SliderDots, useAutoAdvance } from "@/components/ui/AutoAdvance";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon } from "@/components/ui/icons";
@@ -19,7 +19,7 @@ type OfferingCardsProps = {
 /** Image cards that scroll past a pinned summary of the current one. Small screens show a plain list. */
 export default function OfferingCards({ id, label, items, swipe = false }: OfferingCardsProps) {
   const cardsRef = useRef<HTMLDivElement>(null);
-  useAutoAdvance(cardsRef);
+  const slider = useAutoAdvance(cardsRef);
   const barRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -75,7 +75,7 @@ export default function OfferingCards({ id, label, items, swipe = false }: Offer
       </div>
       <div className="hidden pinned:block">
         <div className="sticky top-8 roomy:top-16">
-          <p aria-hidden="true" className="text-7xl leading-none text-silver roomy:text-9xl">
+          <p aria-hidden="true" className="text-7xl font-bold leading-none tracking-tight text-slate roomy:text-9xl">
             {String(active + 1).padStart(2, "0")}
           </p>
 
@@ -149,6 +149,7 @@ export default function OfferingCards({ id, label, items, swipe = false }: Offer
           </article>
         ))}
       </div>
+      {swipe && <SliderDots {...slider} label={label} />}
     </div>
   );
 }

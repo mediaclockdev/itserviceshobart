@@ -111,7 +111,7 @@ export const crossPlatformAppDevelopment = {
       { title: "Databases", icon: "database", tools: ["PostgreSQL", "MySQL", "MongoDB", "Firebase"] },
       { title: "Deployment", icon: "aws", tools: ["AWS", "Google Cloud", "App Store Connect", "Google Play Console"] },
       { title: "Integration", icon: "plug", tools: ["Stripe", "Apple Pay and Google Pay", "Firebase notifications", "Google Maps"] },
-      { title: "IoT", icon: "microchip", tools: ["Bluetooth Low Energy", "MQTT", "smart device and sensor connections"] },
+      { title: "IoT", icon: "microchip", tools: ["Bluetooth Low Energy", "MQTT", "Smart device and sensor connections"] },
     ],
   } satisfies Page["stack"],
 
@@ -175,7 +175,7 @@ export const crossPlatformAppDevelopment = {
     },
     {
       q: "Is a cross-platform app as good as a native app?",
-      a: "For most business apps, yes. Modern frameworks like Flutter and React Native deliver smooth, near-native performance. Only a small share of projects, usually those with heavy graphics or specialized hardware needs, benefit from going fully native.",
+      a: "For most business apps, yes. Modern frameworks like Flutter and React Native deliver smooth, near-native performance. Only a small share of projects, usually those with heavy graphics or specialised hardware needs, benefit from going fully native.",
     },
     {
       q: "Should I choose Flutter or React Native?",

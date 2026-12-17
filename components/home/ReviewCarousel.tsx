@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, type PointerEvent } from "react";
 import { reviews } from "@/content/home";
 import { cn } from "@/lib/cn";
+import { ArrowIcon } from "@/components/ui/icons";
 
 const AVATAR_COLOURS = ["bg-[#7b5aa6]", "bg-[#3f7a6a]", "bg-[#55709c]", "bg-[#a0623f]", "bg-[#5b6b7a]", "bg-[#8a4f6d]"];
 
@@ -29,8 +30,12 @@ export default function ReviewCarousel() {
   // drifts, as it would pull each frame back. Eases to a stop while hovered, touched or focused, and eases back
   // up after; off with reduced motion.
   const paused = useRef(false);
+  // Distance still to travel from an arrow press; the drift loop eases through it.
+  const nudge = useRef(0);
+  const animated = useRef(false);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    animated.current = true;
     const list = listRef.current!;
     const SPEED = 40; // pixels per second
     let frame = 0;
@@ -43,11 +48,14 @@ export default function ReviewCarousel() {
       // Someone scrolled by hand: carry on from where they left it.
       if (Math.abs(list.scrollLeft - pos) > 2) pos = list.scrollLeft;
       speed += ((paused.current ? 0 : SPEED) - speed) * Math.min(1, dt * 4);
-      if (speed > 0.5) {
+      const step = nudge.current * Math.min(1, dt * 8);
+      nudge.current = Math.abs(nudge.current - step) < 0.5 ? 0 : nudge.current - step;
+      if (speed > 0.5 || step) {
         list.style.scrollSnapType = "none";
-        pos += speed * dt;
+        pos += speed * dt + step;
         const loop = loopWidth(list);
         if (pos >= loop) pos -= loop;
+        if (pos < 0) pos += loop;
         list.scrollLeft = pos;
       }
       frame = requestAnimationFrame(tick);
@@ -62,6 +70,14 @@ export default function ReviewCarousel() {
     listRef.current?.style.removeProperty("scroll-snap-type");
   };
   const resume = () => (paused.current = false);
+
+  // One card back or forward. Through the drift loop when it runs, so the two don't fight; otherwise a plain scroll.
+  const move = (direction: 1 | -1) => {
+    const list = listRef.current!;
+    const card = (list.children[1] as HTMLElement).offsetLeft - (list.children[0] as HTMLElement).offsetLeft;
+    if (animated.current) nudge.current += direction * card;
+    else list.scrollBy({ left: direction * card, behavior: "smooth" });
+  };
 
   // Mouse drag, as touch and trackpads already scroll. Snapping is paused while dragging, then picks the nearest card.
   const drag = useRef<{ x: number; left: number } | null>(null);
@@ -128,6 +144,19 @@ export default function ReviewCarousel() {
         })}
       </ul>
 
+      <div className="mt-4 flex justify-center gap-3">
+        {([[-1, "Previous review"], [1, "Next review"]] as const).map(([direction, label]) => (
+          <button
+            key={label}
+            type="button"
+            onClick={() => move(direction)}
+            aria-label={label}
+            className="grid size-11 place-items-center rounded-full border border-navy/15 bg-white text-navy transition-colors hover:border-orange hover:text-orange"
+          >
+            <ArrowIcon className={cn("size-5", direction < 0 && "rotate-180")} />
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

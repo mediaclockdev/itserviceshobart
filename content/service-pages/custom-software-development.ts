@@ -12,7 +12,7 @@ export const customSoftwareDevelopment = {
 
   hero: {
     title: "Custom Software Development: Software Built Around Your Business",
-    tagline: "Customized software that fits how you work, not the other way round.",
+    tagline: "Customised software that fits how you work, not the other way round",
     description:
       "We build secure, scalable custom software to automate workflows, manage operations and connect your existing tools, backed by local support.",
     form: {
@@ -39,7 +39,7 @@ export const customSoftwareDevelopment = {
       {
         title: "Built Around Your Processes",
         icon: "workflow",
-        tags: ["Customize workflows", "No wasted features"],
+        tags: ["Customise workflows", "No wasted features"],
         description: "Features and workflows match how your team actually works, with no unused extras and no awkward workarounds.",
       },
       {
@@ -173,12 +173,12 @@ export const customSoftwareDevelopment = {
     groups: [
       { title: "Front-End", icon: "layers", tools: ["React", "Next.js", "TypeScript", "HTML", "CSS"] },
       { title: "Back-End", icon: "server", tools: ["Node.js", "Laravel", "PHP", "Python"] },
-      { title: "APIs and Integrations", icon: "plug", tools: ["REST and GraphQL APIs", "webhooks", "third-party integrations"] },
+      { title: "APIs and Integrations", icon: "plug", tools: ["REST and GraphQL APIs", "Webhooks", "Third-party integrations"] },
       { title: "Databases", icon: "database", tools: ["PostgreSQL", "MySQL", "MongoDB", "Redis"] },
       { title: "Mobile", icon: "layers", tools: ["Flutter", "React Native", "Kotlin", "Swift"] },
       { title: "Cloud and Deployment", icon: "aws", tools: ["AWS", "Google Cloud", "Docker", "CI/CD pipelines"] },
-      { title: "Authentication and Security", icon: "microchip", tools: ["role-based access", "single sign-on", "encryption"] },
-      { title: "Automation and Reporting", icon: "server", tools: ["workflow automation", "scheduled jobs", "dashboards and reports"] },
+      { title: "Authentication and Security", icon: "microchip", tools: ["Role-based access", "Single sign-on", "Encryption"] },
+      { title: "Automation and Reporting", icon: "server", tools: ["Workflow automation", "Scheduled jobs", "Dashboards and reports"] },
     ],
   } satisfies Page["stack"],
 
@@ -229,7 +229,7 @@ export const customSoftwareDevelopment = {
         description: "Connect accounting, CRM, payment and other systems, so your data flows without double handling.",
       },
       {
-        title: "Legacy Software Modernization",
+        title: "Legacy Software Modernisation",
         description: "Upgrade or replace outdated systems with secure, modern software that your team can rely on.",
       },
     ],

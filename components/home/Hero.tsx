@@ -22,7 +22,7 @@ export default function Hero({ logos = false }: { logos?: boolean }) {
             We Build the <RotatingWord words={["Software", "Application", "Website"]} /> <br className="max-md:hidden" />
             Your Business Actually Needs
           </h1>
-          <p className={cn("mt-4 text-base font-medium md:text-lg text-white/90", !logos && "max-md:hidden")}>Websites, software and mobile apps that help businesses grow.</p>
+          <p className={cn("mt-4 text-base font-medium md:text-lg text-white/90", !logos && "max-md:hidden")}>Websites, software and mobile apps that help businesses grow</p>
         </div>
         <div className="flex w-full flex-col max-sm:items-center justify-center gap-3 sm:flex-row sm:gap-4">
           <ButtonLink href="/contact-us" variant="ghost" className="max-sm:w-3/5">LET’S TALK</ButtonLink>

@@ -130,21 +130,21 @@ export const webHostingServices: SubServicePageContent = {
     title: "Our Hosting Platforms and Tools",
     description: "We choose dependable hosting technology and set it up properly, so your website runs quickly and safely.",
     groups: [
-      { title: "Hosting Types", icon: "server", tools: ["shared hosting", "WordPress hosting", "VPS", "cloud hosting"] },
+      { title: "Hosting Types", icon: "server", tools: ["Shared hosting", "WordPress hosting", "VPS", "Cloud hosting"] },
       {
         title: "Performance",
         icon: "chart",
-        tools: ["caching", "CDN", "image optimization", "uptime monitoring"],
+        tools: ["Caching", "CDN", "Image optimisation", "Uptime monitoring"],
       },
       {
         title: "Security",
         icon: "microchip",
-        tools: ["SSL certificates", "firewall", "malware scanning", "security updates"],
+        tools: ["SSL certificates", "Firewall", "Malware scanning", "Security updates"],
       },
       {
         title: "Domains and Email",
         icon: "envelope",
-        tools: ["domain registration", "DNS management", "business email", "website backups"],
+        tools: ["Domain registration", "DNS management", "Business email", "Website backups"],
       },
     ],
   },

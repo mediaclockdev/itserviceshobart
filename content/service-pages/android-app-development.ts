@@ -199,7 +199,7 @@ export const androidAppDevelopment = {
         tools: [
           "Bluetooth Low Energy",
           "MQTT",
-          "smart device and sensor connections",
+          "Smart device and sensor connections",
         ],
       },
     ],

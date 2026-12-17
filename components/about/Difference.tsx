@@ -9,7 +9,7 @@ export default function Difference() {
       <div className="shell-content">
         <SectionHeading
           layout="split"
-          title="What makes us different"
+          title="What Makes Us Different"
           description="Discover what sets IT Services Hobart apart through local understanding, practical innovation and a commitment to dependable results."
         />
         <StatCards />

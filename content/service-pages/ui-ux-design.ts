@@ -12,7 +12,7 @@ export const uiUxDesign = {
 
   hero: {
     title: "UI/UX Design: Interfaces People Love to Use",
-    tagline: "Research-led design that makes your app or website easy to use and hard to forget.",
+    tagline: "Research-led design that makes your app or website easy to use and hard to forget",
     description:
       "We design user-friendly websites, web applications and mobile apps for Hobart and Tasmanian businesses. Every screen is shaped by real user needs and your business goals and tested with prototypes before development begins. Delivered by a local team, you can meet in person.",
     form: {
@@ -57,7 +57,7 @@ export const uiUxDesign = {
         title: "A Stronger Brand",
         icon: "palette",
         tags: ["Consistent look", "Brand trust"],
-        description: "Consistent colors, type and visuals make your business look professional and build trust at first glance.",
+        description: "Consistent colours, type and visuals make your business look professional and build trust at first glance.",
       },
       {
         title: "Accessible to Everyone",
@@ -70,7 +70,7 @@ export const uiUxDesign = {
         title: "Ready for Development",
         icon: "code",
         tags: ["Design system", "Smooth handover"],
-        description: "Organized files, design systems and clear handover notes let developers build exactly what was approved.",
+        description: "Organised files, design systems and clear handover notes let developers build exactly what was approved.",
       },
     ],
   } satisfies Page["services"],
@@ -96,7 +96,7 @@ export const uiUxDesign = {
       {
         title: "Map the Journey",
         label: "Plan the flow",
-        heading: "Organize Before You Design",
+        heading: "Organise Before You Design",
         description:
           "We map user journeys, page structure and key tasks before drawing a single screen. A clear flow makes the final design simpler, and the product is easier to use.",
       },
@@ -153,7 +153,7 @@ export const uiUxDesign = {
       },
       {
         title: "Visual UI Design",
-        description: "We apply your brand to create polished screens, with consistent colors, typography, and components.",
+        description: "We apply your brand to create polished screens, with consistent colours, typography, and components.",
         image: { src: "/assets/images/shared/process/design-development.webp", alt: "Two people working on designs across several monitors" },
       },
       {
@@ -163,7 +163,7 @@ export const uiUxDesign = {
       },
       {
         title: "Handover and Support",
-        description: "We deliver organized design files and a design system and support your developers as the product is built.",
+        description: "We deliver organised design files and a design system and support your developers as the product is built.",
         image: { src: "/assets/images/shared/process/launch-support-maintenance.webp", alt: "Team supporting developers through the build" },
       },
     ],
@@ -175,12 +175,12 @@ export const uiUxDesign = {
     groups: [
       { title: "Design and Prototyping", icon: "layers", tools: ["Figma", "Adobe XD"] },
       { title: "Graphics and Branding", icon: "layers", tools: ["Adobe Photoshop", "Illustrator"] },
-      { title: "Research and Testing", icon: "microchip", tools: ["user interviews", "usability testing", "heatmaps"] },
-      { title: "Planning and Flow", icon: "plug", tools: ["user journey maps", "sitemaps", "wireframes"] },
-      { title: "Design Systems", icon: "database", tools: ["reusable components", "style guides", "brand libraries"] },
-      { title: "Accessibility", icon: "microchip", tools: ["WCAG guidelines", "color contrast checks"] },
+      { title: "Research and Testing", icon: "microchip", tools: ["User interviews", "Usability testing", "Heatmaps"] },
+      { title: "Planning and Flow", icon: "plug", tools: ["User journey maps", "Sitemaps", "Wireframes"] },
+      { title: "Design Systems", icon: "database", tools: ["Reusable components", "Style guides", "Brand libraries"] },
+      { title: "Accessibility", icon: "microchip", tools: ["WCAG guidelines", "Colour contrast checks"] },
       { title: "Mobile Design", icon: "server", tools: ["iOS Human Interface Guidelines", "Material Design"] },
-      { title: "Handover", icon: "aws", tools: ["developer specs", "asset exports", "design documentation"] },
+      { title: "Handover", icon: "aws", tools: ["Developer specs", "Asset exports", "Design documentation"] },
     ],
   } satisfies Page["stack"],
 
@@ -249,7 +249,7 @@ export const uiUxDesign = {
     },
     {
       q: "Will you hand over the designs to my developers?",
-      a: "Yes. We deliver organized design files, a style guide and developer specs, and our own team can build the finished design if you prefer.",
+      a: "Yes. We deliver organised design files, a style guide and developer specs, and our own team can build the finished design if you prefer.",
     },
   ] satisfies Faq[],
 

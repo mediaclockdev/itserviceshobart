@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, type ComponentProps, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentProps, type RefObject } from "react";
+import { cn } from "@/lib/cn";
 
 const DELAY = 4000; // ms between cards
 const SLIDE = 1500; // ms for the smooth scroll to finish
@@ -12,6 +13,32 @@ const SLIDE = 1500; // ms for the smooth scroll to finish
  * reduced motion, while touched or hovered, or while off screen.
  */
 export function useAutoAdvance(ref: RefObject<HTMLElement | null>) {
+  // Which card (in its original order) sits at the row's left edge, for the dots.
+  const [active, setActive] = useState(0);
+  const [count, setCount] = useState(0);
+  const original = useRef<Element[]>([]);
+  useEffect(() => {
+    const row = ref.current;
+    if (!row) return;
+    original.current = [...row.children];
+    setCount(original.current.length);
+    const onScroll = () => {
+      const left = row.getBoundingClientRect().left;
+      let best = row.children[0];
+      for (const card of row.children) {
+        if (Math.abs(card.getBoundingClientRect().left - left) < Math.abs(best.getBoundingClientRect().left - left)) best = card;
+      }
+      setActive(Math.max(0, original.current.indexOf(best)));
+    };
+    row.addEventListener("scroll", onScroll, { passive: true });
+    return () => row.removeEventListener("scroll", onScroll);
+  }, [ref]);
+  const goTo = useCallback((i: number) => {
+    const row = ref.current;
+    const card = original.current[i] as HTMLElement | undefined;
+    if (row && card) row.scrollTo({ left: card.offsetLeft - (row.children[0] as HTMLElement).offsetLeft, behavior: "smooth" });
+  }, [ref]);
+
   useEffect(() => {
     const row = ref.current;
     if (!row || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -70,11 +97,44 @@ export function useAutoAdvance(ref: RefObject<HTMLElement | null>) {
       events.forEach(([name, fn]) => row.removeEventListener(name, fn));
     };
   }, [ref]);
+
+  return { active, goTo, count };
+}
+
+/** Dots under a phone swipe row: show which card is in view and jump to one. Hidden from md up, where the row is a grid. */
+export function SliderDots({ count, active, goTo, label, dark = false }: { count: number; active: number; goTo: (i: number) => void; label: string; dark?: boolean }) {
+  if (count < 2) return null;
+  return (
+    <div className="mt-5 flex justify-center gap-1 md:hidden">
+      {Array.from({ length: count }, (_, i) => (
+        <button
+          key={i}
+          type="button"
+          onClick={() => goTo(i)}
+          aria-label={`${label} ${i + 1} of ${count}`}
+          aria-current={i === active || undefined}
+          className="grid size-6 place-items-center"
+        >
+          <span
+            className={cn(
+              "block h-2 rounded-full transition-all duration-300",
+              i === active ? "w-6 bg-orange" : cn("w-2", dark ? "bg-white/35" : "bg-navy/20"),
+            )}
+          />
+        </button>
+      ))}
+    </div>
+  );
 }
 
 /** A div that auto-advances, for rows rendered by server components. */
-export default function AutoAdvance(props: ComponentProps<"div">) {
+export default function AutoAdvance({ dotsLabel, dark, ...props }: ComponentProps<"div"> & { dotsLabel: string; dark?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
-  useAutoAdvance(ref);
-  return <div ref={ref} {...props} />;
+  const slider = useAutoAdvance(ref);
+  return (
+    <>
+      <div ref={ref} {...props} />
+      <SliderDots {...slider} label={dotsLabel} dark={dark} />
+    </>
+  );
 }

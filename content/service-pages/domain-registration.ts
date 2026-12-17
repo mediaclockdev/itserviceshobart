@@ -136,13 +136,13 @@ export const domainRegistration: SubServicePageContent = {
       {
         title: "DNS Management",
         icon: "share",
-        tools: ["DNS record changes", "redirects", "subdomains", "domain forwarding"],
+        tools: ["DNS record changes", "Redirects", "Subdomains", "Domain forwarding"],
       },
-      { title: "Security", icon: "microchip", tools: ["domain lock", "account access controls", "SSL certificates"] },
+      { title: "Security", icon: "microchip", tools: ["Domain lock", "Account access controls", "SSL certificates"] },
       {
         title: "Connected Services",
         icon: "plug",
-        tools: ["website hosting", "business email", "website setup", "domain transfers"],
+        tools: ["Website hosting", "Business email", "Website setup", "Domain transfers"],
       },
     ],
   },

@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/about-us",
     "/our-work",
     "/contact-us",
+    "/privacy-policy",
     "/cross-platform-app-development-hobart",
     "/ios-app-development-hobart",
     "/android-app-development-hobart",

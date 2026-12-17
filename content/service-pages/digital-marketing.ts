@@ -13,7 +13,7 @@ export const digitalMarketing: ServicePageContent = {
   },
 
   hero: {
-    tagline: "Local, data-driven marketing that brings Tasmanian businesses more customers.",
+    tagline: "Local, data-driven marketing that brings Tasmanian businesses more customers",
     description:
       "We plan and run SEO, Google Ads, and social media marketing for businesses, then report on the numbers that matter for leads, conversions and return on spend.",
     form: {
@@ -26,7 +26,7 @@ export const digitalMarketing: ServicePageContent = {
   overview: {
     eyebrow: "Why Choose IT Services Hobart",
     title: "Why Businesses Choose IT Services Hobart",
-    description: "We focus on measurable growth with campaigns customize to your brand, audience and budget.",
+    description: "We focus on measurable growth with campaigns customised to your brand, audience and budget.",
     image: {
       src: "/assets/images/shared/stats/hobart-waterfront.webp",
       alt: "Hobart waterfront",
@@ -63,7 +63,7 @@ export const digitalMarketing: ServicePageContent = {
     // TODO: swap in dedicated images for each service.
     items: [
       {
-        title: "Search Engine Optimization (SEO)",
+        title: "Search Engine Optimisation (SEO)",
         image: {
           src: "/assets/images/services/digital-marketing/cover.webp",
           alt: "Digital marketing dashboard on a desktop screen and smartphone",
@@ -107,7 +107,7 @@ export const digitalMarketing: ServicePageContent = {
       "Every campaign is built around your goals and budget. Choose the service that fits where your business is today.",
     items: [
       {
-        title: "Search Engine Optimization",
+        title: "Search Engine Optimisation",
         icon: "search",
         tags: ["Local SEO", "Keywords", "Technical"],
         description: "Be found by customers searching for your services in Hobart and across Tasmania.",
@@ -137,7 +137,7 @@ export const digitalMarketing: ServicePageContent = {
         description: "Nurture leads and brings customers back with campaigns that arrive at the right time.",
       },
       {
-        title: "Conversion Optimization",
+        title: "Conversion Optimisation",
         icon: "funnel",
         tags: ["UX", "Calls to action", "A/B testing"],
         description: "Turn more of your existing visitors into enquiries and sales.",
@@ -156,7 +156,7 @@ export const digitalMarketing: ServicePageContent = {
       {
         title: "If you're not showing up on Google",
         description:
-          "We audit your website, rankings, and Google Business Profile, then give you a clear, prioritized plan to improve local visibility.",
+          "We audit your website, rankings, and Google Business Profile, then give you a clear, prioritised plan to improve local visibility.",
       },
       {
         title: "If you're spending on ads without results",
@@ -179,7 +179,7 @@ export const digitalMarketing: ServicePageContent = {
         "Plain-English updates, with no jargon and no surprises",
         "A clear roadmap from day one",
         "No budget wasted on unproven tactics",
-        "Ongoing optimization for better results",
+        "Ongoing optimisation for better results",
         "Detailed monthly performance reports",
       ],
     },
@@ -216,7 +216,7 @@ export const digitalMarketing: ServicePageContent = {
         image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out a strategy" },
       },
       {
-        title: "Execution and Optimization",
+        title: "Execution and Optimisation",
         description: "We launch your campaigns and keep improving them with live data, to lift reach, clicks and conversions.",
         image: { src: "/assets/images/shared/process/design-development.webp", alt: "Two people working on campaign content across several monitors" },
       },
@@ -255,7 +255,7 @@ export const digitalMarketing: ServicePageContent = {
     },
     {
       q: "How much does digital marketing cost in Hobart?",
-      a: "It depends on your goals, competition, and the channels you choose. We offer flexible packages for startups, small businesses, and established organizations, and we give you a clear proposal after an initial conversation.",
+      a: "It depends on your goals, competition, and the channels you choose. We offer flexible packages for startups, small businesses, and established organisations, and we give you a clear proposal after an initial conversation.",
     },
     {
       q: "Should I choose SEO or Google Ads?",
@@ -263,7 +263,7 @@ export const digitalMarketing: ServicePageContent = {
     },
     {
       q: "Which industries do you work with?",
-      a: "We work with local businesses and professional organizations across Tasmania and Australia, including services, retail, health, education and property.",
+      a: "We work with local businesses and professional organisations across Tasmania and Australia, including services, retail, health, education and property.",
     },
     {
       q: "Will I get reports?",
