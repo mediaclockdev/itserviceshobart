@@ -29,7 +29,14 @@ export default function Footer() {
       <div className="relative z-10 mx-auto grid w-full max-w-[1260px] grid-cols-2 gap-x-4 gap-y-8 pb-8 md:grid-cols-[1.2fr_1fr_1fr] md:gap-[46px_38px] md:pb-[54px] lg:grid-cols-[1.2fr_.8fr_1fr_1fr_1fr_1fr] lg:gap-[38px]">
         <div className="col-span-full md:col-span-1 md:row-span-2 lg:row-span-1">
           <h3 className="heading-label lg:min-h-[2lh]">Office</h3>
-          <p>111 Macquarie St, Hobart TAS 7000, Australia</p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=111+Macquarie+St,+Hobart+TAS+7000,+Australia"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-orange"
+          >
+            111 Macquarie St, Hobart TAS 7000, Australia
+          </a>
           <Image
             src="/assets/images/shared/brand/logo-it-services-hobart.webp"
             alt="IT Services Hobart"
