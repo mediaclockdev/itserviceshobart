@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowIcon, ChevronIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/icons";
 import { navLinks, serviceCategories } from "@/content/navigation";
@@ -12,7 +13,33 @@ import MobileMenu from "./MobileMenu";
 
 export default function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
+
+  // Transparent over a dark hero at the top of the page (heroes that start behind the header use
+  // -mt-header); solid once scrolled, or on pages that start with a light section.
+  const pathname = usePathname();
+  const [solid, setSolid] = useState(true);
+  // Slides away while scrolling down and comes back on any scroll up.
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+  useEffect(() => {
+    lastY.current = scrollY;
+    const update = () => {
+      const y = scrollY;
+      const delta = y - lastY.current;
+      if (Math.abs(delta) > 4) {
+        // Stays put near the top, where it never covers anything it shouldn't.
+        setHidden(delta > 0 && y > 120);
+        lastY.current = y;
+      }
+      const hero = document.querySelector("main .-mt-header");
+      setSolid(scrollY > 8 || !hero || hero.getBoundingClientRect().top > 0);
+    };
+    update();
+    addEventListener("scroll", update, { passive: true });
+    return () => removeEventListener("scroll", update);
+  }, [pathname]);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const away = hidden && !megaOpen && !mobileOpen;
   const [active, setActive] = useState(serviceCategories[0]);
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -47,7 +74,10 @@ export default function Header() {
   return (
     // Only the nav is positioned: a hero using `relative -mt-header` covers the
     // header background while the nav stays on top.
-    <header className="sticky top-0 z-50 bg-charcoal text-white">
+    <header
+      // Moved with `top`, not a transform: a transform would break the mobile menu's fixed full-screen layer inside it.
+      style={{ top: away ? "calc(-1 * var(--header-height))" : 0 }}
+      className={cn("sticky z-50 text-white transition-[top,background-color,box-shadow] duration-300 motion-reduce:transition-none", solid || megaOpen ? cn("bg-charcoal", !away && "shadow-[0_6px_24px_rgb(0_0_0/.25)]") : "bg-transparent")}>
       {/* Dims the page behind the open mega menu. */}
       {megaOpen && (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 hidden bg-[rgb(5_10_14/.76)] lg:block" />

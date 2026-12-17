@@ -329,16 +329,6 @@ body {
 
 /* ---- Page heroes & cards ---- */
 
-/* Big hero title (e.g. "Let's Talk") */
-@utility heading-display {
-  font-size: 58px;
-  line-height: 0.92;
-  font-weight: 500;
-  letter-spacing: -3.7px;
-  @media (width >= 48rem) { font-size: 96px; letter-spacing: -5px; }
-  @media (width >= 64rem) { font-size: 128px; letter-spacing: -7px; }
-}
-
 /* Card / item title */
 @utility heading-card {
   font-size: 26px;

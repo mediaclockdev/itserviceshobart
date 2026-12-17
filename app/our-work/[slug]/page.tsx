@@ -61,7 +61,7 @@ async function CaseStudyDetails({ params }: Pick<PageProps<"/our-work/[slug]">, 
           <div className="mt-8 grid items-center gap-10 md:grid-cols-[1.55fr_1fr] md:gap-16">
             <Reveal>
               <p className="eyebrow text-orange">{project.category}</p>
-              <h1 className="heading-display mt-4">{study.name}</h1>
+              <h1 className="heading-hero mt-4">{study.name}</h1>
               <p className="body-text mt-5 max-w-xl text-slate">{study.intro}</p>
               <dl className="mt-8 grid max-w-xl grid-cols-2 gap-x-7 gap-y-5">
                 {study.meta.map(([label, value]) => (

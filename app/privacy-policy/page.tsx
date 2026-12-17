@@ -315,7 +315,7 @@ export default function PrivacyPolicyPage() {
       <section className="relative -mt-header overflow-hidden bg-charcoal pt-header pb-(--section-radius) text-white">
         <div className="shell relative py-10 md:py-14">
           <p className="eyebrow text-orange">Your Privacy Matters</p>
-          <h1 className="heading-display">
+          <h1 className="heading-hero">
             Privacy <span className="text-orange">Policy</span>
           </h1>
           <p className="lead mt-6 max-w-3xl text-white/90">

@@ -6,6 +6,7 @@ import { serviceHref } from "@/content/services";
 import { site } from "@/content/site";
 import {
   MailIcon,
+  MapPinIcon,
   FacebookIcon,
   GoogleIcon,
   InstagramIcon,
@@ -43,16 +44,7 @@ export default function Footer() {
     <footer className="contour-bg bg-charcoal px-4 pt-12 text-white md:px-[7vw] md:pt-16">
       <div className="relative z-10 mx-auto grid w-full max-w-[1260px] grid-cols-2 gap-x-4 gap-y-8 pb-8 md:grid-cols-[1.2fr_1fr_1fr] md:gap-[46px_38px] md:pb-[54px] lg:grid-cols-[1.2fr_.8fr_1fr_1fr_1fr_1fr] lg:gap-[38px]">
         <div className="col-span-full md:col-span-1 md:row-span-2 lg:row-span-1">
-          <h3 className="heading-label lg:min-h-[2lh]">Office</h3>
-          <a
-            href="https://maps.app.goo.gl/2VPFcyhDphEnrbUA8"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block hover:text-orange"
-          >
-            111 Macquarie St, Hobart TAS 7000, Australia
-          </a>
-          <HomeLink aria-label={`${site.name} home`} className="my-5 block w-fit">
+          <HomeLink aria-label={`${site.name} home`} className="mb-6 block w-fit">
             <Image
               src="/assets/images/shared/brand/logo-it-services-hobart.webp"
               alt="IT Services Hobart"
@@ -61,6 +53,16 @@ export default function Footer() {
               className="h-auto w-[168px]"
             />
           </HomeLink>
+          <h3 className="heading-label">Office</h3>
+          <a
+            href="https://maps.app.goo.gl/2VPFcyhDphEnrbUA8"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mb-5 flex items-start gap-2 text-base leading-[1.65] hover:text-orange lg:mb-3"
+          >
+            <MapPinIcon className="mt-[3px] size-5 shrink-0 text-orange" />
+            111 Macquarie St, Hobart TAS 7000, Australia
+          </a>
           <a
             href={site.phone.href}
             className="flex items-center gap-2 py-[11px] text-base leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"

@@ -44,7 +44,7 @@ export default function ContactPage() {
       <section className="relative -mt-header overflow-hidden bg-charcoal pt-header pb-(--section-radius) text-white">
         <HeroImage />
         <div className="shell relative flex min-h-[400px] flex-col items-start justify-center py-10">
-          <h1 className="heading-display">Let’s Talk</h1>
+          <h1 className="heading-hero">Let’s Talk</h1>
           <span aria-hidden className="mt-8 block h-px w-28 bg-linear-to-r from-white/60 to-transparent" />
           <div className="mt-10 flex items-center gap-8">
             <ButtonLink href="#contact-form" variant="ghost">LET’S TALK</ButtonLink>

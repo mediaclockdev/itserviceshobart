@@ -77,7 +77,7 @@ export const digitalMarketing: ServicePageContent = {
       {
         title: "Google Ads and PPC",
         image: {
-          src: "/assets/images/shared/stats/industry-experience.webp",
+          src: "/assets/images/services/digital-marketing/google-ads-ppc.webp",
           alt: "Marketer reviewing campaign charts across two monitors",
         },
         paragraphs: [
