@@ -128,13 +128,14 @@ export function SliderDots({ count, active, goTo, label, dark = false }: { count
 }
 
 /** A div that auto-advances, for rows rendered by server components. */
-export default function AutoAdvance({ dotsLabel, dark, ...props }: ComponentProps<"div"> & { dotsLabel: string; dark?: boolean }) {
+/** Dots show only with `dotsLabel`: leave it out where the cards stack instead of swiping. */
+export default function AutoAdvance({ dotsLabel, dark, ...props }: ComponentProps<"div"> & { dotsLabel?: string; dark?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const slider = useAutoAdvance(ref);
   return (
     <>
       <div ref={ref} {...props} />
-      <SliderDots {...slider} label={dotsLabel} dark={dark} />
+      {dotsLabel && <SliderDots {...slider} label={dotsLabel} dark={dark} />}
     </>
   );
 }

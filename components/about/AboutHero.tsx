@@ -6,7 +6,7 @@ import { ArrowIcon } from "@/components/ui/icons";
 export default function AboutHero() {
   return (
     <section className="relative -mt-header overflow-hidden bg-charcoal pt-header pb-(--section-radius) text-white">
-      <HeroImage />
+      <HeroImage mobileSrc="/assets/images/shared/team/team-hobart-mobile.webp" />
 
       <div className="shell relative flex min-h-[400px] flex-col items-start justify-center py-10">
         <h1 className="heading-hero">About Us</h1>

@@ -19,7 +19,7 @@ export default function ProjectGrid({ projects, showCategory = true, light = fal
   const three = projects.length === 3;
   return (
     <AutoAdvance
-      dotsLabel="Project"
+      dotsLabel={swipe ? "Project" : undefined}
       dark={!light}
       className={cn(
         "grid gap-10",
