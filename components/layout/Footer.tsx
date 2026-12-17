@@ -46,7 +46,7 @@ export default function Footer() {
             href="https://maps.app.goo.gl/2VPFcyhDphEnrbUA8"
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-orange"
+            className="block hover:text-orange"
           >
             111 Macquarie St, Hobart TAS 7000, Australia
           </a>
