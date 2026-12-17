@@ -24,7 +24,7 @@ export const roadmap: RoadmapStep[] = [
     description:
       "We plan the user journeys, information structure, technology, integrations, hosting and realistic delivery milestones.",
     image: {
-      src: "/assets/images/shared/process/strategy-architecture.jpg",
+      src: "/assets/images/shared/process/strategy-architecture.webp",
       alt: "Strategy and Architecture workshop mapping user journeys, technology integrations and delivery milestones",
     },
   },
@@ -42,7 +42,7 @@ export const roadmap: RoadmapStep[] = [
     description:
       "We test functionality, responsiveness, accessibility, performance, security, integrations and the key user journeys.",
     image: {
-      src: "/assets/images/shared/process/testing-quality-assurance.jpg",
+      src: "/assets/images/shared/process/testing-quality-assurance.webp",
       alt: "Testing and Quality Assurance workspace with automated testing, code review and monitoring dashboards",
     },
   },
@@ -51,13 +51,12 @@ export const roadmap: RoadmapStep[] = [
     description:
       "We deploy the solution, monitor the live environment and provide updates, backups, maintenance and ongoing improvements.",
     image: {
-      src: "/assets/images/shared/process/launch-support-maintenance.jpg",
+      src: "/assets/images/shared/process/launch-support-maintenance.webp",
       alt: "Launch and ongoing support workspace reviewing a live digital solution across screens",
     },
   },
 ];
 
-// TODO: replace the placeholder reviews with real Google reviews.
 /** `placeholder` marks a sample card; it shows a badge and "Example only". `image` is an optional client photo. */
 export const reviews: {
   name: string;
@@ -76,28 +75,24 @@ export const reviews: {
     text: "IT Services Hobart developed a mobile application for our business. The people are great, with amazing skills in mobile application development and website design. Communication is always refreshing, and delivery has always exceeded our expectations.",
   },
   {
-    name: "Client review",
-    placeholder: true,
-    date: "12/05/2026",
-    text: "Professional, responsive and easy to work with. The final result was clean, intuitive and aligned with what we were looking for.",
+    name: "Oliver Smith",
+    text: "Had a great experience with IT Service Hobart! The team was professional, friendly, and knowledgeable. They understood our requirements, provided clear guidance, and delivered excellent service. Highly recommended for reliable IT support and digital solutions!",
   },
   {
-    name: "Client review",
-    placeholder: true,
-    date: "28/04/2026",
-    text: "Clear advice, fair pricing and a finished product our customers enjoy using. We would happily work with the team again.",
+    name: "Liam Cooper",
+    text: "the team was professional, knowledgeable, and always ready to help. They understood our requirements, provided effective solutions, and ensured everything was handled smoothly. Excellent customer service and reliable IT support. Highly recommended!",
   },
   {
-    name: "Client review",
-    placeholder: true,
-    date: "15/03/2026",
-    text: "They took the time to understand our business and delivered exactly what we needed, on time and on budget.",
+    name: "Noah Jones",
+    text: "IT Service Hobart has been fantastic to work with. Their prompt response, attention to detail, and practical approach made the entire experience stress-free. It’s great to work with a team that genuinely cares about delivering quality service and keeping things running efficiently. Would definitely recommend them to anyone looking for dependable services!",
   },
   {
-    name: "Client review",
-    placeholder: true,
-    date: "02/02/2026",
-    text: "Friendly local team with real technical depth. Support after launch has been quick and reliable.",
+    name: "Jack Smith",
+    text: "We had a great experience with IT Services Hobart. The team was professional, approachable and took the time to understand our requirements. Their clear communication and willingness to listen to feedback made the entire process smooth and straightforward. Highly recommend them to businesses looking for reliable IT and digital services.",
+  },
+  {
+    name: "Chris Tucker",
+    text: "Wonderful experience working with IT Services Hobart. The team was friendly, responsive and genuinely attentive to our business needs. Their clear guidance and excellent customer service made the entire process hassle-free. Highly recommended!",
   },
 ];
 
@@ -117,7 +112,7 @@ export const audiences: Audience[] = [
     title: "Local Small Businesses",
     tagline: "Make everyday technology easier",
     image: {
-      src: "/assets/images/shared/blog/mobile-app-benefits-hobart.png",
+      src: "/assets/images/shared/blog/mobile-app-benefits-hobart.webp",
       alt: "Customer using a mobile app in a Hobart cafe",
     },
   },
@@ -133,7 +128,7 @@ export const audiences: Audience[] = [
     title: "Established Organisations",
     tagline: "Modernise without disrupting operations",
     image: {
-      src: "/assets/images/shared/process/strategy-architecture.jpg",
+      src: "/assets/images/shared/process/strategy-architecture.webp",
       alt: "Team mapping out a system's structure",
     },
   },
@@ -157,7 +152,7 @@ export const posts: {
     date: "2026-11-18",
     href: "/#blog-insights",
     image: {
-      src: "/assets/images/shared/blog/mobile-app-benefits-hobart.png",
+      src: "/assets/images/shared/blog/mobile-app-benefits-hobart.webp",
       alt: "Mobile application used inside a waterfront cafe",
     },
   },
@@ -169,7 +164,7 @@ export const posts: {
     date: "2026-11-12",
     href: "/#blog-insights",
     image: {
-      src: "/assets/images/shared/blog/web-application-development-hobart.png",
+      src: "/assets/images/shared/blog/web-application-development-hobart.webp",
       alt: "Collaborative review of a responsive Hobart digital product",
     },
   },
@@ -181,7 +176,7 @@ export const posts: {
     date: "2026-11-05",
     href: "/#blog-insights",
     image: {
-      src: "/assets/images/shared/blog/app-development-customer-engagement.png",
+      src: "/assets/images/shared/blog/app-development-customer-engagement.webp",
       alt: "UX designer mapping mobile application flows on a glass wall",
     },
   },

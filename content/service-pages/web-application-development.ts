@@ -149,13 +149,13 @@ export const webApplicationDevelopment = {
         title: "Strategy and Architecture",
         description:
           "We plan the system, database, security and integrations, so the application is stable now and scalable later.",
-        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out an application's architecture" },
+        image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out an application's architecture" },
       },
       {
         title: "UX/UI Design",
         description:
           "We turn workflows into wireframes and interactive prototypes that you can click through and approve before development starts.",
-        image: { src: "/assets/images/shared/blog/app-development-customer-engagement.png", alt: "Designer arranging wireframes on a glass wall" },
+        image: { src: "/assets/images/shared/blog/app-development-customer-engagement.webp", alt: "Designer arranging wireframes on a glass wall" },
       },
       {
         title: "Agile Development",
@@ -167,13 +167,13 @@ export const webApplicationDevelopment = {
         title: "Testing and Quality Assurance",
         description:
           "We test functionality, speed, security and compatibility across browsers and devices, and check how the app handles real-world loads.",
-        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Developer reviewing test results across several monitors" },
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Developer reviewing test results across several monitors" },
       },
       {
         title: "Launch, Support and Maintenance",
         description:
           "We deploy to secure hosting, train your team where needed and stay on for updates, monitoring and improvements.",
-        image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team supporting an application after launch" },
+        image: { src: "/assets/images/shared/process/launch-support-maintenance.webp", alt: "Team supporting an application after launch" },
       },
     ],
   } satisfies Page["process"],
@@ -197,6 +197,7 @@ export const webApplicationDevelopment = {
     title: "Why Hobart Businesses Choose Us",
     description: "Real people, real accountability, and a team that is a short drive away.",
     image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront" },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Local and Accountable",

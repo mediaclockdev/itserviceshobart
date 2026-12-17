@@ -36,7 +36,7 @@ export const projects: Project[] = [
     description:
       "A mobile shopping experience for discovering fashion drops, browsing collections and purchasing trend-led clothing and accessories.",
     image: {
-      src: "/assets/images/shared/projects/neuworld.png",
+      src: "/assets/images/shared/projects/neuworld.webp",
       alt: "Neuworld fashion shopping mobile application displayed on a smartphone",
     },
     video: "/assets/videos/neuworld-preview.mp4",
@@ -48,7 +48,7 @@ export const projects: Project[] = [
     description:
       "A calm, responsive website for presenting wellbeing services, building trust and helping visitors explore support options.",
     image: {
-      src: "/assets/images/shared/projects/holistic-wellbeing.png",
+      src: "/assets/images/shared/projects/holistic-wellbeing.webp",
       alt: "Holistic wellbeing website displayed on a tablet",
     },
     video: "/assets/videos/holistic-wellbeing-preview.mp4",
@@ -117,7 +117,7 @@ export const projects: Project[] = [
     description:
       "A polished, responsive website showcasing luxury nail artistry, services and bookings.",
     image: {
-      src: "/assets/images/shared/projects/nail-nook.png",
+      src: "/assets/images/shared/projects/nail-nook.webp",
       alt: "Nail Nook luxury nail artistry website displayed on a desktop monitor",
     },
     video: "/assets/videos/nail-nook-preview.mp4",

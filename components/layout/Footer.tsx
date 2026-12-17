@@ -1,53 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
-import { serviceHref, services } from "@/content/services";
+import { serviceCategories } from "@/content/navigation";
+import { serviceHref } from "@/content/services";
 import { site } from "@/content/site";
+import { FacebookIcon, GoogleIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/icons";
 
+const socialIcons = { Facebook: FacebookIcon, Instagram: InstagramIcon, LinkedIn: LinkedInIcon, Google: GoogleIcon };
+
+// Company, then one column per header-menu service group with its services.
 const columns = [
   {
-    title: "About Us",
+    title: "Company",
     links: [
-      ["/about-us", "IT Services Hobart"],
-      ["/#featured-projects", "Featured Projects"],
-      ["/#client-voices", "Client Voices"],
+      ["/about-us", "About Us"],
       ["/our-work", "Our Work"],
-      ["/contact-us", "Contact"],
+      ["/contact-us", "Contact Us"],
     ],
   },
-  {
-    title: "Services",
-    links: services.map((s) => [serviceHref(s.title), s.title]),
-  },
-  {
-    title: "Who We Help",
-    links: [
-      "Startups & New Ventures",
-      "Local Small Businesses",
-      "Growing Service Teams",
-      "Established Organisations",
-    ].map((s) => ["/#who-we-help", s]),
-  },
-  {
-    title: "Project Roadmap",
-    links: [
-      ...[
-        "Discovery & Planning",
-        "Strategy & Architecture",
-        "Design & Development",
-        "Testing & Quality Assurance",
-        "Launch, Support & Maintenance",
-      ].map((s) => ["/#delivery-framework", s]),
-      ["#", "Privacy Policy"],
-    ],
-  },
+  ...serviceCategories.map((c) => ({
+    title: c.label,
+    links: c.services.map(([, title, , href]) => [href ?? serviceHref(title), title]),
+  })),
 ];
 
 export default function Footer() {
   return (
     <footer className="contour-bg bg-charcoal px-4 pt-12 text-white md:px-[7vw] md:pt-16">
-      <div className="relative z-10 mx-auto grid w-full max-w-[1260px] grid-cols-2 gap-x-4 gap-y-8 pb-8 md:grid-cols-[1.2fr_1fr_1fr] md:gap-[46px_38px] md:pb-[54px] lg:grid-cols-[1.25fr_.82fr_1.08fr_1fr_1.05fr] lg:gap-[38px]">
+      <div className="relative z-10 mx-auto grid w-full max-w-[1260px] grid-cols-2 gap-x-4 gap-y-8 pb-8 md:grid-cols-[1.2fr_1fr_1fr] md:gap-[46px_38px] md:pb-[54px] lg:grid-cols-[1.2fr_.8fr_1fr_1fr_1fr_1fr] lg:gap-[38px]">
         <div className="col-span-full md:col-span-1 md:row-span-2 lg:row-span-1">
-          <h3 className="heading-label">Office</h3>
+          <h3 className="heading-label lg:min-h-[2lh]">Office</h3>
           <p>111 Macquarie St, Hobart TAS 7000, Australia</p>
           <Image
             src="/assets/images/shared/brand/logo-it-services-hobart.webp"
@@ -76,11 +57,29 @@ export default function Footer() {
           >
             {site.email.label}
           </a>
+          <div className="mt-4 flex gap-3">
+            {site.social.map(({ label, href }) => {
+              const SocialIcon = socialIcons[label as keyof typeof socialIcons];
+              return (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${site.name} on ${label}`}
+                  className="grid size-10 place-items-center rounded-full border border-white/30 hover:border-orange hover:text-orange"
+                >
+                  <SocialIcon className="size-[18px]" />
+                </a>
+              );
+            })}
+          </div>
         </div>
 
         {columns.map((col) => (
           <div key={col.title}>
-            <h3 className="heading-label max-lg:mb-2">{col.title}</h3>
+            {/* Two lines tall from lg, so every column's links start on the same line. */}
+            <h3 className="heading-label max-lg:mb-2 lg:min-h-[2lh]">{col.title}</h3>
             {col.links.map(([href, label]) => (
               <Link key={label} href={href} className="link-dark">
                 {label}

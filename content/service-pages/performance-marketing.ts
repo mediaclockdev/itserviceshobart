@@ -143,7 +143,7 @@ export const performanceMarketing: SubServicePageContent = {
       {
         title: "Strategy and Tracking",
         description: "We plan channels, budgets, and targets, and set up conversion tracking.",
-        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out a strategy" },
+        image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out a strategy" },
       },
       {
         title: "Campaign Build and Launch",
@@ -153,12 +153,12 @@ export const performanceMarketing: SubServicePageContent = {
       {
         title: "Optimize and Scale",
         description: "We refine bids, keywords, audiences, and ads, then scale out what delivers the best return.",
-        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing performance results across several monitors" },
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Reviewing performance results across several monitors" },
       },
       {
         title: "Reporting and Review",
         description: "Monthly reports show spend, leads, cost per lead and return, with clear next steps.",
-        image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team reviewing results together" },
+        image: { src: "/assets/images/shared/process/launch-support-maintenance.webp", alt: "Team reviewing results together" },
       },
     ],
   },
@@ -179,6 +179,7 @@ export const performanceMarketing: SubServicePageContent = {
     title: "Why Hobart Businesses Choose Us",
     description: "Real people, honest reporting and a team that treats your budget like its own.",
     image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront" },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Results, Not Vanity Metrics",

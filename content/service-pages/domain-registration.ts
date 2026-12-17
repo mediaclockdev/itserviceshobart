@@ -159,7 +159,7 @@ export const domainRegistration: SubServicePageContent = {
       {
         title: "Registration",
         description: "We check eligibility and register your chosen domain in your business name.",
-        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out a plan" },
+        image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out a plan" },
       },
       {
         title: "DNS and Connection",
@@ -169,13 +169,13 @@ export const domainRegistration: SubServicePageContent = {
       {
         title: "Protection and Testing",
         description: "We turn on security settings and test that your website and email respond correctly.",
-        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing test results across several monitors" },
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Reviewing test results across several monitors" },
       },
       {
         title: "Renewal and Support",
         description:
           "We track your renewal dates, handle changes, and stay on hand for questions, transfers, and problems.",
-        image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team supporting a business after setup" },
+        image: { src: "/assets/images/shared/process/launch-support-maintenance.webp", alt: "Team supporting a business after setup" },
       },
     ],
   },
@@ -216,6 +216,7 @@ export const domainRegistration: SubServicePageContent = {
     title: "Why Hobart Businesses Choose Us",
     description: "Real people, honest advice and a team that is a short drive away.",
     image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront" },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Local and Accountable",

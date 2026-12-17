@@ -30,7 +30,7 @@ export const mobileAppDevelopment: ServicePageContent = {
     description:
       "With over 21 million smartphone users in Australia, the demand for mobile applications continues to surge. We believe in building apps that not only look great but also deliver measurable results.",
     image: {
-      src: "/assets/images/shared/blog/mobile-app-benefits-hobart.png",
+      src: "/assets/images/shared/blog/mobile-app-benefits-hobart.webp",
       alt: "Customer using a cafe’s mobile app beside the Hobart waterfront",
     },
     reasons: [
@@ -81,7 +81,7 @@ export const mobileAppDevelopment: ServicePageContent = {
       {
         title: "Android App Development",
         image: {
-          src: "/assets/images/shared/blog/web-application-development-hobart.png",
+          src: "/assets/images/shared/blog/web-application-development-hobart.webp",
           alt: "Two people testing an app on a phone beside a desktop monitor",
         },
         paragraphs: [
@@ -94,7 +94,7 @@ export const mobileAppDevelopment: ServicePageContent = {
       {
         title: "IoT App Development",
         image: {
-          src: "/assets/images/shared/menu/support-maintenance.png",
+          src: "/assets/images/shared/menu/support-maintenance.webp",
           alt: "Phone connecting to a contactless payment terminal",
         },
         paragraphs: [
@@ -250,7 +250,7 @@ export const mobileAppDevelopment: ServicePageContent = {
         description:
           "Our designers create wireframes and UI mockups for Android and iOS, ensuring the app experience is engaging.",
         image: {
-          src: "/assets/images/shared/blog/app-development-customer-engagement.png",
+          src: "/assets/images/shared/blog/app-development-customer-engagement.webp",
           alt: "Designer arranging mobile app wireframes on a glass wall",
         },
       },
@@ -268,7 +268,7 @@ export const mobileAppDevelopment: ServicePageContent = {
         description:
           "Each app undergoes multiple rounds of testing before launch. We publish and provide continuous support post-launch.",
         image: {
-          src: "/assets/images/shared/process/testing-quality-assurance.jpg",
+          src: "/assets/images/shared/process/testing-quality-assurance.webp",
           alt: "Developer reviewing test results across several monitors",
         },
       },

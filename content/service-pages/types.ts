@@ -24,6 +24,8 @@ export type ServicePageContent = {
   };
   overview: SectionIntro & {
     image: ContentImage;
+    /** Shown below md instead of `image`. */
+    mobileImage?: ContentImage;
     reasons: { title: string; description: string }[];
   };
   /** Heading for this service's projects. The section is hidden if there are none. */

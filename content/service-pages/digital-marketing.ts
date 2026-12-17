@@ -31,6 +31,7 @@ export const digitalMarketing: ServicePageContent = {
       src: "/assets/images/shared/stats/hobart-waterfront.webp",
       alt: "Hobart waterfront",
     },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "A Strategy, Not Just a Presence",
@@ -88,7 +89,7 @@ export const digitalMarketing: ServicePageContent = {
       {
         title: "Social Media Marketing",
         image: {
-          src: "/assets/images/shared/blog/app-development-customer-engagement.png",
+          src: "/assets/images/shared/blog/app-development-customer-engagement.webp",
           alt: "Designer arranging content layouts on a glass wall",
         },
         paragraphs: [
@@ -212,7 +213,7 @@ export const digitalMarketing: ServicePageContent = {
       {
         title: "Strategy and Campaign Planning",
         description: "We build a clear plan across SEO, ads, content and social channels, matched to your goals and budget.",
-        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out a strategy" },
+        image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out a strategy" },
       },
       {
         title: "Execution and Optimization",
@@ -223,7 +224,7 @@ export const digitalMarketing: ServicePageContent = {
         title: "Reporting and Continuous Improvement",
         description:
           "Monthly reports show impressions, traffic, conversions, and ROI, so you always know what is working and what we'll do next.",
-        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing performance results across several monitors" },
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Reviewing performance results across several monitors" },
       },
     ],
   },

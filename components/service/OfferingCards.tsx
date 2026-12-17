@@ -1,5 +1,6 @@
 "use client";
 
+import { useAutoAdvance } from "@/components/ui/AutoAdvance";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon } from "@/components/ui/icons";
@@ -18,6 +19,7 @@ type OfferingCardsProps = {
 /** Image cards that scroll past a pinned summary of the current one. Small screens show a plain list. */
 export default function OfferingCards({ id, label, items, swipe = false }: OfferingCardsProps) {
   const cardsRef = useRef<HTMLDivElement>(null);
+  useAutoAdvance(cardsRef);
   const barRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -33,7 +35,8 @@ export default function OfferingCards({ id, label, items, swipe = false }: Offer
       // The active card is the last one whose top has passed a line 40% down the screen, or the first card before any has.
       // Worked out from positions on every scroll, as an IntersectionObserver on a thin line misses fast scrolls.
       let next = 0;
-      Array.from(list.children).forEach((card, i) => {
+      // Only the real cards: the auto-advance loop adds copies after them on small screens.
+      Array.from(list.children).slice(0, items.length).forEach((card, i) => {
         if (card.getBoundingClientRect().top <= line) next = i;
       });
       setActive(next);

@@ -119,11 +119,11 @@ export const crossPlatformAppDevelopment = {
     title: "Our 6-Step Process",
     steps: [
       { title: "Discovery and Scoping", description: "We learn about your business, your customers and your goals, then agree on a realistic first release.", image: { src: "/assets/images/shared/process/discovery-planning.webp", alt: "Team planning a project around a whiteboard" } },
-      { title: "Strategy and Architecture", description: "We choose the right framework and plan how the app, back end and integrations fit together, so it can grow with you.", image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out an app's structure" } },
-      { title: "UX/UI Design", description: "We turn ideas into wireframes and interactive prototypes you can try on your own phone and approve before development starts.", image: { src: "/assets/images/shared/blog/app-development-customer-engagement.png", alt: "Designer arranging mobile app wireframes on a glass wall" } },
+      { title: "Strategy and Architecture", description: "We choose the right framework and plan how the app, back end and integrations fit together, so it can grow with you.", image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out an app's structure" } },
+      { title: "UX/UI Design", description: "We turn ideas into wireframes and interactive prototypes you can try on your own phone and approve before development starts.", image: { src: "/assets/images/shared/blog/app-development-customer-engagement.webp", alt: "Designer arranging mobile app wireframes on a glass wall" } },
       { title: "Agile Development", description: "Work is delivered in short sprints. You see working features regularly, so feedback is built in and problems surface early.", image: { src: "/assets/images/shared/process/design-development.webp", alt: "Two people working on app designs and code across several monitors" } },
-      { title: "Testing and Quality Assurance", description: "We test on real iPhones and Android devices of different sizes and OS versions, checking function, speed and security.", image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Developer reviewing test results across several monitors" } },
-      { title: "Launch, Support and Maintenance", description: "We handle App Store and Google Play submission, then stay on for updates, fixes and improvements as your user base grows.", image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team supporting an app after launch" } },
+      { title: "Testing and Quality Assurance", description: "We test on real iPhones and Android devices of different sizes and OS versions, checking function, speed and security.", image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Developer reviewing test results across several monitors" } },
+      { title: "Launch, Support and Maintenance", description: "We handle App Store and Google Play submission, then stay on for updates, fixes and improvements as your user base grows.", image: { src: "/assets/images/shared/process/launch-support-maintenance.webp", alt: "Team supporting an app after launch" } },
     ],
   } satisfies Page["process"],
 
@@ -146,6 +146,7 @@ export const crossPlatformAppDevelopment = {
       src: "/assets/images/shared/stats/hobart-waterfront.webp",
       alt: "Hobart waterfront",
     },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Local and Accountable",

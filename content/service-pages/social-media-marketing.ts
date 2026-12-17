@@ -140,12 +140,12 @@ export const socialMediaMarketing: SubServicePageContent = {
       {
         title: "Strategy and Calendar",
         description: "We set goals, content themes, and a monthly calendar for your approval.",
-        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out a strategy" },
+        image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out a strategy" },
       },
       {
         title: "Content Creation",
         description: "We design graphics, write captions, and produce short videos in your brand style.",
-        image: { src: "/assets/images/shared/blog/app-development-customer-engagement.png", alt: "Designer arranging content layouts on a glass wall" },
+        image: { src: "/assets/images/shared/blog/app-development-customer-engagement.webp", alt: "Designer arranging content layouts on a glass wall" },
       },
       {
         title: "Publishing and Engagement",
@@ -155,7 +155,7 @@ export const socialMediaMarketing: SubServicePageContent = {
       {
         title: "Reporting and Improvement",
         description: "Monthly reports show what worked and guided next month’s content.",
-        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing performance results across several monitors" },
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Reviewing performance results across several monitors" },
       },
     ],
   },
@@ -176,6 +176,7 @@ export const socialMediaMarketing: SubServicePageContent = {
     title: "Why Hobart Businesses Choose Us",
     description: "Real people, local knowledge, and content that sounds like you.",
     image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront" },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Local and Accountable",

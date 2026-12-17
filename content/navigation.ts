@@ -6,7 +6,7 @@ export const serviceCategories = [
     key: "mobile",
     icon: "/assets/icons/services/mobile-app-development.svg",
     label: "Mobile App Development",
-    visual: { src: "/assets/images/shared/projects/neuworld.png", label: "Mobile App Development" },
+    visual: { src: "/assets/images/shared/projects/neuworld.webp", label: "Mobile App Development" },
     services: [
       ["/assets/icons/services/mobile-app-development.svg", "Mobile App Development", "Custom apps for iPhone and Android"],
       ["/assets/icons/services/cross-platform-app-development.svg", "Cross-Platform App Development", "One app that runs on every phone", "/cross-platform-app-development-hobart"],
@@ -18,7 +18,7 @@ export const serviceCategories = [
     key: "web",
     icon: "/assets/icons/services/web-and-software-development.svg",
     label: "Web & Software Development",
-    visual: { src: "/assets/images/shared/projects/holistic-wellbeing.png", label: "Web & Software Development" },
+    visual: { src: "/assets/images/shared/projects/holistic-wellbeing.webp", label: "Web & Software Development" },
     services: [
       ["/assets/icons/services/website-development.svg", "Website Development", "Fast, scalable business websites", "/website-development-hobart"],
       ["/assets/icons/services/web-application-development.svg", "Web Application Development", "Purpose-built browser-based systems", "/web-application-development-hobart"],
@@ -43,7 +43,7 @@ export const serviceCategories = [
     key: "email",
     icon: "/assets/icons/services/business-email-and-hosting.svg",
     label: "Business Email & Hosting",
-    visual: { src: "/assets/images/shared/menu/support-maintenance.png", label: "Business Email & Hosting" },
+    visual: { src: "/assets/images/shared/menu/support-maintenance.webp", label: "Business Email & Hosting" },
     services: [
       ["/assets/icons/services/business-email-solutions.svg", "Business Email Solutions", "Professional, secure business email", "/business-email-solutions-hobart"],
       ["/assets/icons/services/web-hosting-services.svg", "Web Hosting Services", "Fast, managed and dependable hosting", "/web-hosting-services-hobart"],

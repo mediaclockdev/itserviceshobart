@@ -1,3 +1,4 @@
+import AutoAdvance from "@/components/ui/AutoAdvance";
 import Image from "next/image";
 import { ArrowIcon } from "@/components/ui/icons";
 import Link from "next/link";
@@ -14,11 +15,11 @@ export default function BlogInsights() {
       <div className="shell-content">
         <SectionHeading layout="center" eyebrow="Blogs" eyebrowStyle="pill" title="Insights & Ideas" />
 
-        <div className="flex flex-col gap-10 md:gap-14 max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:flex-row max-md:gap-4 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <AutoAdvance className="flex flex-col gap-10 md:gap-14 max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:flex-row max-md:gap-4 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {posts.map((post) => (
             <PostRow key={post.title} {...post} />
           ))}
-        </div>
+        </AutoAdvance>
 
         <div className="mt-heading text-center">
           {/* TODO: link to the blog page when it exists. */}

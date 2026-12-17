@@ -21,7 +21,7 @@ export const whyUs: { title: string; description: string; image: ContentImage }[
     description:
       "Strong digital work depends on clear communication, shared priorities and a close understanding of how the client’s organisation operates.",
     image: {
-      src: "/assets/images/shared/process/strategy-architecture.jpg",
+      src: "/assets/images/shared/process/strategy-architecture.webp",
       alt: "People in a meeting discussing a project plan on a glass wall",
     },
   },

@@ -160,7 +160,7 @@ export const webHostingServices: SubServicePageContent = {
       {
         title: "Hosting Plan",
         description: "We recommend the right plan and give you a written scope, timeline, and price.",
-        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out a plan" },
+        image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out a plan" },
       },
       {
         title: "Setup and Migration",
@@ -171,12 +171,12 @@ export const webHostingServices: SubServicePageContent = {
         title: "Testing and Go-Live",
         description:
           "We test pages, forms and email before switching over, then go live at a quiet time to avoid disruption.",
-        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing test results across several monitors" },
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Reviewing test results across several monitors" },
       },
       {
         title: "Monitoring and Support",
         description: "We monitor your site, keep it updated, and stay on hand for questions, changes and fixes.",
-        image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team supporting a business after launch" },
+        image: { src: "/assets/images/shared/process/launch-support-maintenance.webp", alt: "Team supporting a business after launch" },
       },
     ],
   },
@@ -216,6 +216,7 @@ export const webHostingServices: SubServicePageContent = {
     title: "Why Hobart Businesses Choose Us",
     description: "Real people, honest advice and a team that is a short drive away.",
     image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront" },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Local and Accountable",

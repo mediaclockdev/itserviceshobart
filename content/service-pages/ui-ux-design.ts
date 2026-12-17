@@ -143,13 +143,13 @@ export const uiUxDesign = {
       {
         title: "Information Architecture",
         description: "We map user journeys, page structure, and navigation, so people can find what they need quickly.",
-        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out user journeys" },
+        image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out user journeys" },
       },
       {
         title: "Wireframing",
         description:
           "We sketch the layout and flow of every key screen in simple form, so you can agree on the structure before visual design begins.",
-        image: { src: "/assets/images/shared/blog/app-development-customer-engagement.png", alt: "Designer arranging wireframes on a glass wall" },
+        image: { src: "/assets/images/shared/blog/app-development-customer-engagement.webp", alt: "Designer arranging wireframes on a glass wall" },
       },
       {
         title: "Visual UI Design",
@@ -159,12 +159,12 @@ export const uiUxDesign = {
       {
         title: "Prototyping and Testing",
         description: "We build interactive prototypes that you and real users can try, then refine the design based on feedback.",
-        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing a prototype across several monitors" },
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Reviewing a prototype across several monitors" },
       },
       {
         title: "Handover and Support",
         description: "We deliver organized design files and a design system and support your developers as the product is built.",
-        image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team supporting developers through the build" },
+        image: { src: "/assets/images/shared/process/launch-support-maintenance.webp", alt: "Team supporting developers through the build" },
       },
     ],
   } satisfies Page["process"],
@@ -188,6 +188,7 @@ export const uiUxDesign = {
     title: "Why Hobart Businesses Choose Us",
     description: "Real people, real accountability, and a team that is a short drive away.",
     image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront" },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Local and Accountable",

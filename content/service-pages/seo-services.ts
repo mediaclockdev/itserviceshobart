@@ -143,7 +143,7 @@ export const seoServices: SubServicePageContent = {
       {
         title: "Strategy & Keyword Plan",
         description: "We choose the keywords to target and map them to the right pages on your site.",
-        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out a strategy" },
+        image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out a strategy" },
       },
       {
         title: "On-Page & Technical Fixes",
@@ -153,12 +153,12 @@ export const seoServices: SubServicePageContent = {
       {
         title: "Content & Local Authority",
         description: "We create helpful content, strengthen your Google Business Profile and build local citations.",
-        image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team working on content together" },
+        image: { src: "/assets/images/shared/process/launch-support-maintenance.webp", alt: "Team working on content together" },
       },
       {
         title: "Reporting & Improvement",
         description: "Monthly reports show rankings, traffic and enquiries, and guide the next round of work.",
-        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Reviewing performance results across several monitors" },
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Reviewing performance results across several monitors" },
       },
     ],
   },
@@ -179,6 +179,7 @@ export const seoServices: SubServicePageContent = {
     title: "Why Hobart Businesses Choose Us",
     description: "Real people, honest reporting and a team that knows the local market.",
     image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront" },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Local Knowledge",

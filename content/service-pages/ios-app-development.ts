@@ -218,7 +218,7 @@ export const iosAppDevelopment = {
         description:
           "We plan how the app, back end and integration fit together using modern Apple tools, so it can grow with your business.",
         image: {
-          src: "/assets/images/shared/process/strategy-architecture.jpg",
+          src: "/assets/images/shared/process/strategy-architecture.webp",
           alt: "Team mapping out an app's structure",
         },
       },
@@ -227,7 +227,7 @@ export const iosAppDevelopment = {
         description:
           "We create wireframes and tappable prototypes that follow Apple's Human Interface Guidelines, so you can approve the experience before development starts.",
         image: {
-          src: "/assets/images/shared/blog/app-development-customer-engagement.png",
+          src: "/assets/images/shared/blog/app-development-customer-engagement.webp",
           alt: "Designer arranging mobile app wireframes on a glass wall",
         },
       },
@@ -245,7 +245,7 @@ export const iosAppDevelopment = {
         description:
           "We test function, speed, battery use and security on real iPhones and iPads, and share builds with you through TestFlight.",
         image: {
-          src: "/assets/images/shared/process/testing-quality-assurance.jpg",
+          src: "/assets/images/shared/process/testing-quality-assurance.webp",
           alt: "Developer reviewing test results across several monitors",
         },
       },
@@ -254,7 +254,7 @@ export const iosAppDevelopment = {
         description:
           "We prepare your App Store listing, handle submission and review, then stay on for updates, fixes and new iOS releases.",
         image: {
-          src: "/assets/images/shared/process/launch-support-maintenance.jpg",
+          src: "/assets/images/shared/process/launch-support-maintenance.webp",
           alt: "Team supporting an app after launch",
         },
       },
@@ -305,6 +305,7 @@ export const iosAppDevelopment = {
       src: "/assets/images/shared/stats/hobart-waterfront.webp",
       alt: "Hobart waterfront",
     },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Local and Accountable",

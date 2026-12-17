@@ -143,13 +143,13 @@ export const ecommerceDevelopment = {
         title: "Strategy and Structure",
         description:
           "We plan your catalogue, checkout flow, platform, and integrations, so every part of the store supports a sale.",
-        image: { src: "/assets/images/shared/process/strategy-architecture.jpg", alt: "Team mapping out an online store's structure" },
+        image: { src: "/assets/images/shared/process/strategy-architecture.webp", alt: "Team mapping out an online store's structure" },
       },
       {
         title: "UX/UI Design",
         description:
           "We design your key pages with your brand in mind and share them for approval before any code is written.",
-        image: { src: "/assets/images/shared/blog/app-development-customer-engagement.png", alt: "Designer arranging page wireframes on a glass wall" },
+        image: { src: "/assets/images/shared/blog/app-development-customer-engagement.webp", alt: "Designer arranging page wireframes on a glass wall" },
       },
       {
         title: "Development and Integration",
@@ -161,13 +161,13 @@ export const ecommerceDevelopment = {
         title: "Testing and SEO Setup",
         description:
           "We test checkout, payments and performance on real devices, and put the SEO and tracking foundations in place before launch.",
-        image: { src: "/assets/images/shared/process/testing-quality-assurance.jpg", alt: "Developer reviewing test results across several monitors" },
+        image: { src: "/assets/images/shared/process/testing-quality-assurance.webp", alt: "Developer reviewing test results across several monitors" },
       },
       {
         title: "Launch, Support and Maintenance",
         description:
           "We launch your store smoothly, then stay on for updates, backups, security and improvements as your sales grow.",
-        image: { src: "/assets/images/shared/process/launch-support-maintenance.jpg", alt: "Team supporting an online store after launch" },
+        image: { src: "/assets/images/shared/process/launch-support-maintenance.webp", alt: "Team supporting an online store after launch" },
       },
     ],
   } satisfies Page["process"],
@@ -199,6 +199,7 @@ export const ecommerceDevelopment = {
     title: "Why Hobart Businesses Choose Us",
     description: "Real people, real accountability, and a team that is a short drive away.",
     image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront" },
+    mobileImage: { src: "/assets/images/shared/stats/hobart-waterfront-mobile.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
     reasons: [
       {
         title: "Local and Accountable",
