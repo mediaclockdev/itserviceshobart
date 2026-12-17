@@ -24,7 +24,7 @@ export default function WorkTogether({ id, title, description, action, showClien
             <RevealWords text={title} />
           ) : (
             <>
-              <RevealWords text="Let’s work" /> <span className="block"><RevealWords text="together" /></span>
+              <RevealWords text="Let’s work" /> <span className="md:block"><RevealWords text="together" /></span>
             </>
           )}
         </h2>
