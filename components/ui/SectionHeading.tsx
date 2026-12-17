@@ -29,9 +29,11 @@ export default function SectionHeading({
   description,
   eyebrow,
   eyebrowStyle = "text",
-  layout = "start",
+  layout: requestedLayout = "start",
 }: SectionHeadingProps) {
   const label = eyebrow && <p className={cn("eyebrow", eyebrowStyles[eyebrowStyle])}>{eyebrow}</p>;
+  // Headings are always left-aligned; with a description, title-left / description-right.
+  const layout = description ? "split" : requestedLayout === "center" ? "start" : requestedLayout;
   const split = layout === "split";
 
   return (

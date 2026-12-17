@@ -22,7 +22,7 @@ function StatCard({ label, value, image }: Stat) {
         width={478}
         height={267}
         sizes="(min-width: 64rem) 280px, (min-width: 40rem) 50vw, 100vw"
-        className="aspect-video w-full object-cover max-sm:hidden"
+        className="aspect-7/3 w-full object-cover max-sm:hidden"
       />
       <div className="flex flex-1 flex-col px-4 pt-4 pb-4 sm:px-6 sm:pt-3 sm:pb-5">
         <h3 className="flex min-h-12 items-center text-base sm:text-xl leading-tight font-extrabold tracking-tight">{label}</h3>

@@ -8,12 +8,12 @@ export const stats: Stat[] = [
   {
     label: "Years of Industry Expertise",
     value: "8+",
-    image: { src: "/assets/images/shared/stats/industry-experience.webp", alt: "IT professional working at computer monitors" },
+    image: { src: "/assets/images/shared/stats/industry-experience-card.webp", alt: "IT professional working at computer monitors" },
   },
   {
     label: "Core Technology Services",
     value: "6",
-    image: { src: "/assets/images/shared/stats/technology-services.webp", alt: "Business technology devices on an office desk" },
+    image: { src: "/assets/images/shared/stats/technology-services-card.webp", alt: "Business technology devices on an office desk" },
   },
   {
     label: "Satisfied Clients",
@@ -23,6 +23,6 @@ export const stats: Stat[] = [
   {
     label: "Local Focus",
     value: "Hobart",
-    image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
+    image: { src: "/assets/images/shared/stats/hobart-waterfront-card.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
   },
 ];

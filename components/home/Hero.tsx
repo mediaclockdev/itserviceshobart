@@ -19,8 +19,8 @@ export default function Hero({ logos = false }: { logos?: boolean }) {
         )}>
         <div>
           <h1 className="heading-hero text-balance">
-            We Build the <RotatingWord words={["Software", "App", "Website"]} /> <br className="max-md:hidden" />
-            Your Business Actually Needs.
+            We Build the <RotatingWord words={["Software", "Application", "Website"]} /> <br className="max-md:hidden" />
+            Your Business Actually Needs
           </h1>
           <p className={cn("mt-4 text-base font-medium md:text-lg text-white/90", !logos && "max-md:hidden")}>Websites, software and mobile apps that help businesses grow.</p>
         </div>
