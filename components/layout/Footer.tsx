@@ -3,9 +3,19 @@ import Link from "next/link";
 import { serviceCategories } from "@/content/navigation";
 import { serviceHref } from "@/content/services";
 import { site } from "@/content/site";
-import { FacebookIcon, GoogleIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/icons";
+import {
+  FacebookIcon,
+  GoogleIcon,
+  InstagramIcon,
+  LinkedInIcon,
+} from "@/components/ui/icons";
 
-const socialIcons = { Facebook: FacebookIcon, Instagram: InstagramIcon, LinkedIn: LinkedInIcon, Google: GoogleIcon };
+const socialIcons = {
+  Facebook: FacebookIcon,
+  Instagram: InstagramIcon,
+  LinkedIn: LinkedInIcon,
+  Google: GoogleIcon,
+};
 
 // Company, then one column per header-menu service group with its services.
 const columns = [
@@ -19,7 +29,10 @@ const columns = [
   },
   ...serviceCategories.map((c) => ({
     title: c.label,
-    links: c.services.map(([, title, , href]) => [href ?? serviceHref(title), title]),
+    links: c.services.map(([, title, , href]) => [
+      href ?? serviceHref(title),
+      title,
+    ]),
   })),
 ];
 
@@ -30,7 +43,7 @@ export default function Footer() {
         <div className="col-span-full md:col-span-1 md:row-span-2 lg:row-span-1">
           <h3 className="heading-label lg:min-h-[2lh]">Office</h3>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=111+Macquarie+St,+Hobart+TAS+7000,+Australia"
+            href="https://maps.app.goo.gl/2VPFcyhDphEnrbUA8"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-orange"
@@ -48,14 +61,24 @@ export default function Footer() {
             href={site.phone.href}
             className="flex items-center gap-2 py-[11px] text-sm leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
           >
-            <Image src="/assets/icons/services/dialer.svg" alt="Mobile" width={20} height={20} />
+            <Image
+              src="/assets/icons/services/dialer.svg"
+              alt="Mobile"
+              width={20}
+              height={20}
+            />
             {site.phone.label}
           </a>
           <a
             href={site.landline.href}
             className="flex items-center gap-2 py-[11px] text-sm leading-[1.65] hover:text-orange lg:mb-3 lg:py-0"
           >
-            <Image src="/assets/icons/services/landline.svg" alt="Landline" width={20} height={20} />
+            <Image
+              src="/assets/icons/services/landline.svg"
+              alt="Landline"
+              width={20}
+              height={20}
+            />
             {site.landline.label}
           </a>
           <a
@@ -86,7 +109,9 @@ export default function Footer() {
         {columns.map((col) => (
           <div key={col.title}>
             {/* Two lines tall from lg, so every column's links start on the same line. */}
-            <h3 className="heading-label max-lg:mb-2 lg:min-h-[2lh]">{col.title}</h3>
+            <h3 className="heading-label max-lg:mb-2 lg:min-h-[2lh]">
+              {col.title}
+            </h3>
             {col.links.map(([href, label]) => (
               <Link key={label} href={href} className="link-dark">
                 {label}
