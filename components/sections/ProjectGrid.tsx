@@ -20,7 +20,7 @@ export default function ProjectGrid({ projects, showCategory = true, light = fal
     <div
       className={cn(
         "grid gap-10",
-        swipe && "max-md:-mx-4 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:gap-4 max-md:overflow-x-auto max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        swipe && "max-md:-mx-4 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:gap-4 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         three
           ? // The middle card sits 96px lower from lg, and the bottom padding makes room for it.
             "md:grid-cols-2 md:gap-x-10 md:gap-y-14 lg:grid-cols-3 lg:pb-24"

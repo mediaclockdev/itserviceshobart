@@ -90,7 +90,7 @@ export default function ReviewCarousel() {
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
-        className="-mx-4 flex cursor-grab snap-x select-none active:cursor-grabbing snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-4 [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden"
+        className="-mx-4 flex cursor-grab snap-x select-none active:cursor-grabbing snap-mandatory scroll-px-4 gap-3 overflow-x-auto overflow-y-hidden px-4 pb-4 [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden"
       >
         {/* Drawn twice for the seamless loop; the copy is hidden from screen readers. */}
         {[...reviews, ...reviews].map((review, j) => {

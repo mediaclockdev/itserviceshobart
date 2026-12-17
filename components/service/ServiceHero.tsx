@@ -16,7 +16,7 @@ type ServiceHeroProps = ServicePageContent["hero"] & {
   overlapped?: boolean;
   /** Service preselected in the form, if not the service's title. Must be one of `purposeOptions`. */
   purpose?: string;
-  /** Aligns the intro to the top of the form instead of its middle. */
+  /** Aligns the intro's eyebrow with the form heading instead of centring it on the form. */
   alignTop?: boolean;
 };
 
@@ -47,7 +47,8 @@ export default function ServiceHero({
       {/* Little top padding, as the header already sits above. The bottom matches every other section's,
           measured to where the next section's curve starts (it overlaps the section's own bottom padding). */}
       <div className={cn("shell-content relative grid gap-10 pt-4 pb-section md:pt-8 lg:grid-cols-[6fr_5fr] lg:gap-16 lg:pt-6", alignTop ? "items-start" : "items-center")}>
-        <div>
+        {/* With alignTop, the form card's own padding (sm:p-8) is matched so the eyebrow lines up with the form heading. */}
+        <div className={cn(alignTop && "lg:pt-8")}>
           {eyebrow && <p className="eyebrow">{eyebrow}</p>}
           <h1 className="heading-hero text-balance">
             <RevealWords text={title} />
@@ -56,10 +57,10 @@ export default function ServiceHero({
             <RevealWords text={tagline} />
           </p>
           {description && (
-            <p className="body-text mt-4 max-w-xl text-fog">{description}</p>
+            <p className={cn("body-text mt-4 max-w-xl text-fog", alignTop && "text-[20px]!")}>{description}</p>
           )}
 
-          <div className="mt-7 flex flex-col gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-8">
+          <div className={cn("flex flex-col gap-x-6 gap-y-3", alignTop ? "mt-10 items-start gap-y-5 md:mt-12" : "mt-7 sm:flex-row sm:flex-wrap sm:items-center md:mt-8")}>
             {/* From lg, the form is already beside the intro. */}
             <ButtonLink href={`#${quoteId}`} className="lg:hidden">
               {form.title.toUpperCase()}
@@ -68,7 +69,7 @@ export default function ServiceHero({
               EXPLORE SERVICES
             </ButtonLink>
             {trustNote && (
-              <p className="font-semibold max-sm:mt-2 max-sm:text-center">
+              <p className={cn("font-semibold", !alignTop && "max-sm:mt-2 max-sm:text-center")}>
                 {trustNote}
               </p>
             )}

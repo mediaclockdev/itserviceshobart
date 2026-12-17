@@ -31,26 +31,26 @@ export default function Reviews({
               <SectionHeading title={title} />
             </div>
           )}
-          <div className="flex w-fit shrink-0 items-center gap-5 rounded-2xl border border-black/5 bg-white px-6 py-4 shadow-sm">
+          <div className="flex w-fit max-w-full shrink-0 items-center gap-3 rounded-2xl border border-black/5 bg-white px-4 py-3 shadow-sm sm:gap-5 sm:px-6 sm:py-4">
             <Image
               src="/assets/images/home/reviews/google-logo.png"
               alt="Google"
               width={104}
               height={35}
-              className="h-auto w-20"
+              className="h-auto w-16 shrink-0 sm:w-20"
             />
-            <span aria-hidden className="h-10 w-px bg-black/10" />
+            <span aria-hidden className="h-10 w-px shrink-0 bg-black/10" />
             <div>
               <Rating
                 id={title ? undefined : `${id}-title`}
-                className="flex items-center gap-2 text-lg font-extrabold uppercase tracking-tight"
+                className="flex flex-wrap items-center gap-x-2 text-base font-extrabold uppercase tracking-tight sm:text-lg"
               >
                 Excellent
-                <span role="img" aria-label="5 out of 5 stars" className="text-xl leading-none text-star">
+                <span role="img" aria-label="5 out of 5 stars" className="text-base leading-none text-star sm:text-xl">
                   ★★★★★
                 </span>
               </Rating>
-              <p className="text-sm text-black/60">
+              <p className="text-xs text-black/60 sm:text-sm">
                 Based on <strong className="text-black/80">client reviews</strong>
               </p>
             </div>

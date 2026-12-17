@@ -106,7 +106,7 @@ export default function OfferingCards({ id, label, items, swipe = false }: Offer
         ref={cardsRef}
         className={cn(
           "flex flex-col gap-10 md:gap-14 pinned:gap-32",
-          swipe && "max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:flex-row max-md:gap-4 max-md:overflow-x-auto max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          swipe && "max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:flex-row max-md:gap-4 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         )}
       >
         {items.map(({ title, image, mobileImage, paragraphs: [summary, ...details], points }, i) => (
