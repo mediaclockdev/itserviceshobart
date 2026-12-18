@@ -67,7 +67,7 @@ export const reviews: {
 }[] = [
   {
     name: "Chris Drury",
-    date: "05/06/2026",
+    date: "5 Jun 2026",
     text: "Neil produced the perfect website for our small business. The layout was simple, clear, attractive and logical. There was good communication throughout the...",
   },
   {
@@ -91,7 +91,7 @@ export const reviews: {
     text: "We had a great experience with IT Services Hobart. The team was professional, approachable and took the time to understand our requirements. Their clear communication and willingness to listen to feedback made the entire process smooth and straightforward. Highly recommend them to businesses looking for reliable IT and digital services.",
   },
   {
-    name: "Chris Tucker",
+    name: "Archer Fletcher",
     text: "Wonderful experience working with IT Services Hobart. The team was friendly, responsive and genuinely attentive to our business needs. Their clear guidance and excellent customer service made the entire process hassle-free. Highly recommended!",
   },
 ];
