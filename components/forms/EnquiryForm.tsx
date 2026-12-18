@@ -159,7 +159,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
 
         {checked && Object.keys(checked).length > 0 ? (
           <p role="alert" className="text-sm font-semibold text-orange-strong">
-            Please fix the highlighted fields.
+            Please fill the highlighted fields.
           </p>
         ) : state.message && (
           <p role="alert" className="text-sm font-semibold text-orange-strong">

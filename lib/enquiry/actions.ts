@@ -20,7 +20,7 @@ export async function sendEnquiry(_prev: EnquiryState, formData: FormData): Prom
   const values = readForm(formData);
   const errors = validate(values);
   if (Object.keys(errors).length) {
-    return { ok: false, message: "Please fix the highlighted fields.", errors, values };
+    return { ok: false, message: "Please fill the highlighted fields.", errors, values };
   }
 
   const text = formatEnquiry(values);

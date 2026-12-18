@@ -370,7 +370,8 @@ body {
   &:focus-within { border-color: var(--color-orange); box-shadow: 0 0 0 3px rgb(241 90 38 / .15); }
   &:has([aria-invalid="true"]) { border-color: var(--color-orange-strong); }
   & > span { display: grid; place-items: center; padding-inline: 16px; border-right: 1px solid var(--color-field); color: var(--color-slate); }
-  & > input { flex: 1; min-width: 0; padding: 15px 16px; background: transparent; outline: none; }
+  /* width: 0 drops the input's built-in width, which made forms wider than small phones. flex still fills the row. */
+  & > input { flex: 1; width: 0; min-width: 0; padding: 15px 16px; background: transparent; outline: none; }
   & > input::placeholder { color: var(--color-slate); opacity: 1; }
 }
 
