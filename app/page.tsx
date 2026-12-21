@@ -22,9 +22,9 @@ export default function HomePage() {
       <Services />
       <FeaturedProjects />
       <Roadmap />
-      <Reviews title="What Our Clients Say" />
+      <Reviews googleBadges title="What Our Clients Say" />
       <Audience />
-      <BlogInsights />
+      <BlogInsights aligned />
       <WorkTogether id="contact-cta" />
       <ConsultationEnquiry id="home-enquiry" />
     </>

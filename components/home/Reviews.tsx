@@ -11,10 +11,13 @@ export default function Reviews({
   id = "client-voices",
   title,
   curveFrom,
+  googleBadges,
 }: {
   id?: string;
   title?: string;
   curveFrom?: "light" | "muted" | "dark";
+  /** Google logo and "Posted on Google" tick on each card. */
+  googleBadges?: boolean;
 }) {
   const Rating = title ? "p" : "h2";
   return (
@@ -57,7 +60,7 @@ export default function Reviews({
           </div>
         </div>
 
-        <ReviewCarousel />
+        <ReviewCarousel googleBadges={googleBadges} />
       </div>
     </Section>
   );

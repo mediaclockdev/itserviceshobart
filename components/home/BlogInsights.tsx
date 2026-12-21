@@ -6,18 +6,20 @@ import { ButtonLink } from "@/components/ui/Button";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { posts } from "@/content/home";
+import { cn } from "@/lib/cn";
 
 const dateFormat = new Intl.DateTimeFormat("en-AU", { dateStyle: "long", timeZone: "UTC" });
 
-export default function BlogInsights() {
+/** `aligned` uses the standard line label and lines up the date rows across the phone cards. Off on /dummyhomepage, which stays as it was. */
+export default function BlogInsights({ aligned = false }: { aligned?: boolean }) {
   return (
     <Section id="blog-insights" tone="dark">
       <div className="shell-content">
-        <SectionHeading layout="center" eyebrow="Blogs" eyebrowStyle="pill" title="Insights & Ideas" />
+        <SectionHeading layout="center" eyebrow="Blogs" eyebrowStyle={aligned ? "line" : "pill"} title="Insights & Ideas" />
 
         <AutoAdvance dotsLabel="Blog post" dark className="flex flex-col gap-10 md:gap-14 max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:flex-row max-md:gap-4 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {posts.map((post) => (
-            <PostRow key={post.title} {...post} />
+            <PostRow key={post.title} aligned={aligned} {...post} />
           ))}
         </AutoAdvance>
 
@@ -30,9 +32,14 @@ export default function BlogInsights() {
   );
 }
 
-function PostRow({ category, title, excerpt, date, href, image }: (typeof posts)[number]) {
+function PostRow({ aligned, category, title, excerpt, date, href, image }: (typeof posts)[number] & { aligned: boolean }) {
   return (
-    <article className="grid items-center gap-6 max-md:w-[85%] max-md:shrink-0 max-md:snap-start max-md:content-start md:grid-cols-2 md:gap-12">
+    <article
+      className={cn(
+        "grid items-center gap-6 max-md:w-[85%] max-md:shrink-0 max-md:snap-start max-md:content-start md:grid-cols-2 md:gap-12",
+        aligned && "max-md:flex max-md:flex-col max-md:items-stretch",
+      )}
+    >
       <div className="relative aspect-video overflow-hidden rounded-card bg-navy">
         <Image
           src={image.src}
@@ -42,7 +49,7 @@ function PostRow({ category, title, excerpt, date, href, image }: (typeof posts)
           className="object-cover"
         />
       </div>
-      <div>
+      <div className={cn(aligned && "max-md:flex max-md:flex-1 max-md:flex-col")}>
         <p className="w-fit rounded-full border border-white/70 px-3.5 py-2 text-xs leading-none font-extrabold tracking-[.14em] uppercase">
           {category}
         </p>
@@ -50,7 +57,7 @@ function PostRow({ category, title, excerpt, date, href, image }: (typeof posts)
           <Link href={href} className="transition-colors hover:text-orange">{title}</Link>
         </h3>
         <p className="mt-3 md:mt-5 text-base md:text-lg leading-relaxed text-fog">{excerpt}</p>
-        <div className="mt-3 flex items-center justify-between gap-5 text-sm">
+        <div className={cn("mt-3 flex items-center justify-between gap-5 text-sm", aligned && "max-md:mt-auto max-md:pt-3")}>
           <time dateTime={date} className="text-fog">{dateFormat.format(new Date(date))}</time>
           <Link
             href={href}

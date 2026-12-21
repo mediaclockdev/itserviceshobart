@@ -55,7 +55,7 @@ export default function EcommerceDevelopmentPage() {
       <ServiceStack curveFrom="muted" {...content.stack} />
       <ServiceOverview curveFrom="dark" {...content.whyUs} />
       <ServiceCapabilities curveFrom="light" {...content.tasmanianBusinesses} />
-      <Reviews
+      <Reviews googleBadges
         id={`${ids}-reviews`}
         title={content.reviewsTitle}
         curveFrom="dark"

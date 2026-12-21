@@ -43,7 +43,7 @@ export default function SubServicePage({ content, parent, path, ids }: { content
       <ServiceProcess {...content.process} />
       <ServiceOverview curveFrom="muted" {...content.whyUs} />
       <ServiceCapabilities curveFrom="light" {...content.industries} />
-      <Reviews id={`${ids}-reviews`} title="What Our Clients Say" curveFrom="dark" />
+      <Reviews googleBadges id={`${ids}-reviews`} title="What Our Clients Say" curveFrom="dark" />
       <ServiceFaq curveFrom="muted" title="Frequently Asked Questions" description={content.faqDescription} faqs={content.faqs} />
       <WorkTogether
         id={`${ids}-cta`}

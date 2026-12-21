@@ -61,7 +61,7 @@ export default function EnquiryPopup() {
         </button>
         <h2 id="enquiry-popup-title" className="heading-card pr-10">Get A Free Quote</h2>
         <p className="body-text mt-2 mb-5 text-slate">Tell us about your project and our Hobart team will get back to you.</p>
-        <EnquiryForm compact submitLabel="Book my free slot" />
+        <EnquiryForm compact requiredMarks submitLabel="Book my free slot" />
       </div>
     </dialog>
   );

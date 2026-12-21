@@ -8,12 +8,38 @@ import { ArrowIcon } from "@/components/ui/icons";
 
 const AVATAR_COLOURS = ["bg-[#7b5aa6]", "bg-[#3f7a6a]", "bg-[#55709c]", "bg-[#a0623f]", "bg-[#5b6b7a]", "bg-[#8a4f6d]", "bg-[#8c7a2e]"];
 
+function GoogleG() {
+  return (
+    <svg viewBox="0 0 48 48" aria-hidden="true" className="size-7 shrink-0">
+      <path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.43h11a9.4 9.4 0 0 1-4.08 6.15v5.08h6.62c3.86-3.56 6.07-8.79 6.07-14.74z" />
+      <path fill="#34A853" d="M24 44c5.5 0 10.13-1.82 13.51-4.8l-6.62-5.08c-1.84 1.23-4.19 1.96-6.89 1.96-5.32 0-9.83-3.59-11.44-8.42H5.73v5.24A20 20 0 0 0 24 44z" />
+      <path fill="#FBBC05" d="M12.56 27.66a12.02 12.02 0 0 1 0-7.32V15.1H5.73a20 20 0 0 0 0 17.8l6.83-5.24z" />
+      <path fill="#EA4335" d="M24 11.92c3 0 5.69 1.03 7.8 3.06l5.85-5.85C34.11 5.85 29.49 4 24 4A20 20 0 0 0 5.73 15.1l6.83 5.24C14.17 15.51 18.68 11.92 24 11.92z" />
+    </svg>
+  );
+}
+
+function VerifiedTick() {
+  return (
+    <svg viewBox="0 0 24 24" role="img" aria-label="Posted on Google" className="size-[18px] shrink-0">
+      <title>Posted on Google</title>
+      {/* Three overlapping rounded squares make the scalloped edge. */}
+      <g fill="#4285F4">
+        {[0, 30, 60].map((angle) => (
+          <rect key={angle} x="4" y="4" width="16" height="16" rx="2" transform={`rotate(${angle} 12 12)`} />
+        ))}
+      </g>
+      <path d="m8 12.3 2.7 2.7L16 9.6" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 /** Review cards drifting sideways in a seamless loop. Swipe or drag to move them by hand. */
 /** Width of one full set of cards. The list holds two sets, so jumping back by this is invisible. */
 const loopWidth = (list: HTMLElement) =>
   (list.children[reviews.length] as HTMLElement).offsetLeft - (list.children[0] as HTMLElement).offsetLeft;
 
-export default function ReviewCarousel() {
+export default function ReviewCarousel({ googleBadges = false }: { googleBadges?: boolean }) {
   const listRef = useRef<HTMLUListElement>(null);
   // Drifts slowly and continuously, looping seamlessly over the second set of cards. Snapping is off while it
   // drifts, as it would pull each frame back. Eases to a stop while hovered, touched or focused, and eases back
@@ -119,10 +145,12 @@ export default function ReviewCarousel() {
                   </span>
                 )}
                 <p className="min-w-0 flex-1 text-[15px] leading-snug font-bold">{review.name}</p>
+                {googleBadges && !review.placeholder && <GoogleG />}
               </div>
               <div className="mt-3.5 mb-3 flex flex-wrap items-center gap-2.5">
                 <p role="img" aria-label="5 out of 5 stars" className="text-base leading-none tracking-[.1em] text-[#fbbc04]">★★★★★</p>
-                {review.date && <p className="text-xs whitespace-nowrap text-[#5f6368]">{review.date}</p>}
+                {googleBadges && !review.placeholder && <VerifiedTick />}
+                {review.date && !(googleBadges && review.sampleDate) && <p className="text-xs whitespace-nowrap text-[#5f6368]">{review.date}</p>}
               </div>
               <p className="line-clamp-4 text-sm leading-[1.65] text-[#3c4043]">{review.text}</p>
               {review.placeholder && <p className="mt-auto pt-3 text-xs text-[#5f6368]">Example only · Replace with a real review</p>}

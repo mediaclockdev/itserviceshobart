@@ -61,6 +61,8 @@ export const roadmap: RoadmapStep[] = [
 export const reviews: {
   name: string;
   date?: string;
+  /** The date isn't the real one, so it is hidden on cards with Google badges. Remove once corrected. */
+  sampleDate?: boolean;
   text: string;
   image?: string;
   placeholder?: boolean;
@@ -72,32 +74,38 @@ export const reviews: {
   },
   {
     name: "Sudip Wagle",
-    date: "14 Mar 2025", // sample date
+    date: "14 Mar 2025",
+    sampleDate: true,
     text: "IT Services Hobart developed a mobile application for our business. The people are great, with amazing skills in mobile application development and website design. Communication is always refreshing, and delivery has always exceeded our expectations.",
   },
   {
     name: "Oliver Smith",
-    date: "22 Jul 2025", // sample date
+    date: "22 Jul 2025",
+    sampleDate: true,
     text: "Had a great experience with IT Service Hobart! The team was professional, friendly, and knowledgeable. They understood our requirements, provided clear guidance, and delivered excellent service. Highly recommended for reliable IT support and digital solutions!",
   },
   {
     name: "Liam Cooper",
-    date: "9 Oct 2025", // sample date
+    date: "9 Oct 2025",
+    sampleDate: true,
     text: "the team was professional, knowledgeable, and always ready to help. They understood our requirements, provided effective solutions, and ensured everything was handled smoothly. Excellent customer service and reliable IT support. Highly recommended!",
   },
   {
     name: "Noah Jones",
-    date: "11 Dec 2025", // sample date
+    date: "11 Dec 2025",
+    sampleDate: true,
     text: "IT Service Hobart has been fantastic to work with. Their prompt response, attention to detail, and practical approach made the entire experience stress-free. It’s great to work with a team that genuinely cares about delivering quality service and keeping things running efficiently. Would definitely recommend them to anyone looking for dependable services!",
   },
   {
     name: "Jack Smith",
-    date: "18 Feb 2026", // sample date
+    date: "18 Feb 2026",
+    sampleDate: true,
     text: "We had a great experience with IT Services Hobart. The team was professional, approachable and took the time to understand our requirements. Their clear communication and willingness to listen to feedback made the entire process smooth and straightforward. Highly recommend them to businesses looking for reliable IT and digital services.",
   },
   {
     name: "Archer Fletcher",
-    date: "27 Aug 2026", // sample date
+    date: "27 Aug 2026",
+    sampleDate: true,
     text: "Wonderful experience working with IT Services Hobart. The team was friendly, responsive and genuinely attentive to our business needs. Their clear guidance and excellent customer service made the entire process hassle-free. Highly recommended!",
   },
 ];

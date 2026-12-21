@@ -52,7 +52,7 @@ export default function CrossPlatformAppDevelopmentPage() {
       <ServiceStack curveFrom="muted" {...content.stack} />
       <ServiceOverview curveFrom="dark" {...content.whyUs} />
       <ServiceCapabilities curveFrom="light" {...content.tasmanianBusinesses} />
-      <Reviews id={`${ids}-reviews`} title={content.reviewsTitle} curveFrom="dark" />
+      <Reviews googleBadges id={`${ids}-reviews`} title={content.reviewsTitle} curveFrom="dark" />
       <ServiceFaq curveFrom="muted" title="Frequently Asked Questions" faqs={content.faqs} />
       <WorkTogether
         id={`${ids}-cta`}

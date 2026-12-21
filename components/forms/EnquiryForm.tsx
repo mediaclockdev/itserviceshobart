@@ -24,11 +24,13 @@ type EnquiryFormProps = {
   submitLabel: string;
   /** Tighter spacing, with placeholders in place of visible labels. */
   compact?: boolean;
+  /** Adds * to the placeholders. Every field is required. */
+  requiredMarks?: boolean;
   /** Preselects the service. Must be one of `purposeOptions`. */
   defaultPurpose?: string;
 };
 
-export default function EnquiryForm({ submitLabel, compact = false, defaultPurpose = "" }: EnquiryFormProps) {
+export default function EnquiryForm({ submitLabel, compact = false, requiredMarks = false, defaultPurpose = "" }: EnquiryFormProps) {
   const [state, action, pending] = useActionState(sendEnquiry, initialState);
   // Next.js can keep several pages mounted, so ids must be unique to each form.
   const formId = useId();
@@ -77,6 +79,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
     };
   };
 
+  const mark = requiredMarks ? " *" : "";
   const purpose = field("purpose", "Purpose of Contact");
   const name = field("name", "Your Name");
   const email = field("email", "Your Email");
@@ -101,7 +104,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
             {...purpose.control}
             defaultValue={values.purpose ?? defaultPurpose}
             options={purposeOptions}
-            placeholder="Select a service"
+            placeholder={`Select a service${mark}`}
             required
           />
         </Field>
@@ -112,7 +115,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
             required
             autoComplete="name"
             maxLength={limits.name}
-            placeholder={compact ? "Your name" : undefined}
+            placeholder={compact ? `Your name${mark}` : undefined}
           />
         </Field>
 
@@ -123,7 +126,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
             required
             autoComplete="email"
             maxLength={limits.email}
-            placeholder={compact ? "Email address" : undefined}
+            placeholder={compact ? `Email address${mark}` : undefined}
           />
         </Field>
 
@@ -138,7 +141,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
               autoComplete="tel-national"
               inputMode="tel"
               maxLength={14}
-              placeholder={compact ? "Phone number" : "0410 576 590"}
+              placeholder={compact ? `Phone number${mark}` : "0410 576 590"}
             />
           </div>
         </Field>
@@ -149,7 +152,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
             required
             rows={compact ? 3 : 5}
             maxLength={limits.project}
-            placeholder={compact ? "What can we help you with?" : undefined}
+            placeholder={compact ? `What can we help you with?${mark}` : undefined}
           />
         </Field>
 
