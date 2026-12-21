@@ -1,5 +1,6 @@
 "use server";
 
+import nodemailer from "nodemailer";
 import { site } from "@/content/site";
 import {
   COUNTRY_CODE,
@@ -24,31 +25,38 @@ export async function sendEnquiry(_prev: EnquiryState, formData: FormData): Prom
   }
 
   const text = formatEnquiry(values);
-  const { RESEND_API_KEY, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
+  const { SMTP_HOST, SMTP_PORT = "465", SMTP_USER, SMTP_PASSWORD, CONTACT_TO_EMAIL = SMTP_USER } = process.env;
 
-  if (!RESEND_API_KEY || !CONTACT_TO_EMAIL || !CONTACT_FROM_EMAIL) {
+  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASSWORD) {
     if (process.env.NODE_ENV !== "production") {
       console.log("[enquiry] Email not configured, enquiry received:\n" + text);
       return SUCCESS;
     }
-    console.error("[enquiry] RESEND_API_KEY / CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL not set");
+    console.error("[enquiry] SMTP_HOST / SMTP_USER / SMTP_PASSWORD not set");
     return { ok: false, values, message: `Sorry, the form is unavailable right now. Please email ${site.email.label}.` };
   }
 
   try {
-    const res = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: CONTACT_FROM_EMAIL,
-        to: CONTACT_TO_EMAIL,
-        reply_to: values.email,
-        subject: `New enquiry: ${values.purpose} — ${values.name.replace(/\s+/g, " ")}`,
-        text,
-      }),
-      signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
+    const port = Number(SMTP_PORT);
+    // Port 465 is encrypted from the start; any other port must upgrade to TLS before the password is sent.
+    const transport = nodemailer.createTransport({
+      host: SMTP_HOST,
+      port,
+      secure: port === 465,
+      requireTLS: true,
+      auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
+      connectionTimeout: SEND_TIMEOUT_MS,
+      greetingTimeout: SEND_TIMEOUT_MS,
+      socketTimeout: SEND_TIMEOUT_MS,
     });
-    if (!res.ok) throw new Error(`Resend responded ${res.status}: ${await res.text()}`);
+    await transport.sendMail({
+      // Mail servers usually reject any sender other than the account that signed in.
+      from: { name: site.name, address: SMTP_USER },
+      to: CONTACT_TO_EMAIL,
+      replyTo: values.email,
+      subject: `New enquiry: ${values.purpose} — ${values.name.replace(/\s+/g, " ")}`,
+      text,
+    });
   } catch (error) {
     console.error("[enquiry] Failed to send", error);
     return {
