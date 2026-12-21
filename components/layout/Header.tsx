@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/icons";
+import { ArrowIcon, ChevronIcon, CloseIcon, MenuIcon, PhoneIcon } from "@/components/ui/icons";
 import { navLinks, serviceCategories } from "@/content/navigation";
 import { serviceHref } from "@/content/services";
 import { site } from "@/content/site";
@@ -12,7 +13,33 @@ import MobileMenu from "./MobileMenu";
 
 export default function Header() {
   const [megaOpen, setMegaOpen] = useState(false);
+
+  // Transparent over a dark hero at the top of the page (heroes that start behind the header use
+  // -mt-header); solid once scrolled, or on pages that start with a light section.
+  const pathname = usePathname();
+  const [solid, setSolid] = useState(true);
+  // Slides away while scrolling down and comes back on any scroll up.
+  const [hidden, setHidden] = useState(false);
+  const lastY = useRef(0);
+  useEffect(() => {
+    lastY.current = scrollY;
+    const update = () => {
+      const y = scrollY;
+      const delta = y - lastY.current;
+      if (Math.abs(delta) > 4) {
+        // Stays put near the top, where it never covers anything it shouldn't.
+        setHidden(delta > 0 && y > 120);
+        lastY.current = y;
+      }
+      const hero = document.querySelector("main .-mt-header");
+      setSolid(scrollY > 8 || !hero || hero.getBoundingClientRect().top > 0);
+    };
+    update();
+    addEventListener("scroll", update, { passive: true });
+    return () => removeEventListener("scroll", update);
+  }, [pathname]);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const away = hidden && !megaOpen && !mobileOpen;
   const [active, setActive] = useState(serviceCategories[0]);
   const navRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -31,7 +58,9 @@ export default function Header() {
       setMobileOpen(false);
     };
     const onClick = (e: MouseEvent) => {
-      if (!navRef.current?.contains(e.target as Node)) closeMenus();
+      // The path is fixed when the click starts. Checking e.target instead fails when the click swaps the clicked
+      // element out, as tapping the menu icon does: it's no longer in the nav, so the menu closed as soon as it opened.
+      if (navRef.current && !e.composedPath().includes(navRef.current)) closeMenus();
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && closeMenus();
     document.addEventListener("click", onClick);
@@ -45,7 +74,10 @@ export default function Header() {
   return (
     // Only the nav is positioned: a hero using `relative -mt-header` covers the
     // header background while the nav stays on top.
-    <header className="bg-charcoal text-white">
+    <header
+      // Moved with `top`, not a transform: a transform would break the mobile menu's fixed full-screen layer inside it.
+      style={{ top: away ? "calc(-1 * var(--header-height))" : 0 }}
+      className={cn("sticky z-50 text-white transition-[top,background-color,box-shadow] duration-300 motion-reduce:transition-none", solid || megaOpen ? cn("bg-charcoal", !away && "shadow-[0_6px_24px_rgb(0_0_0/.25)]") : "bg-transparent")}>
       {/* Dims the page behind the open mega menu. */}
       {megaOpen && (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 hidden bg-[rgb(5_10_14/.76)] lg:block" />
@@ -131,9 +163,9 @@ export default function Header() {
                 onClick={() => setActive(c)}
                 className={`flex min-h-[62px] items-center gap-3 rounded-[14px] px-[13px] py-[9px] text-left text-[15px] leading-[1.15] font-[750] transition-colors ${active.key === c.key ? "bg-navy text-white" : "hover:bg-white"}`}
               >
-                <span className="icon-tile">{c.icon}</span>
+                <span className="icon-tile"><Image src={c.icon} alt="" width={26} height={26} /></span>
                 <span className="flex-1">{c.label}</span>
-                <b className={cn("text-[22px] font-black", active.key !== c.key && "opacity-0")}>→</b>
+                <ArrowIcon className={cn("size-5", active.key !== c.key && "opacity-0")} strokeWidth="2.5" />
               </button>
             ))}
           </div>
@@ -144,19 +176,19 @@ export default function Header() {
             role="tabpanel"
             className="grid grid-cols-2 content-start py-[7px] transition duration-320 motion-reduce:transition-none starting:translate-x-[18px] starting:opacity-0"
           >
-            {active.services.map(([icon, title, desc]) => (
+            {active.services.map(([icon, title, desc, href]) => (
               <Link
                 key={title}
-                href={serviceHref(title)}
+                href={href ?? serviceHref(title)}
                 onClick={() => setMegaOpen(false)}
                 className="group grid grid-cols-[44px_1fr_24px] items-center gap-3.5 border-r border-b border-line px-[18px] py-[22px] transition-colors hover:bg-mist [&:nth-child(2n)]:border-r-0"
               >
-                <span className="text-[27px] text-orange">{icon}</span>
+                <Image src={icon} alt="" width={36} height={36} />
                 <span>
                   <strong className="block text-[17px] leading-[1.22] font-bold">{title}</strong>
                   <small className="mt-[5px] block text-sm leading-[1.38] text-slate">{desc}</small>
                 </span>
-                <i className="text-xl not-italic transition-transform group-hover:translate-x-1">→</i>
+                <ArrowIcon className="size-5 transition-transform group-hover:translate-x-1" />
               </Link>
             ))}
           </div>
@@ -169,11 +201,11 @@ export default function Header() {
             <Image src={active.visual.src} alt="" aria-hidden="true" fill sizes="270px" key={active.key} className="object-cover transition duration-500 motion-reduce:transition-none starting:translate-x-[42px] starting:opacity-0" />
             <span aria-hidden="true" className="absolute inset-x-0 top-[35%] bottom-0 bg-linear-to-b from-transparent via-[rgb(7_17_22/.56)] via-38% to-[rgb(7_17_22/.94)]" />
             <span className="absolute inset-x-5 bottom-5 text-[26px] leading-[1.02] font-extrabold">{active.visual.label}</span>
-            <span className="absolute top-[17px] right-[17px] grid size-[50px] place-items-center rounded-full bg-orange text-2xl">↗</span>
+            <span className="absolute top-[17px] right-[17px] grid size-[50px] place-items-center rounded-full bg-orange"><ArrowIcon className="size-6 -rotate-45" /></span>
           </Link>
         </div>
 
-        {mobileOpen && <MobileMenu id="mobile-menu" onNavigate={() => setMobileOpen(false)} />}
+        <MobileMenu id="mobile-menu" open={mobileOpen} onNavigate={() => setMobileOpen(false)} />
       </nav>
     </header>
   );

@@ -1,6 +1,7 @@
 "use client";
 
-import { useActionState, useEffect, useId, useRef } from "react";
+import { useActionState, useEffect, useId, useRef, useState, type FormEvent } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { Input, Select, Textarea } from "@/components/ui/form/controls";
 import Field, { fieldProps } from "@/components/ui/form/Field";
@@ -11,6 +12,8 @@ import {
   HONEYPOT_FIELD,
   limits,
   purposeOptions,
+  readForm,
+  validate,
   type EnquiryField,
   type EnquiryState,
 } from "@/lib/enquiry/config";
@@ -40,6 +43,19 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
     resultRef.current?.querySelector<HTMLElement>('[role="status"], [aria-invalid="true"]')?.focus();
   }, [state]);
 
+  // Checked in the browser on submit, then live as fields change, so mistakes show without a round trip.
+  // Null until the first submit, and after one that passes, so the server's answer shows instead.
+  const [checked, setChecked] = useState<EnquiryState["errors"] | null>(null);
+  const check = (form: HTMLFormElement) => validate(readForm(new FormData(form)));
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const errors = check(event.currentTarget);
+    if (!Object.keys(errors).length) return setChecked(null);
+    event.preventDefault();
+    setChecked(errors);
+    const form = event.currentTarget;
+    requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+  };
+
   if (state.ok) {
     return (
       <div ref={resultRef}>
@@ -50,7 +66,8 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
     );
   }
 
-  const { errors = {}, values = {} } = state;
+  const { values = {} } = state;
+  const errors = checked ?? state.errors ?? {};
 
   const field = (name: EnquiryField, label: string) => {
     const id = `${formId}-${name}`;
@@ -72,6 +89,8 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
       <form
         key={JSON.stringify(values)}
         action={action}
+        onSubmit={onSubmit}
+        onChange={(event) => checked && setChecked(check(event.currentTarget))}
         noValidate
         className={cn("flex flex-col", compact ? "gap-3.5" : "gap-7")}
       >
@@ -109,7 +128,7 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
         </Field>
 
         <Field {...phone.wrapper}>
-          {/* Australian numbers only. The server adds +61 and drops a leading 0, so "0410…" works too. */}
+          {/* Australian 10-digit numbers, like 0410 576 590. The server adds +61 and drops the leading 0. */}
           <div className="field-prefixed">
             <span aria-hidden="true">{COUNTRY_CODE}</span>
             <input
@@ -117,7 +136,9 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
               type="tel"
               required
               autoComplete="tel-national"
-              placeholder={compact ? "Phone number" : "410 576 590"}
+              inputMode="tel"
+              maxLength={14}
+              placeholder={compact ? "Phone number" : "0410 576 590"}
             />
           </div>
         </Field>
@@ -136,14 +157,19 @@ export default function EnquiryForm({ submitLabel, compact = false, defaultPurpo
           {pending ? "Sending…" : submitLabel}
         </Button>
 
-        {state.message && (
+        {checked && Object.keys(checked).length > 0 ? (
+          <p role="alert" className="text-sm font-semibold text-orange-strong">
+            Please fill the highlighted fields.
+          </p>
+        ) : state.message && (
           <p role="alert" className="text-sm font-semibold text-orange-strong">
             {state.message}
           </p>
         )}
 
         <p className="text-sm text-slate">
-          By submitting this form, you agree that IT Services Hobart may contact you about this enquiry.
+          By submitting this form, you agree that IT Services Hobart may contact you about this enquiry. See our{" "}
+          <Link href="/privacy-policy" className="underline underline-offset-2 hover:text-orange-strong">Privacy Policy</Link>.
         </p>
       </form>
     </div>

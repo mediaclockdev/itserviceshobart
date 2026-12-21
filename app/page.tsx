@@ -22,7 +22,7 @@ export default function HomePage() {
       <Services />
       <FeaturedProjects />
       <Roadmap />
-      <Reviews />
+      <Reviews title="What Our Clients Say" />
       <Audience />
       <BlogInsights />
       <WorkTogether id="contact-cta" />

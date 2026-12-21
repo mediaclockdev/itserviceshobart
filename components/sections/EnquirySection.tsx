@@ -29,7 +29,7 @@ export default function EnquirySection({
         <div>
           <h2 className="heading-xl text-balance"><RevealWords text={title} /></h2>
           <p className="lead mt-5 max-w-lg text-pretty"><ScrollWords text={description} /></p>
-          <a href={site.phone.href} className="tap-link mt-4 gap-2.5 font-extrabold hover:text-orange-strong">
+          <a href={site.phone.href} className="tap-link mt-8 gap-2.5 font-extrabold hover:text-orange-strong">
             <PhoneIcon className="size-5 text-orange" />
             {site.phone.label}
           </a>

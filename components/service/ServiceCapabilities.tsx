@@ -3,9 +3,9 @@ import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import type { ServicePageContent } from "@/content/service-pages/types";
 
-export default function ServiceCapabilities({ items, ...intro }: ServicePageContent["capabilities"]) {
+export default function ServiceCapabilities({ items, curveFrom = "light", ...intro }: ServicePageContent["capabilities"] & { curveFrom?: "light" | "muted" | "dark" }) {
   return (
-    <Section tone="dark" curveFrom="light">
+    <Section tone="dark" curveFrom={curveFrom}>
       <div className="shell-content">
         <SectionHeading {...intro} />
         <ul className="grid gap-4 sm:grid-cols-2 md:gap-6 lg:grid-cols-3">

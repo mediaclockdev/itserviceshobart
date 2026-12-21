@@ -4,42 +4,42 @@ import { useEffect, useRef } from "react";
 import { CloseIcon } from "@/components/ui/icons";
 import EnquiryForm from "./EnquiryForm";
 
-const DELAY = 40_000; // ms on the site
-const SCROLLED = 0.4; // share of a page scrolled
-const SEEN_KEY = "enquiry-popup-seen";
+const FIRST = 5_000; // ms after the page loads
+const AGAIN = [12_000, 15_000]; // ms after the first one is closed, picked at random in this range
+const SHOWS = 2; // times per visit
+const COUNT_KEY = "enquiry-popup-shown";
 
-/** Offers the enquiry form once per visit, after the visitor has browsed for a while and scrolled. */
+/** Offers the enquiry form 5s into a visit, then once more 12–15s after it is closed. */
 export default function EnquiryPopup() {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (sessionStorage.getItem(SEEN_KEY)) return;
-    let timeUp = false;
-    let scrolled = false;
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const shown = () => Number(sessionStorage.getItem(COUNT_KEY) ?? 0);
 
     const open = () => {
-      const dialog = dialogRef.current;
-      // Don't interrupt someone typing into a form.
-      if (!timeUp || !scrolled || !dialog || dialog.open || document.activeElement?.closest("form")) return;
-      sessionStorage.setItem(SEEN_KEY, "1");
+      if (shown() >= SHOWS || dialog.open) return;
+      // Don't interrupt someone typing into a form; try again shortly.
+      if (document.activeElement?.closest("form")) {
+        timer = setTimeout(open, 2_000);
+        return;
+      }
+      sessionStorage.setItem(COUNT_KEY, String(shown() + 1));
       dialog.showModal();
-      cleanup();
     };
-    const onScroll = () => {
-      const max = document.documentElement.scrollHeight - innerHeight;
-      if (max > 0 && scrollY / max >= SCROLLED) scrolled = true;
-      open();
+    const onClose = () => {
+      if (shown() < SHOWS) timer = setTimeout(open, AGAIN[0] + Math.random() * (AGAIN[1] - AGAIN[0]));
     };
-    const timer = setTimeout(() => {
-      timeUp = true;
-      open();
-    }, DELAY);
-    const cleanup = () => {
+
+    // A reload mid-visit after the first showing goes straight to the second.
+    timer = setTimeout(open, shown() === 0 ? FIRST : AGAIN[0]);
+    dialog.addEventListener("close", onClose);
+    return () => {
       clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
+      dialog.removeEventListener("close", onClose);
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return cleanup;
   }, []);
 
   return (

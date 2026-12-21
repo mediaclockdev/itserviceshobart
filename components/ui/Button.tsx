@@ -15,5 +15,11 @@ export function Button({ variant = "primary", className, ...props }: ComponentPr
 }
 
 export function ButtonLink({ variant = "primary", className, ...props }: ComponentProps<typeof Link> & Variant) {
-  return <Link className={cn("btn", variants[variant], className)} {...props} />;
+  const classes = cn("btn", variants[variant], className);
+  // A same-page anchor is a plain link: Next's Link ignores a click once the URL already has that hash.
+  if (typeof props.href === "string" && props.href.startsWith("#")) {
+    const { href, children, id, onClick, "aria-label": ariaLabel } = props;
+    return <a href={href} id={id} onClick={onClick} aria-label={ariaLabel} className={classes}>{children}</a>;
+  }
+  return <Link className={classes} {...props} />;
 }

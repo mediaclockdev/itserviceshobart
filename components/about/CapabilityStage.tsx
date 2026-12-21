@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
-import { CheckIcon } from "@/components/ui/icons";
+import { ArrowIcon, CheckIcon } from "@/components/ui/icons";
 import type { Capability } from "@/content/about";
 import { cn } from "@/lib/cn";
 
@@ -11,9 +11,10 @@ import { cn } from "@/lib/cn";
 const STAGE =
   "(height >= 26rem) and ((width >= 22rem) or (height >= 32rem)) and (scripting: enabled) and (prefers-reduced-motion: no-preference)";
 
-// Timings match the designer's home page. HOLD and STEP are in screens of scrolling.
-const HOLD = 0.55; // before the first image moves
-const STEP = 0.98; // from one image to the next. The last image also stays for this long.
+// In screens of scrolling. Shorter than the designer's home page, so the About page doesn't drag between cards.
+const HOLD = 0.3; // before the first image moves
+const STEP = 0.7; // from one image to the next
+const END = 0.3; // the last image stays this long before the page scrolls on, so the stage doesn't end in empty scrolling
 const SWITCH = 0.81; // how far through a step the text changes, when the next image is almost in place
 
 /** Starts and ends each move slowly, so every image settles before the next one moves. */
@@ -103,7 +104,7 @@ export default function CapabilityStage({ items }: { items: Capability[] }) {
   return (
     <div
       ref={trackRef}
-      style={{ "--screens": 1 + HOLD + STEP * items.length } as CSSProperties}
+      style={{ "--screens": 1 + HOLD + STEP * last + END } as CSSProperties}
       className="stage:h-[calc(var(--screens)*100svh)]"
     >
       <div ref={stageRef} className="stage:sticky stage:top-0 stage:h-svh stage:overflow-hidden">
@@ -117,7 +118,7 @@ export default function CapabilityStage({ items }: { items: Capability[] }) {
           <div className="stage:[--u:clamp(.8rem,2.5svh,1rem)] stage:lg:self-center">
             <p
               aria-hidden="true"
-              className="text-8xl leading-none text-silver xl:text-9xl stage:max-lg:hidden stage:lg:text-[calc(6*var(--u))] stage:xl:text-[calc(8*var(--u))] stage:lg:[@media(height<40rem)]:hidden stage:lg:max-xl:[@media(height<46rem)]:hidden"
+              className="text-8xl font-bold leading-none tracking-tight text-slate xl:text-9xl stage:max-lg:hidden stage:lg:text-[calc(6*var(--u))] stage:xl:text-[calc(8*var(--u))] stage:lg:[@media(height<40rem)]:hidden stage:lg:max-xl:[@media(height<46rem)]:hidden"
             >
               {String(active + 1).padStart(2, "0")}
             </p>
@@ -180,7 +181,7 @@ export default function CapabilityStage({ items }: { items: Capability[] }) {
                   </ul>
                   {item.href && (
                     <Link href={item.href} className="tap-link mt-3 gap-1.5 font-extrabold hover:text-orange-strong stage:max-lg:mt-1 stage:lg:mt-[calc(.75*var(--u))]">
-                      Explore {item.title} <span aria-hidden="true">→</span>
+                      Explore {item.title} <ArrowIcon className="inline size-4 align-[-2px]" />
                     </Link>
                   )}
                 </div>

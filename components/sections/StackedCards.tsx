@@ -4,7 +4,7 @@ import type { ContentImage } from "@/content/types";
 
 type StackedCardsProps = { items: { title: string; description: string; image: ContentImage }[] };
 
-/** Numbered cards. On tablets and desktops, each card sticks near the top and the next one slides over it. */
+/** Numbered cards. On portrait phones, and wider screens at least 40rem tall, each card sticks near the top and the next one slides over it. */
 export default function StackedCards({ items }: StackedCardsProps) {
   return (
     <ol className="flex flex-col gap-5 md:gap-10">
@@ -13,7 +13,7 @@ export default function StackedCards({ items }: StackedCardsProps) {
           key={item.title}
           // Each card stops 24px lower, so the edges of the earlier ones stay visible.
           style={{ top: 32 + i * 24 }}
-          className="grid overflow-hidden rounded-card border border-line bg-white shadow-[0_2px_24px_rgb(10_26_37/.14)] md:grid-cols-[3fr_2fr] md:tall:sticky"
+          className="grid overflow-hidden rounded-card border border-line bg-white shadow-[0_2px_24px_rgb(10_26_37/.14)] max-md:sticky md:grid-cols-[3fr_2fr] md:tall:sticky"
         >
           <Reveal className="p-5 sm:p-8 lg:px-12">
             <div className="flex items-center gap-4 md:block">

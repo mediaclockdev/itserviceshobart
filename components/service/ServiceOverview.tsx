@@ -1,29 +1,33 @@
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 import Reveal from "@/components/ui/Reveal";
 import Section from "@/components/ui/Section";
 import SectionHeading from "@/components/ui/SectionHeading";
 import type { ServicePageContent } from "@/content/service-pages/types";
 
 type ServiceOverviewProps = ServicePageContent["overview"] & {
-  curveFrom: "light" | "dark";
+  curveFrom: "muted" | "dark";
 };
 
-/** Why choose us: a narrow image on the left, the reasons on the right. */
-export default function ServiceOverview({ image, reasons, curveFrom, ...intro }: ServiceOverviewProps) {
+/** Why choose us: the reasons on the left, a narrow image on the right. */
+export default function ServiceOverview({ image, mobileImage, reasons, curveFrom, ...intro }: ServiceOverviewProps) {
   return (
     <Section curveFrom={curveFrom}>
       <div className="shell-content">
         <SectionHeading layout="split" {...intro} />
 
-        <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:items-center md:gap-12 lg:gap-16">
-          <Reveal className="relative aspect-4/3 overflow-hidden rounded-feature md:aspect-4/5">
+        <div className="grid gap-8 md:grid-cols-[3fr_2fr] md:items-center md:gap-12 lg:gap-16">
+          <Reveal className={cn("relative overflow-hidden rounded-feature md:order-last md:aspect-4/5", mobileImage ? "aspect-video" : "aspect-4/3")}>
             <Image
               src={image.src}
               alt={image.alt}
               fill
               sizes="(min-width: 80rem) 470px, (min-width: 48rem) 40vw, 100vw"
-              className="object-cover"
+              className={cn("object-cover", mobileImage && "max-md:hidden")}
             />
+            {mobileImage && (
+              <Image src={mobileImage.src} alt={mobileImage.alt} fill sizes="100vw" className="object-cover md:hidden" />
+            )}
           </Reveal>
 
           <ul className="flex flex-col gap-7 md:gap-9">

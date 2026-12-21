@@ -1,5 +1,6 @@
 "use client";
 
+import { SliderDots, useAutoAdvance } from "@/components/ui/AutoAdvance";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { CheckIcon } from "@/components/ui/icons";
@@ -11,11 +12,14 @@ type OfferingCardsProps = {
   id: string;
   label: string;
   items: ServicePageContent["offerings"]["items"];
+  /** Below md, show the cards as a sideways swipe row instead of a list. */
+  swipe?: boolean;
 };
 
 /** Image cards that scroll past a pinned summary of the current one. Small screens show a plain list. */
-export default function OfferingCards({ id, label, items }: OfferingCardsProps) {
+export default function OfferingCards({ id, label, items, swipe = false }: OfferingCardsProps) {
   const cardsRef = useRef<HTMLDivElement>(null);
+  const slider = useAutoAdvance(cardsRef);
   const barRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
@@ -31,8 +35,9 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
       // The active card is the last one whose top has passed a line 40% down the screen, or the first card before any has.
       // Worked out from positions on every scroll, as an IntersectionObserver on a thin line misses fast scrolls.
       let next = 0;
-      Array.from(list.children).forEach((card, i) => {
-        if (card.getBoundingClientRect().top <= line) next = i;
+      // Index from the card's id, as the phone auto-advance reorders the cards.
+      Array.from(list.children).forEach((card) => {
+        if (card.getBoundingClientRect().top <= line) next = Math.max(next, Number(card.id.split("-").pop()));
       });
       setActive(next);
 
@@ -70,7 +75,7 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
       </div>
       <div className="hidden pinned:block">
         <div className="sticky top-8 roomy:top-16">
-          <p aria-hidden="true" className="text-7xl leading-none text-silver roomy:text-9xl">
+          <p aria-hidden="true" className="text-7xl font-bold leading-none tracking-tight text-slate roomy:text-9xl">
             {String(active + 1).padStart(2, "0")}
           </p>
 
@@ -100,17 +105,27 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
         </div>
       </div>
 
-      <div ref={cardsRef} className="flex flex-col gap-14 pinned:gap-32">
-        {items.map(({ title, image, paragraphs: [summary, ...details], points }, i) => (
-          <article key={title} id={`${id}-${i}`} className="scroll-mt-16 md:grid md:grid-cols-2 md:gap-16 pinned:block">
-            <Reveal className="relative aspect-6/5 overflow-hidden md:aspect-auto pinned:aspect-6/5 rounded-feature">
+      <div
+        ref={cardsRef}
+        className={cn(
+          "flex flex-col gap-10 md:gap-14 pinned:gap-32",
+          swipe && "max-md:-mx-4 max-md:snap-x max-md:snap-mandatory max-md:scroll-px-4 max-md:flex-row max-md:gap-4 max-md:overflow-x-auto max-md:overflow-y-hidden max-md:px-4 max-md:pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        )}
+      >
+        {items.map(({ title, image, mobileImage, paragraphs: [summary, ...details], points }, i) => (
+          <article key={title} id={`${id}-${i}`} className={cn("scroll-mt-16 md:grid md:grid-cols-2 md:gap-16 pinned:block", swipe && "max-md:w-[85%] max-md:shrink-0 max-md:snap-start")}>
+            <Reveal className="relative aspect-video overflow-hidden md:aspect-4/3 md:self-center rounded-feature">
               <Image
                 src={image.src}
                 alt={image.alt}
                 fill
                 sizes="(min-width: 80rem) 670px, (min-width: 48rem) 55vw, 100vw"
-                className="object-cover"
+                className={cn("object-cover", mobileImage && "max-md:hidden")}
               />
+              {/* Phones get their own crop when there is one; hidden images aren't downloaded. */}
+              {mobileImage && (
+                <Image src={mobileImage.src} alt={mobileImage.alt} fill sizes="100vw" className="object-cover md:hidden" />
+              )}
             </Reveal>
             <Reveal>
               <div className="mt-6 md:mt-0 pinned:sr-only">
@@ -120,6 +135,7 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
               {details.map((paragraph) => (
                 <p key={paragraph} className="mt-4 body-text text-slate pinned:mt-6">{paragraph}</p>
               ))}
+              {points.length > 0 && (
               <ul className="mt-5 flex flex-col gap-2.5 font-semibold pinned:flex-row pinned:flex-wrap pinned:gap-x-6">
                 {points.map((point) => (
                   <li key={point} className="flex items-center gap-2">
@@ -128,10 +144,12 @@ export default function OfferingCards({ id, label, items }: OfferingCardsProps) 
                   </li>
                 ))}
               </ul>
+              )}
             </Reveal>
           </article>
         ))}
       </div>
+      {swipe && <SliderDots {...slider} label={label} />}
     </div>
   );
 }

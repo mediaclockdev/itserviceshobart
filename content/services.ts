@@ -17,6 +17,8 @@ export type Service = {
   title: string;
   description: string;
   image: ContentImage;
+  /** Shown instead of `image` below md, for a crop that suits phones. */
+  mobileImage?: ContentImage;
 };
 
 export const services: Service[] = [
@@ -26,7 +28,11 @@ export const services: Service[] = [
     description:
       "Fast, reliable and scalable websites designed around your goals and customers, built to rank well, convert visitors and support long-term business growth.",
     image: {
-      src: "/assets/images/services/web-development/cover.jpg",
+      src: "/assets/images/services/web-development/cover.webp",
+      alt: "Web Development service shown on a laptop with interface, code and analytics visuals",
+    },
+    mobileImage: {
+      src: "/assets/images/services/web-development/cover-mobile.webp",
       alt: "Web Development service shown on a laptop with interface, code and analytics visuals",
     },
   },
@@ -37,18 +43,27 @@ export const services: Service[] = [
     description:
       "Purpose-built Android and iOS apps that turn useful ideas into intuitive customer and business experiences, from first prototype through to launch and support.",
     image: {
-      src: "/assets/images/services/mobile-app-development/cover.jpg",
+      src: "/assets/images/services/mobile-app-development/cover.webp",
+      alt: "Mobile App Development project dashboard displayed on a smartphone",
+    },
+    mobileImage: {
+      src: "/assets/images/services/mobile-app-development/cover-mobile.webp",
       alt: "Mobile App Development project dashboard displayed on a smartphone",
     },
   },
   {
     id: "digital-marketing",
+    href: "/digital-marketing-hobart",
     title: "Digital Marketing",
     description:
       "Focused campaigns, search visibility and content strategies that help local customers discover your business, trust your brand and choose you first.",
     image: {
-      src: "/assets/images/services/digital-marketing/cover.jpg",
-      alt: "Digital Marketing analytics dashboard displayed on laptop and mobile",
+      src: "/assets/images/services/digital-marketing/cover.webp",
+      alt: "Digital Marketing website shown on a desktop monitor and smartphone",
+    },
+    mobileImage: {
+      src: "/assets/images/services/digital-marketing/cover-mobile.webp",
+      alt: "Digital Marketing website shown on a desktop monitor and smartphone",
     },
   },
   {
@@ -57,7 +72,11 @@ export const services: Service[] = [
     description:
       "Custom-built software, dashboards and integrations shaped around how your team works, designed to cut manual effort, scale with demand and stay dependable.",
     image: {
-      src: "/assets/images/services/software-development/cover.jpg",
+      src: "/assets/images/services/software-development/cover.webp",
+      alt: "Software Development project shown on a laptop with code editor and business dashboard",
+    },
+    mobileImage: {
+      src: "/assets/images/services/software-development/cover-mobile.webp",
       alt: "Software Development project shown on a laptop with code editor and business dashboard",
     },
   },
@@ -67,8 +86,12 @@ export const services: Service[] = [
     description:
       "Professional email, secure hosting and dependable infrastructure, configured and managed for you so your business stays connected, credible and always available.",
     image: {
-      src: "/assets/images/services/business-email-hosting/cover.jpg",
-      alt: "Business Email and Hosting dashboard shown across laptop and mobile devices",
+      src: "/assets/images/services/business-email-hosting/cover.webp",
+      alt: "Business Email and Hosting website shown on a laptop",
+    },
+    mobileImage: {
+      src: "/assets/images/services/business-email-hosting/cover-mobile.webp",
+      alt: "Business Email and Hosting website shown on a laptop",
     },
   },
   {
@@ -77,8 +100,12 @@ export const services: Service[] = [
     description:
       "Responsive technical assistance delivered at your Hobart workplace to resolve issues quickly, maintain your systems and keep everyday operations running reliably.",
     image: {
-      src: "/assets/images/services/onsite-technical-support/cover.jpg",
-      alt: "Onsite Technical Support being delivered at an office workstation",
+      src: "/assets/images/services/onsite-technical-support/cover.webp",
+      alt: "Onsite Technical Support website shown on a laptop",
+    },
+    mobileImage: {
+      src: "/assets/images/services/onsite-technical-support/cover-mobile.webp",
+      alt: "Onsite Technical Support website shown on a laptop",
     },
   },
 ];

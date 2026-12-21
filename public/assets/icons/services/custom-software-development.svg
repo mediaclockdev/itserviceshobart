@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="#F05A28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M26 37H10a3 3 0 0 1-3-3V12a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v11" />
+  <line x1="7" y1="15" x2="39" y2="15" />
+  <polyline points="16 21 12.5 24.5 16 28" />
+  <polyline points="21 21 24.5 24.5 21 28" />
+  <circle cx="34" cy="33" r="4.5" />
+  <circle cx="34" cy="33" r="1.7" />
+  <line x1="34" y1="26.5" x2="34" y2="28.5" />
+  <line x1="34" y1="37.5" x2="34" y2="39.5" />
+  <line x1="27.5" y1="33" x2="29.5" y2="33" />
+  <line x1="38.5" y1="33" x2="40.5" y2="33" />
+  <line x1="29.4" y1="28.4" x2="30.8" y2="29.8" />
+  <line x1="37.2" y1="36.2" x2="38.6" y2="37.6" />
+  <line x1="29.4" y1="37.6" x2="30.8" y2="36.2" />
+  <line x1="37.2" y1="29.8" x2="38.6" y2="28.4" />
+</svg>

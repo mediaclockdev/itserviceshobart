@@ -57,6 +57,12 @@
   @media (width >= 69rem) { --header-height: 104px; }
 }
 
+/* The header is sticky, so links to a section stop below it. */
+html { scroll-padding-top: var(--header-height); }
+
+/* Space the sticky header takes at the top of the screen, for scripts that scroll. */
+:root { --header-offset: var(--header-height); }
+
 body {
   background: #fff;
   color: var(--color-navy);
@@ -137,13 +143,14 @@ body {
 @utility heading-hero {
   font-size: clamp(2.8rem, 4.8vw, 5.25rem);
   line-height: 0.97;
+  @media (width < 48rem) { font-size: clamp(2.125rem, 9.5vw, 2.8rem); }
   font-weight: 700;
   letter-spacing: -0.06em;
 }
 
 /* Large section heading */
 @utility heading-xl {
-  font-size: clamp(2.25rem, 9.6vw, 2.875rem);
+  font-size: clamp(1.875rem, 8.5vw, 2.5rem);
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.055em;
@@ -322,16 +329,6 @@ body {
 
 /* ---- Page heroes & cards ---- */
 
-/* Big hero title (e.g. "Let's Talk") */
-@utility heading-display {
-  font-size: 58px;
-  line-height: 0.92;
-  font-weight: 500;
-  letter-spacing: -3.7px;
-  @media (width >= 48rem) { font-size: 96px; letter-spacing: -5px; }
-  @media (width >= 64rem) { font-size: 128px; letter-spacing: -7px; }
-}
-
 /* Card / item title */
 @utility heading-card {
   font-size: 26px;
@@ -373,7 +370,8 @@ body {
   &:focus-within { border-color: var(--color-orange); box-shadow: 0 0 0 3px rgb(241 90 38 / .15); }
   &:has([aria-invalid="true"]) { border-color: var(--color-orange-strong); }
   & > span { display: grid; place-items: center; padding-inline: 16px; border-right: 1px solid var(--color-field); color: var(--color-slate); }
-  & > input { flex: 1; min-width: 0; padding: 15px 16px; background: transparent; outline: none; }
+  /* width: 0 drops the input's built-in width, which made forms wider than small phones. flex still fills the row. */
+  & > input { flex: 1; width: 0; min-width: 0; padding: 15px 16px; background: transparent; outline: none; }
   & > input::placeholder { color: var(--color-slate); opacity: 1; }
 }
 
@@ -427,21 +425,10 @@ body {
   }
 }
 
+@keyframes sound-bar { to { transform: scaleY(.35); } }
 @keyframes reveal-word { from { transform: translateY(140%); } }
 @keyframes reveal-block { from { opacity: 0; transform: translateY(40px); } }
+@keyframes expectations-timer { from { transform: scaleX(0); } }
 @keyframes scroll-word { from { color: color-mix(in srgb, currentColor 50%, transparent); } }
 
-/* ---- FAQ answers ----
-   Slides answers open and closed. Browsers without support open them instantly. */
-@media (prefers-reduced-motion: no-preference) {
-  .faq-item {
-    interpolate-size: allow-keywords;
-    &::details-content {
-      block-size: 0;
-      overflow: clip;
-      opacity: 0;
-      transition: block-size .4s ease, opacity .4s ease, content-visibility .4s allow-discrete;
-    }
-    &[open]::details-content { block-size: auto; opacity: 1; }
-  }
-}
+

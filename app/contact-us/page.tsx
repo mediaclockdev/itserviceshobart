@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import EnquiryForm from "@/components/forms/EnquiryForm";
+import { ArrowIcon } from "@/components/ui/icons";
+import EnquirySection from "@/components/sections/EnquirySection";
 import { ButtonLink } from "@/components/ui/Button";
 import FaqList from "@/components/ui/FaqList";
 import { site } from "@/content/site";
@@ -11,10 +12,12 @@ export const metadata: Metadata = pageMetadata({
   path: "/contact-us",
 });
 
-const cards = [
-  { title: "Hobart", lines: ["Tasmania, Australia", "Local service and onsite support"] },
-  { title: "Email", href: site.email.href, lines: [site.email.label] },
-  { title: "Phone", href: site.phone.href, lines: [site.phone.label] },
+type Line = string | { label: string; href: string };
+
+const cards: { title: string; lines: Line[] }[] = [
+  { title: "Hobart", lines: ["111 Macquarie St, Hobart TAS 7000, Australia", "Local service and onsite support"] },
+  { title: "Email", lines: [site.email] },
+  { title: "Phone", lines: [site.phone, site.landline] },
   { title: "Services", lines: ["Web, apps, software, hosting, marketing and IT support"] },
 ];
 
@@ -37,18 +40,21 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero */}
-      <section className="bg-charcoal text-white">
-        <div className="shell flex min-h-[420px] items-end justify-between gap-6 pt-24 pb-16 md:min-h-[520px]">
-          <div>
-            <h1 className="heading-display">Let’s Talk</h1>
-            <a href="#contact-form" aria-label="Jump to contact form" className="mt-7 block text-5xl leading-none">↓</a>
+      <section className="relative -mt-header overflow-hidden bg-charcoal pt-header pb-(--section-radius) text-white">
+        <div className="shell relative flex min-h-[400px] flex-col items-start justify-center py-10">
+          <h1 className="heading-hero">Let’s Talk</h1>
+          <span aria-hidden className="mt-8 block h-px w-28 bg-linear-to-r from-white/60 to-transparent" />
+          <div className="mt-10 flex items-center gap-8">
+            <ButtonLink href="#contact-form" variant="ghost">LET’S TALK</ButtonLink>
+            <a href="#contact-form" aria-label="Jump to contact form" className="block leading-none">
+              <ArrowIcon className="size-10 rotate-90" strokeWidth="1.5" />
+            </a>
           </div>
-          <ButtonLink href="#contact-form" variant="ghost" className="max-md:hidden">LET’S TALK</ButtonLink>
         </div>
       </section>
 
       {/* Contact details */}
-      <section className="section">
+      <section className="section section-curve relative -mt-(--section-radius) bg-white">
         <div className="shell grid gap-12 lg:grid-cols-[1fr_2fr]">
           <div>
             <h2 className="heading-lg">Contact</h2>
@@ -61,8 +67,8 @@ export default function ContactPage() {
               <article key={c.title} className="border-t border-line pt-8">
                 <h3 className="heading-card mb-5">{c.title}</h3>
                 {c.lines.map((l) =>
-                  c.href ? (
-                    <a key={l} href={c.href} className="block py-2 text-lg wrap-anywhere text-slate hover:text-orange md:text-xl lg:py-0">{l}</a>
+                  typeof l === "object" ? (
+                    <a key={l.label} href={l.href} className="block py-2 text-lg wrap-anywhere text-slate hover:text-orange md:text-xl lg:py-0">{l.label}</a>
                   ) : (
                     <p key={l} className="text-lg text-slate md:text-xl">{l}</p>
                   ),
@@ -92,20 +98,13 @@ export default function ContactPage() {
       </section>
 
       {/* Form */}
-      <section id="contact-form" className="section scroll-mt-4">
-        <div className="shell grid gap-12 lg:grid-cols-[1fr_1.2fr]">
-          <div>
-            <h2 className="heading-lg">Let’s Connect!</h2>
-            <p className="mt-8 text-2xl leading-snug text-slate md:text-[28px]">
-              Use the form below, or send us an email at{" "}
-              <a href={site.email.href} className="inline-block py-1.5 wrap-anywhere text-navy underline decoration-orange underline-offset-4 lg:py-0">
-                {site.email.label}
-              </a>
-            </p>
-          </div>
-          <EnquiryForm submitLabel="SEND REQUEST" />
-        </div>
-      </section>
+      <EnquirySection
+        id="contact-form"
+        title="Let’s Build Something Amazing Together"
+        description="Share your details below and our team will get back to you shortly."
+        formTitle="Drop Your Message"
+        submitLabel="Book my free slot"
+      />
     </>
   );
 }

@@ -4,11 +4,11 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import type { Project } from "@/content/projects";
 import type { ServicePageContent } from "@/content/service-pages/types";
 
-type ServiceProjectsProps = ServicePageContent["projects"] & { projects: Project[] };
+type ServiceProjectsProps = ServicePageContent["projects"] & { projects: Project[]; curveFrom?: "light" | "muted" | "dark" };
 
-export default function ServiceProjects({ projects, ...intro }: ServiceProjectsProps) {
+export default function ServiceProjects({ projects, curveFrom = "muted", ...intro }: ServiceProjectsProps) {
   return (
-    <Section tone="dark" curveFrom="light">
+    <Section tone="dark" curveFrom={curveFrom}>
       <div className="shell-content">
         <SectionHeading {...intro} />
         <ProjectGrid projects={projects} showCategory={false} />

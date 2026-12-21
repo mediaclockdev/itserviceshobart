@@ -6,23 +6,23 @@ export type Stat = { label: string; value: string; image: ContentImage };
 
 export const stats: Stat[] = [
   {
-    label: "Years of Industry Experience",
+    label: "Years of Industry Expertise",
     value: "8+",
-    image: { src: "/assets/images/shared/stats/industry-experience.webp", alt: "IT professional working at computer monitors" },
+    image: { src: "/assets/images/shared/stats/industry-experience-card.webp", alt: "IT professional working at computer monitors" },
   },
   {
     label: "Core Technology Services",
     value: "6",
-    image: { src: "/assets/images/shared/stats/technology-services.webp", alt: "Business technology devices on an office desk" },
+    image: { src: "/assets/images/shared/stats/technology-services-card.webp", alt: "Business technology devices on an office desk" },
   },
   {
-    label: "Founded in Hobart",
-    value: "2018",
-    image: { src: "/assets/images/shared/stats/founded-2018.webp", alt: "Glass plaque displaying 2018" },
+    label: "Satisfied Clients",
+    value: "100+",
+    image: { src: "/assets/images/shared/stats/satisfied-clients.webp", alt: "Smiling client shaking hands with a team member" },
   },
   {
     label: "Local Focus",
     value: "Hobart",
-    image: { src: "/assets/images/shared/stats/hobart-waterfront.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
+    image: { src: "/assets/images/shared/stats/hobart-waterfront-card.webp", alt: "Hobart waterfront and kunanyi / Mount Wellington" },
   },
 ];

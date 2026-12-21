@@ -4,16 +4,12 @@ import { site } from "@/content/site";
 import {
   COUNTRY_CODE,
   HONEYPOT_FIELD,
-  limits,
-  purposeOptions,
-  type EnquiryField,
+  readForm,
+  validate,
+  type EnquiryData,
   type EnquiryState,
 } from "./config";
 
-type EnquiryData = Record<EnquiryField, string>;
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE_RE = /^[\d\s+()-]{6,20}$/;
 const SEND_TIMEOUT_MS = 10_000;
 const SUCCESS: EnquiryState = { ok: true, message: "Thanks! We'll be in touch shortly." };
 
@@ -24,7 +20,7 @@ export async function sendEnquiry(_prev: EnquiryState, formData: FormData): Prom
   const values = readForm(formData);
   const errors = validate(values);
   if (Object.keys(errors).length) {
-    return { ok: false, message: "Please fix the highlighted fields.", errors, values };
+    return { ok: false, message: "Please fill the highlighted fields.", errors, values };
   }
 
   const text = formatEnquiry(values);
@@ -63,29 +59,6 @@ export async function sendEnquiry(_prev: EnquiryState, formData: FormData): Prom
   }
 
   return SUCCESS;
-}
-
-function readForm(formData: FormData): EnquiryData {
-  const get = (key: EnquiryField) => String(formData.get(key) ?? "").trim();
-  return {
-    purpose: get("purpose"),
-    name: get("name"),
-    email: get("email"),
-    phone: get("phone"),
-    project: get("project"),
-  };
-}
-
-function validate(data: EnquiryData) {
-  const errors: EnquiryState["errors"] = {};
-  if (!purposeOptions.some((o) => o.value === data.purpose)) errors.purpose = "Please choose a purpose.";
-  if (!data.name || data.name.length > limits.name) errors.name = "Please enter your name.";
-  if (!EMAIL_RE.test(data.email) || data.email.length > limits.email) errors.email = "Please enter a valid email.";
-  if (!PHONE_RE.test(data.phone)) errors.phone = "Please enter a valid phone number.";
-  if (data.project.length < 10 || data.project.length > limits.project) {
-    errors.project = `Please tell us a little more (10–${limits.project} characters).`;
-  }
-  return errors;
 }
 
 function formatEnquiry(data: EnquiryData) {

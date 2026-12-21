@@ -40,6 +40,7 @@ export const businessJsonLd = {
   // TODO: add the street address and postcode if the client wants them public. They should match Google Business Profile.
   address: { "@type": "PostalAddress", addressLocality: "Hobart", addressRegion: "TAS", addressCountry: "AU" },
   areaServed: [{ "@type": "City", name: "Hobart" }, region],
+  sameAs: site.social.map((s) => s.href),
 };
 
 export function serviceJsonLd({ id, meta }: ServicePageContent, path: string) {
