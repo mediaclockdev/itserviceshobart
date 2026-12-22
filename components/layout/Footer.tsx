@@ -41,8 +41,8 @@ const columns = [
 
 export default function Footer() {
   return (
-    <footer className="contour-bg bg-charcoal px-4 pt-12 text-white md:px-[7vw] md:pt-16">
-      <div className="relative z-10 mx-auto grid w-full max-w-[1260px] grid-cols-2 gap-x-4 gap-y-8 pb-8 md:grid-cols-[1.2fr_1fr_1fr] md:gap-[46px_38px] md:pb-[54px] lg:grid-cols-[1.2fr_.8fr_1fr_1fr_1fr_1fr] lg:gap-[38px]">
+    <footer className="contour-bg bg-charcoal pt-12 text-white md:pt-16">
+      <div className="shell-content relative z-10 grid grid-cols-2 gap-x-4 gap-y-8 pb-8 md:grid-cols-[1.2fr_1fr_1fr] md:gap-[46px_38px] md:pb-[54px] lg:grid-cols-[1.2fr_.8fr_1fr_1fr_1fr_1fr] lg:gap-[38px]">
         <div className="col-span-full md:col-span-1 md:row-span-2 lg:row-span-1">
           <HomeLink aria-label={`${site.name} home`} className="mb-6 block w-fit">
             <Image
@@ -128,7 +128,7 @@ export default function Footer() {
         ))}
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-[1260px] items-center justify-center border-t border-white/30 py-[22px] text-center text-[13px] text-fog md:min-h-[76px] md:py-0 md:text-sm">
+      <div className="shell-content relative z-10 flex items-center justify-center border-t border-white/30 py-[22px] text-center text-[13px] text-fog md:min-h-[76px] md:py-0 md:text-sm">
         <p>
           © Copyright 2026{" "}
           <HomeLink className="font-bold text-white hover:text-orange">{site.name}</HomeLink>. All

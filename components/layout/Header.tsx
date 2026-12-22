@@ -82,7 +82,7 @@ export default function Header() {
       {megaOpen && (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-40 hidden bg-[rgb(5_10_14/.76)] lg:block" />
       )}
-      <nav ref={navRef} className="shell lg:w-[min(1320px,calc(100%-72px))] relative z-50 flex h-header items-center justify-between">
+      <nav ref={navRef} className="shell-content relative z-50 flex h-header items-center justify-between">
         <Link href="/" aria-label="IT Services Hobart home" className="flex items-center">
           <Image
             src="/assets/images/shared/brand/logo-it-services-hobart.webp"

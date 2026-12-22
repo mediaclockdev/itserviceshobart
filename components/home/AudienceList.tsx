@@ -30,7 +30,7 @@ export default function AudienceList({ audiences }: { audiences: Audience[] }) {
             onMouseEnter={() => hover(i)}
             onMouseLeave={() => clearTimeout(hoverTimer.current)}
             onClick={() => setActive(i)}
-            className={cn("group grid cursor-pointer grid-cols-[3.5rem_1fr] items-center border-b border-line py-5 lg:grid-cols-[8rem_1fr_22.5rem] lg:gap-x-12 lg:py-8 transition-colors duration-300", open && "bg-white")}
+            className={cn("group grid cursor-pointer grid-cols-[3rem_1fr] items-center border-b border-line py-4 lg:grid-cols-[4.5rem_1fr_18rem] lg:gap-x-6 lg:py-5 transition-colors duration-300", open && "bg-white")}
           >
             <span
               aria-hidden="true"
@@ -81,7 +81,7 @@ export default function AudienceList({ audiences }: { audiences: Audience[] }) {
                     src={image.src}
                     alt={image.alt}
                     fill
-                    sizes="(min-width: 64rem) 360px, 100vw"
+                    sizes="(min-width: 64rem) 288px, 100vw"
                     className="object-cover"
                   />
                 )}

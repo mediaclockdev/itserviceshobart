@@ -70,22 +70,16 @@ body {
 
 /* ---- Layout ---- */
 
-/* Page-width container: 1360px max, 16px side gutters on mobile, 40px from md */
+/* Page-width container. Side gutters grow with the screen: 16px on phones, 4vw in between, 96px max. */
 @utility shell {
-  width: min(1360px, calc(100% - 32px));
+  width: min(1760px, 100% - 2 * clamp(16px, 4vw, 96px));
   margin-inline: auto;
-  @media (width >= 48rem) {
-    width: min(1360px, calc(100% - 80px));
-  }
 }
 
-/* Content container: same gutters as shell, 1180px max. Use inside page sections. */
+/* Content container: same gutters as shell, slightly narrower cap. Use inside page sections. */
 @utility shell-content {
-  width: min(1180px, calc(100% - 32px));
+  width: min(1600px, 100% - 2 * clamp(16px, 4vw, 96px));
   margin-inline: auto;
-  @media (width >= 48rem) {
-    width: min(1180px, calc(100% - 80px));
-  }
 }
 
 /* Swipeable card row on phones. Above that, use normal grid classes.
