@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Manrope } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
 import EnquiryPopup from "@/components/forms/EnquiryPopup";
 import JsonLd from "@/components/ui/JsonLd";
 import { site } from "@/content/site";
@@ -43,10 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           />
         </noscript>
         <JsonLd data={businessJsonLd} />
-        <Header />
+        <SiteChrome><Header /></SiteChrome>
         <main className="flex-1">{children}</main>
-        <Footer />
-        <EnquiryPopup />
+        <SiteChrome>
+          <Footer />
+          <EnquiryPopup />
+        </SiteChrome>
       </body>
     </html>
   );

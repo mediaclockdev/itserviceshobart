@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/business-email-solutions-hobart",
     "/web-hosting-services-hobart",
     "/domain-registration-hobart",
+    "/website-development-tasmania",
   ];
   const servicePages = services.flatMap((service) => service.href ?? []);
   const caseStudies = projects.flatMap((p) => (p.caseStudy ? caseStudyHref(p.caseStudy) : []));

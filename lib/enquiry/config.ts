@@ -47,7 +47,8 @@ export function readForm(formData: FormData): EnquiryData {
   return { purpose: get("purpose"), name: get("name"), email: get("email"), phone: get("phone"), project: get("project") };
 }
 
-export function validate(data: EnquiryData) {
+/** Fields in `optional` may be left empty, but are still checked when filled in. */
+export function validate(data: EnquiryData, optional: EnquiryField[] = []) {
   const errors: NonNullable<EnquiryState["errors"]> = {};
   if (!purposeOptions.some((o) => o.value === data.purpose)) errors.purpose = "Please choose a service.";
   if (data.name.length < 2 || data.name.length > limits.name) errors.name = "Please enter your name.";
@@ -60,5 +61,6 @@ export function validate(data: EnquiryData) {
   if (data.project.length < 10 || data.project.length > limits.project) {
     errors.project = data.project ? `Please tell us a little more (10–${limits.project} characters).` : "Please tell us about your project.";
   }
+  for (const field of optional) if (!data[field]) delete errors[field];
   return errors;
 }

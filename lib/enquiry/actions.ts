@@ -2,6 +2,7 @@
 
 import nodemailer from "nodemailer";
 import { site } from "@/content/site";
+import { isLandingPath } from "@/lib/landing";
 import {
   COUNTRY_CODE,
   HONEYPOT_FIELD,
@@ -19,12 +20,15 @@ export async function sendEnquiry(_prev: EnquiryState, formData: FormData): Prom
   if (formData.get(HONEYPOT_FIELD)) return SUCCESS;
 
   const values = readForm(formData);
-  const errors = validate(values);
+  // The landing page forms ask for less, and say which page they were sent from.
+  const landingPage = formData.get("landingPage");
+  const fromLanding = isLandingPath(landingPage);
+  const errors = validate(values, fromLanding ? ["phone", "project"] : []);
   if (Object.keys(errors).length) {
     return { ok: false, message: "Please fill the highlighted fields.", errors, values };
   }
 
-  const text = formatEnquiry(values);
+  const text = (fromLanding ? `Page: ${landingPage}\n` : "") + formatEnquiry(values);
   const { SMTP_HOST, SMTP_PORT = "465", SMTP_USER, SMTP_PASSWORD, CONTACT_TO_EMAIL = SMTP_USER } = process.env;
 
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASSWORD) {
@@ -82,5 +86,6 @@ function formatEnquiry(data: EnquiryData) {
 
 /** Adds the country code and drops the leading 0, unless the number already starts with "+". */
 function formatPhone({ phone }: EnquiryData) {
+  if (!phone) return "Not given";
   return phone.startsWith("+") ? phone : `${COUNTRY_CODE} ${phone.replace(/^0/, "")}`;
 }
